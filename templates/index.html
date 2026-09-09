@@ -120,6 +120,7 @@
     docText.value = text;
     docStatus.textContent = `Loaded "${name}" (${text.length.toLocaleString()} characters)`;
     chat.style.display = 'block';
+    resetConversation();
   }
 
   uploadArea.addEventListener('click', () => fileInput.click());
@@ -136,9 +137,17 @@
     loadFile(e.dataTransfer.files[0]);
   });
 
+  let conversationHistory = [];
+
+  function resetConversation() {
+    conversationHistory = [];
+    messages.innerHTML = '';
+  }
+
   docText.addEventListener('input', () => {
     docStatus.textContent = '';
     if (docText.value.trim()) chat.style.display = 'block';
+    resetConversation();
   });
 
   function escapeHtml(str) {
@@ -165,12 +174,14 @@
       const res = await fetch('/ask', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ document: document_, question }),
+        body: JSON.stringify({ document: document_, question, history: conversationHistory }),
       });
       const data = await res.json();
       aDiv.classList.remove('loading');
       if (res.ok) {
         aDiv.textContent = data.answer;
+        conversationHistory.push({ role: 'user', content: question });
+        conversationHistory.push({ role: 'assistant', content: data.answer });
       } else {
         aDiv.textContent = data.error || 'Something went wrong.';
         aDiv.classList.add('error');

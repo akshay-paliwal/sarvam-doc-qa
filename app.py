@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Minimal Flask web UI for qa_script.py — upload any text and ask questions about it.
 
-The document text never leaves the browser except in the /ask request itself; there's
-no server-side storage, so the client resends the full document with every question.
+There's no server-side storage: the client resends the full document, and the running
+conversation history, with every question, so the backend stays a stateless /ask endpoint
+while the model still gets multi-turn context.
 
 Usage:
     export SARVAM_API_KEY=<your key>    # or put it in a .env file, see .env.example
@@ -36,6 +37,7 @@ _load_dotenv(Path(__file__).parent / ".env")
 app = Flask(__name__)
 
 MAX_DOCUMENT_CHARS = 50_000
+MAX_HISTORY_MESSAGES = 12  # last 6 Q&A pairs, to bound context size/cost
 
 
 @app.get("/")
@@ -68,6 +70,7 @@ def ask_endpoint():
     data = request.get_json(silent=True) or {}
     document = (data.get("document") or "").strip()
     question = (data.get("question") or "").strip()
+    history = data.get("history") or []
 
     if not document:
         return jsonify(error="No document text provided."), 400
@@ -80,8 +83,17 @@ def ask_endpoint():
     if not api_key:
         return jsonify(error="Server is missing SARVAM_API_KEY."), 500
 
+    # The client resends prior turns so the model has conversation context (e.g. "the
+    # answer you gave earlier") — the server still stores nothing between requests.
+    prior_turns = [
+        {"role": turn["role"], "content": turn["content"]}
+        for turn in history
+        if isinstance(turn, dict) and turn.get("role") in ("user", "assistant") and turn.get("content")
+    ][-MAX_HISTORY_MESSAGES:]
+
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT.format(document=document)},
+        *prior_turns,
         {"role": "user", "content": question},
     ]
     try:
@@ -93,7 +105,7 @@ def ask_endpoint():
     if answer is None:
         return jsonify(error="Empty response from model (truncated) — try rephrasing the question."), 502
 
-    return jsonify(answer=answer)
+    return jsonify(answer=answer.strip())
 
 
 if __name__ == "__main__":

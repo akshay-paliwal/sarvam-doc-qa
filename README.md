@@ -26,12 +26,14 @@ All 7 plan steps are done — see `SUMMARY.md` for the full write-up (baseline, 
 metrics, findings, and suggested next steps for extending this project further).
 
 ## Web UI
-`app.py` is a minimal Flask app wrapping the same `ask()`/`SYSTEM_PROMPT` logic as
-`qa_script.py`. Upload a `.txt` or `.pdf` file (drag-and-drop or file picker) or paste text,
-then ask questions in a simple chat-style interface. `.txt` files are read client-side;
-`.pdf` files are posted to a `/extract` endpoint that pulls text server-side with `pypdf`
-and returns it to the browser. Either way, the document text is never stored server-side —
-the browser resends it with every question — so `/ask` stays a single stateless JSON endpoint.
+`app.py` is a minimal Flask app wrapping the same `SYSTEM_PROMPT`/`chat_completion()` logic
+as `qa_script.py`. Upload a `.txt` or `.pdf` file (drag-and-drop or file picker) or paste
+text, then ask questions in a simple chat-style interface. `.txt` files are read
+client-side; `.pdf` files are posted to a `/extract` endpoint that pulls text server-side
+with `pypdf` and returns it to the browser. The server stores nothing between requests —
+the browser resends the full document *and* the running conversation history with every
+question, so the model has real multi-turn context (e.g. "why did you say X earlier?")
+without the backend needing a session store. History resets whenever the document changes.
 
 ```
 pip install -r requirements.txt
@@ -83,3 +85,11 @@ schemes, and correctly identifies and corrects false premises rather than going 
   flaky question, plus the full gold-set (87% correct, 100% faithful) and hallucination suite
   (0% hallucination) after the fix. Lesson: any prompt change needs to be re-validated against
   the eval suite, not just spot-checked on the case it was meant to fix.
+- The web UI's chat log visually implies a multi-turn conversation, but the first version's
+  `/ask` endpoint sent only `{document, question}` per request — no prior turns. This surfaced
+  as a real bug when asking a meta-question like "why did you mention X earlier?": the model had
+  no way to know what it had actually said, and answered incoherently. Fixed by having the
+  browser track conversation history client-side and resend it (capped to the last 6 Q&A pairs)
+  with every request, so the backend stays stateless while the model gets real multi-turn
+  context. History resets whenever the document text changes, so a stale conversation can't get
+  attributed to a different document.

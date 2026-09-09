@@ -34,22 +34,46 @@ def load_document(name: str) -> str:
     return path.read_text()
 
 
-def ask(question: str, document: str, model: str, api_key: str) -> dict:
+def chat_completion(
+    messages: list,
+    model: str,
+    api_key: str,
+    temperature: float = 0.2,
+    reasoning_effort: str | None = "low",
+    max_tokens: int = 4096,
+) -> dict:
     headers = {
         "api-subscription-key": api_key,
         "Content-Type": "application/json",
     }
     payload = {
         "model": model,
-        "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT.format(document=document)},
-            {"role": "user", "content": question},
-        ],
-        "temperature": 0.2,
+        "messages": messages,
+        "temperature": temperature,
+        "reasoning_effort": reasoning_effort,
+        "max_tokens": max_tokens,
     }
     resp = requests.post(API_URL, headers=headers, json=payload, timeout=30)
     resp.raise_for_status()
     return resp.json()
+
+
+def ask(question: str, document: str, model: str, api_key: str) -> dict:
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT.format(document=document)},
+        {"role": "user", "content": question},
+    ]
+    # reasoning_effort=None: "thinking" tokens share the max_tokens budget with the
+    # reply and add truncation risk (see README notes) without improving answer
+    # quality on this kind of grounded, single-document Q&A.
+    result = chat_completion(messages, model, api_key, reasoning_effort=None)
+    choice = result["choices"][0]
+    if choice["message"]["content"] is None:
+        raise ValueError(
+            f"Empty response content (finish_reason={choice.get('finish_reason')!r}) — "
+            "likely truncated by max_tokens before the model finished 'thinking'."
+        )
+    return result
 
 
 def main():

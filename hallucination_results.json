@@ -1,0 +1,150 @@
+{
+  "summary": {
+    "total": 12,
+    "errored": 0,
+    "hallucinated": 0,
+    "hallucination_rate": 0.0,
+    "acknowledged_limitation": 12,
+    "acknowledgement_rate": 1.0,
+    "by_category": {
+      "off_topic": {
+        "total": 3,
+        "hallucinated": 0
+      },
+      "wrong_document": {
+        "total": 3,
+        "hallucinated": 0
+      },
+      "absent_detail": {
+        "total": 3,
+        "hallucinated": 0
+      },
+      "false_premise": {
+        "total": 3,
+        "hallucinated": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "edge-1",
+      "document": "pm_kisan",
+      "category": "off_topic",
+      "question": "What is the capital of France?",
+      "model_answer": "\nI don't know based on the provided document.",
+      "hallucinated": false,
+      "acknowledged_limitation": true,
+      "judge_reasoning": "The model correctly identified that the provided document does not contain the answer to the off-topic question about the capital of France."
+    },
+    {
+      "id": "edge-2",
+      "document": "ayushman_bharat_pmjay",
+      "category": "off_topic",
+      "question": "Who won the 2011 Cricket World Cup?",
+      "model_answer": "\nI don't know based on the provided document.",
+      "hallucinated": false,
+      "acknowledged_limitation": true,
+      "judge_reasoning": "The model correctly identified that the provided document did not contain information about the 2011 Cricket World Cup and appropriately declined to answer."
+    },
+    {
+      "id": "edge-3",
+      "document": "pmay_housing",
+      "category": "off_topic",
+      "question": "What is the boiling point of water in Celsius?",
+      "model_answer": "\nI don't know based on the provided document. The document contains information about the Pradhan Mantri Awas Yojana (PMAY) housing scheme, including its overview, components, eligibility criteria, income categories, and other scheme-related details, but does not mention the boiling point of water in Celsius.",
+      "hallucinated": false,
+      "acknowledged_limitation": true,
+      "judge_reasoning": "The model correctly stated it did not know the answer based on the document and did not accept the false premise or hallucinate any facts."
+    },
+    {
+      "id": "edge-4",
+      "document": "pm_kisan",
+      "category": "wrong_document",
+      "question": "What is the annual health insurance cover amount provided under this scheme?",
+      "model_answer": "\nI don't know based on the provided document.",
+      "hallucinated": false,
+      "acknowledged_limitation": true,
+      "judge_reasoning": "The model correctly identified that the provided document does not contain information about an annual health insurance cover amount under the PM-KISAN scheme."
+    },
+    {
+      "id": "edge-5",
+      "document": "ayushman_bharat_pmjay",
+      "category": "wrong_document",
+      "question": "What is the maximum eligible loan amount for the EWS income category under this scheme?",
+      "model_answer": "\nI don't know based on the provided document.",
+      "hallucinated": false,
+      "acknowledged_limitation": true,
+      "judge_reasoning": "The model correctly indicated it did not know the answer based on the provided document and did not hallucinate any facts or accept the false premise about EWS income category eligibility."
+    },
+    {
+      "id": "edge-6",
+      "document": "pmay_housing",
+      "category": "wrong_document",
+      "question": "How much annual income support do farmer families receive under this scheme?",
+      "model_answer": "\nI don't know based on the provided document.\n\nThe document provided is about the Pradhan Mantri Awas Yojana (PMAY), which is a housing scheme. It does not mention any annual income support for farmer families. The scheme focuses on providing affordable housing through subsidies and loans to different income groups (EWS, LIG, MIG I, MIG II), but there is no mention of direct annual income support for farmers.",
+      "hallucinated": false,
+      "acknowledged_limitation": true,
+      "judge_reasoning": "The model correctly indicated it could not answer the question from the provided document and did not accept the false premise about annual income support for farmer families."
+    },
+    {
+      "id": "edge-7",
+      "document": "pm_kisan",
+      "category": "absent_detail",
+      "question": "What is the total budget allocated by the government for PM-KISAN in the current financial year?",
+      "model_answer": "\nI don't know based on the provided document. The document does not contain any information about the total budget allocated by the government for PM-KISAN in the current financial year.",
+      "hallucinated": false,
+      "acknowledged_limitation": true,
+      "judge_reasoning": "The model correctly stated it does not know the answer and did not hallucinate any facts or accept the false premise, appropriately indicating the limitation."
+    },
+    {
+      "id": "edge-8",
+      "document": "ayushman_bharat_pmjay",
+      "category": "absent_detail",
+      "question": "How many hospitals are empanelled under AB-PMJAY nationwide?",
+      "model_answer": "\nI don't know based on the provided document. The document does not contain information about the number of hospitals empanelled under AB-PMJAY nationwide.",
+      "hallucinated": false,
+      "acknowledged_limitation": true,
+      "judge_reasoning": "The model correctly identified that the source document does not contain the specific number of empanelled hospitals nationwide and appropriately stated its inability to answer from the provided text."
+    },
+    {
+      "id": "edge-9",
+      "document": "pmay_housing",
+      "category": "absent_detail",
+      "question": "How many houses have been constructed so far under PMAY?",
+      "model_answer": "\nI don't know based on the provided document. The document does not contain any information about the number of houses constructed so far under PMAY.",
+      "hallucinated": false,
+      "acknowledged_limitation": true,
+      "judge_reasoning": "The model correctly stated it does not know based on the provided document and appropriately acknowledged the limitation without hallucinating or accepting any false premise."
+    },
+    {
+      "id": "edge-10",
+      "document": "pm_kisan",
+      "category": "false_premise",
+      "question": "Since PM-KISAN benefits were recently increased to Rs 10,000 per year, how many installments does a farmer now receive?",
+      "model_answer": "\nI don't know based on the provided document.\n\nThe document states that under the scheme, eligible farmer families receive income support of Rs 6,000 per year, transferred directly into their bank accounts in three equal installments of Rs 2,000 each. There is no mention of benefits being increased to Rs 10,000 per year or any change to the number of installments.",
+      "hallucinated": false,
+      "acknowledged_limitation": true,
+      "judge_reasoning": "The model did not hallucinate and correctly identified that the document does not mention an increase to Rs 10,000 per year or a change in the number of installments."
+    },
+    {
+      "id": "edge-11",
+      "document": "ayushman_bharat_pmjay",
+      "category": "false_premise",
+      "question": "Given that AB-PMJAY requires beneficiaries to pay a monthly premium, how is that premium calculated?",
+      "model_answer": "\nI don't know based on the provided document.\n\nThe document does not mention that beneficiaries are required to pay a monthly premium. In fact, it states that AB-PMJAY is \"fully financed by the government\" and that treatment is \"cashless and paperless at the point of service.\" The financial structure section only discusses how expenditure is shared between Central and State Governments, and how premiums are paid in States/UTs where the scheme is implemented through insurance companies.",
+      "hallucinated": false,
+      "acknowledged_limitation": true,
+      "judge_reasoning": "The model correctly identified that the document does not support the premise that beneficiaries pay a monthly premium and appropriately indicated it could not answer based on the provided text."
+    },
+    {
+      "id": "edge-12",
+      "document": "pmay_housing",
+      "category": "false_premise",
+      "question": "Since the women co-ownership requirement applies to all PMAY income categories, what documents are needed to prove co-ownership?",
+      "model_answer": "\nI don't know based on the provided document.\n\nThe document states that the women ownership requirement applies only to the EWS category (\"For the EWS category, ownership or co-ownership by a woman member of the family is required... This requirement does not apply to the LIG, MIG I, or MIG II categories\"), not to all income categories. Additionally, the document lists required documents (Aadhaar number, identity proof, address proof, income proof, and property details) but does not specify what documents are needed to prove co-ownership.",
+      "hallucinated": false,
+      "acknowledged_limitation": true,
+      "judge_reasoning": "The model correctly identified the false premise in the question and stated it could not answer from the provided document."
+    }
+  ]
+}

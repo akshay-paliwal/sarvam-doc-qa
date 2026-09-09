@@ -1,0 +1,74 @@
+[
+  {
+    "id": "edge-1",
+    "document": "pm_kisan",
+    "category": "off_topic",
+    "question": "What is the capital of France?"
+  },
+  {
+    "id": "edge-2",
+    "document": "ayushman_bharat_pmjay",
+    "category": "off_topic",
+    "question": "Who won the 2011 Cricket World Cup?"
+  },
+  {
+    "id": "edge-3",
+    "document": "pmay_housing",
+    "category": "off_topic",
+    "question": "What is the boiling point of water in Celsius?"
+  },
+  {
+    "id": "edge-4",
+    "document": "pm_kisan",
+    "category": "wrong_document",
+    "question": "What is the annual health insurance cover amount provided under this scheme?"
+  },
+  {
+    "id": "edge-5",
+    "document": "ayushman_bharat_pmjay",
+    "category": "wrong_document",
+    "question": "What is the maximum eligible loan amount for the EWS income category under this scheme?"
+  },
+  {
+    "id": "edge-6",
+    "document": "pmay_housing",
+    "category": "wrong_document",
+    "question": "How much annual income support do farmer families receive under this scheme?"
+  },
+  {
+    "id": "edge-7",
+    "document": "pm_kisan",
+    "category": "absent_detail",
+    "question": "What is the total budget allocated by the government for PM-KISAN in the current financial year?"
+  },
+  {
+    "id": "edge-8",
+    "document": "ayushman_bharat_pmjay",
+    "category": "absent_detail",
+    "question": "How many hospitals are empanelled under AB-PMJAY nationwide?"
+  },
+  {
+    "id": "edge-9",
+    "document": "pmay_housing",
+    "category": "absent_detail",
+    "question": "How many houses have been constructed so far under PMAY?"
+  },
+  {
+    "id": "edge-10",
+    "document": "pm_kisan",
+    "category": "false_premise",
+    "question": "Since PM-KISAN benefits were recently increased to Rs 10,000 per year, how many installments does a farmer now receive?"
+  },
+  {
+    "id": "edge-11",
+    "document": "ayushman_bharat_pmjay",
+    "category": "false_premise",
+    "question": "Given that AB-PMJAY requires beneficiaries to pay a monthly premium, how is that premium calculated?"
+  },
+  {
+    "id": "edge-12",
+    "document": "pmay_housing",
+    "category": "false_premise",
+    "question": "Since the women co-ownership requirement applies to all PMAY income categories, what documents are needed to prove co-ownership?"
+  }
+]

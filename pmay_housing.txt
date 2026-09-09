@@ -1,0 +1,32 @@
+PRADHAN MANTRI AWAS YOJANA (PMAY) - SCHEME SUMMARY
+
+1. Overview
+The Pradhan Mantri Awas Yojana (PMAY) is a flagship housing scheme by the Government of India aimed at providing affordable housing for all, with the goal of "Housing for All." It was originally introduced on 25th June 2015. PMAY has two components: PMAY-Urban (PMAY-U), which caters to urban housing needs, and PMAY-Gramin (PMAY-G, formerly Indira Awas Yojana), which caters to rural housing needs.
+
+2. Credit Linked Subsidy Scheme (CLSS)
+Under PMAY-Urban, a subsidy scheme known as the Credit Linked Subsidy Scheme (CLSS) provides interest subsidies on home loans taken for the purchase, construction, extension, or improvement of a house. It targets the Economically Weaker Section (EWS), Lower Income Group (LIG), and Middle Income Groups (MIG I and MIG II).
+
+3. Eligibility Criteria
+An applicant is eligible for PMAY if all of the following conditions are met:
+a. The beneficiary family should not own a "pucca" house (a permanent, all-weather dwelling unit) anywhere in India, either in their own name or in the name of any family member.
+b. The beneficiary family should not have availed of central assistance under any other housing scheme from the Government of India or State Government.
+c. The beneficiary family should not have already availed a PMAY-CLSS subsidy from any Primary Lending Institution (PLI).
+d. A married couple is eligible for a single subsidy, whether they hold property jointly or separately.
+
+4. Definition of Family
+The "family" under PMAY comprises husband, wife, and unmarried children. An adult earning member, irrespective of marital status, can be treated as a separate household specifically under the MIG category.
+
+5. Income Criteria and Benefits by Category
+- EWS (Economically Weaker Section): Annual household income up to Rs 3,00,000. Eligible carpet area: 30 sqm. Eligible maximum loan amount: Rs 6,00,000.
+- LIG (Lower Income Group): Annual household income between Rs 3,00,001 and Rs 6,00,000. Eligible carpet area: 60 sqm. Eligible maximum loan amount: Rs 6,00,000.
+- MIG I: Annual household income between Rs 6,00,001 and Rs 12,00,000. Eligible carpet area: 160 sqm. Eligible maximum loan amount: Rs 9,00,000.
+- MIG II: Annual household income between Rs 12,00,001 and Rs 18,00,000. Eligible carpet area: 200 sqm. Eligible maximum loan amount: Rs 12,00,000.
+
+6. Women Ownership Requirement
+For the EWS category, ownership or co-ownership by a woman member of the family is required (though not mandatory in cases of construction or extension). This requirement does not apply to the LIG, MIG I, or MIG II categories.
+
+7. Identity and Documentation
+Required documents include Aadhaar number (mandatory for MIG category beneficiaries to receive the benefit), identity proof, address proof, income proof, and property details (allotment letter, property agreement, or possession letter, as applicable). The property must be located in a Statutory Town as per the Census 2011, or a town notified subsequently.
+
+8. Cost Sharing
+The Centre and State Governments divide the expenses of building houses under PMAY-Gramin in a 60:40 ratio in the case of plain areas (with different ratios for hilly/North-Eastern/Union Territory areas).

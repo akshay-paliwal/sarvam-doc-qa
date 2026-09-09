@@ -1,0 +1,26 @@
+AYUSHMAN BHARAT - PRADHAN MANTRI JAN AROGYA YOJANA (AB-PMJAY) - SCHEME SUMMARY
+
+1. Launch
+The flagship scheme of the Prime Minister of India was launched in the state of Goa on 23rd September 2018, along with a National launch in Ranchi, Jharkhand, on the same date. It is implemented by the National Health Authority (NHA) under the Ministry of Health and Family Welfare, Government of India.
+
+2. Objective
+The objective of AB-PMJAY is to reduce catastrophic health expenditure, improve access to quality health care, and reduce out-of-pocket healthcare expenditure for poor and vulnerable families identified through the Socio-Economic Caste Census (SECC) 2011 database of the State/UT, along with estimated existing RSBY (Rashtriya Swasthya Bima Yojana) beneficiary families not figuring in the SECC database. The scheme has subsumed RSBY.
+
+3. Salient Features
+a. AB-PMJAY is the world's largest health insurance/assurance scheme fully financed by the government, with over 50 crore beneficiaries.
+b. It provides a cover of Rs 5 lakh (Rs 500,000) per family per year for secondary and tertiary care hospitalization across public and private empanelled hospitals in India.
+c. There is no cap on family size or age of members.
+d. Coverage includes pre- and post-hospitalization expenses, diagnostic services, and daycare procedures.
+e. Treatment is cashless and paperless at the point of service.
+
+4. Eligibility
+Beneficiaries are identified based on deprivation criteria in the SECC 2011 database. Patients having a PM-JAY Ayushman card, or a Ration card as per SECC data, are eligible. Senior citizens aged 70 years and above who are already availing benefits of other public health insurance schemes (such as CGHS, ECHS, or CAPF health schemes) may choose either their existing scheme or opt for AB-PMJAY; those under private health insurance or ESI schemes are separately eligible to avail AB-PMJAY benefits.
+
+5. Financial Structure
+The expenditure incurred is shared between the Central and State Governments in a specified ratio as per Ministry of Finance guidelines. Total expenditure depends on the actual market-determined premium paid in States/UTs where AB-PMJAY is implemented through insurance companies; in States/UTs implementing via Trust/Society mode, the central share is provided based on actual expenditure or premium ceiling, whichever is lower.
+
+6. How to Avail Benefits
+An Ayushman Bharat Card (PMJAY e-card) is issued to beneficiaries to ensure cashless, paperless, and portable transactions. This card contains the required patient information and must be presented at the time of availing treatment at an empanelled hospital. Beneficiaries can check hospital lists via the official PMJAY website by selecting their state, district, hospital type, and medical specialty.
+
+7. Required Documents for Registration
+Identity and age proof (Aadhaar Card/PAN Card), mobile number, email address, residential address, and family details as per SECC/Ration card records.

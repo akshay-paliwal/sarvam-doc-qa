@@ -1,0 +1,25 @@
+PRADHAN MANTRI KISAN SAMMAN NIDHI (PM-KISAN) - SCHEME SUMMARY
+
+1. Scheme
+The Government, with a view to augment the income of Small and Marginal Farmers, approved a Central Sector Scheme named "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)". The scheme took effect from 01.12.2018 for transfer of benefit to eligible beneficiaries during financial year 2018-19. The cut-off date for determining eligibility of beneficiaries was kept as 01.02.2019.
+
+2. Objective
+With a view to provide income support to all landholding farmer families having cultivable land, the Government launched PM-KISAN. The scheme aims to supplement the financial needs of farmers in procuring various inputs to ensure proper crop health and appropriate yields, commensurate with anticipated farm income. This also protects farmers from falling into the hands of moneylenders for meeting such expenses and helps ensure their continuance in farming activities.
+
+3. Eligibility
+All landholding farmer families are eligible for the scheme, subject to certain exclusion criteria. A "farmer family" is defined as a family consisting of husband, wife, and minor children who own cultivable land as per land records of the concerned state or union territory.
+
+The scheme was initially limited to small and marginal farmers holding up to 2 hectares of land. However, in June 2019, the scope was expanded to cover all landholding farmer families across the country, regardless of the size of their land holding.
+
+Certain categories are excluded from the scheme, including: institutional landholders; farmer families with one or more members belonging to categories such as former or current holders of constitutional posts, former or current Ministers/MPs/MLAs/Mayors/Chairpersons of District Panchayats; serving or retired officers/employees of Central or State Government Ministries/Offices/Departments (with some exceptions for lower-level employees); all superannuated/retired pensioners with monthly pension of Rs 10,000 or more (with some exceptions); persons who paid income tax in the last assessment year; and professionals such as doctors, engineers, lawyers, chartered accountants, and architects registered with professional bodies and practicing.
+
+4. Financial Benefit
+Under the scheme, eligible farmer families receive income support of Rs 6,000 per year, transferred directly into their bank accounts in three equal installments of Rs 2,000 each, released every four months:
+- First installment (April to July): Rs 2,000
+- Second installment (August to November): Rs 2,000
+- Third installment (December to March): Rs 2,000
+
+The amount is transferred directly to the bank account of the beneficiary via Direct Benefit Transfer (DBT). The scheme is fully funded by the Central Government (100% central-sector scheme) and has benefited over 11 crore farmer families since its inception.
+
+5. Registration Process
+Farmers can register through the PM-KISAN portal, the mobile app, or through local Common Service Centres (CSCs). Required documents include Aadhaar card and bank account details. Farmers can check their registration status and installment history through the PM-KISAN portal's "Know Your Status" feature after completing mandatory e-KYC (via Aadhaar OTP or biometric verification at a CSC).

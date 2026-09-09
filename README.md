@@ -27,12 +27,14 @@ metrics, findings, and suggested next steps for extending this project further).
 
 ## Web UI
 `app.py` is a minimal Flask app wrapping the same `ask()`/`SYSTEM_PROMPT` logic as
-`qa_script.py`. Upload a `.txt` file (drag-and-drop or file picker) or paste text, then ask
-questions in a simple chat-style interface. The document text is never stored server-side —
-the browser resends it with every question — so the backend is a single stateless `/ask`
-JSON endpoint.
+`qa_script.py`. Upload a `.txt` or `.pdf` file (drag-and-drop or file picker) or paste text,
+then ask questions in a simple chat-style interface. `.txt` files are read client-side;
+`.pdf` files are posted to a `/extract` endpoint that pulls text server-side with `pypdf`
+and returns it to the browser. Either way, the document text is never stored server-side —
+the browser resends it with every question — so `/ask` stays a single stateless JSON endpoint.
 
 ```
+pip install -r requirements.txt
 export SARVAM_API_KEY=<your key>   # or copy .env.example to .env and fill it in
 python app.py
 ```
@@ -43,8 +45,8 @@ Run `python evaluate.py` to score `qa_script.py`'s answers against `gold_qa.json
 LLM-as-judge for correctness and faithfulness. Outputs `eval_results.json` (raw, machine-readable)
 and `eval_report.md` (human-readable summary + anything flagged for manual spot-check).
 
-Latest run: 14/15 correct (93%), 15/15 faithful (100%) — one answer flagged as "partial"
-for omitting a minor detail (not a hallucination; judge caught the omission correctly).
+Latest run: 13/15 correct (87%), 15/15 faithful (100%) — two answers flagged as "partial"
+for omitting a minor detail (not hallucinations; judge caught the omissions correctly).
 
 ## Hallucination / edge-case testing
 Run `python test_hallucination.py` to probe `qa_script.py` with 12 deliberately unanswerable
@@ -68,3 +70,16 @@ schemes, and correctly identifies and corrects false premises rather than going 
   running out of budget, with no accuracy loss on the gold set — so `ask()` now disables reasoning
   by default. This is itself a notable eval finding: "thinking" mode adds truncation risk without
   improving quality on this kind of grounded, single-document Q&A task.
+- The system prompt's exact wording measurably affects reliability, not just style. The original
+  refusal instruction ("say ... 'I don't know based on the provided document'") got echoed
+  verbatim so often that normal answers also got prefixed with "Based on the document" — annoying
+  but harmless. A first attempt at fixing this instructed the model to reply with an *exact*
+  refusal string when it can't answer; that regressed accuracy on one gold-set question from 4/4
+  correct (old prompt) to ~5/7 correct (new prompt) across repeated runs — the strict refusal
+  instruction made the model second-guess itself into false refusals on borderline-answerable
+  questions. The fix: keep the "answer naturally, no filler phrases" instruction, but soften the
+  refusal instruction to "say so plainly" instead of demanding an exact string, and explicitly
+  tell it to correct false premises rather than just refuse. Re-verified 8/8 on the previously
+  flaky question, plus the full gold-set (87% correct, 100% faithful) and hallucination suite
+  (0% hallucination) after the fix. Lesson: any prompt change needs to be re-validated against
+  the eval suite, not just spot-checked on the case it was meant to fix.

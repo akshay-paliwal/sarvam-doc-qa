@@ -60,11 +60,11 @@
 </head>
 <body>
   <h1>Document Q&A</h1>
-  <p class="sub">Upload a .txt file or paste text below, then ask questions about it.</p>
+  <p class="sub">Upload a .txt or .pdf file or paste text below, then ask questions about it.</p>
 
   <div id="upload-area">
-    <p>Drag &amp; drop a .txt file here, or click to choose one</p>
-    <input type="file" id="file-input" accept=".txt,text/plain" hidden>
+    <p>Drag &amp; drop a .txt or .pdf file here, or click to choose one</p>
+    <input type="file" id="file-input" accept=".txt,.pdf,text/plain,application/pdf" hidden>
   </div>
   <div id="doc-status"></div>
   <textarea id="doc-text" placeholder="...or paste your text here"></textarea>
@@ -89,13 +89,37 @@
 
   function loadFile(file) {
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      docText.value = reader.result;
-      docStatus.textContent = `Loaded "${file.name}" (${reader.result.length.toLocaleString()} characters)`;
-      chat.style.display = 'block';
-    };
-    reader.readAsText(file);
+    const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+    if (isPdf) {
+      loadPdf(file);
+    } else {
+      const reader = new FileReader();
+      reader.onload = () => setDocument(reader.result, file.name);
+      reader.readAsText(file);
+    }
+  }
+
+  async function loadPdf(file) {
+    docStatus.textContent = `Extracting text from "${file.name}"...`;
+    const formData = new FormData();
+    formData.append('file', file);
+    try {
+      const res = await fetch('/extract', { method: 'POST', body: formData });
+      const data = await res.json();
+      if (res.ok) {
+        setDocument(data.text, file.name);
+      } else {
+        docStatus.textContent = data.error || 'Could not extract text from this PDF.';
+      }
+    } catch (err) {
+      docStatus.textContent = 'Network error: ' + err.message;
+    }
+  }
+
+  function setDocument(text, name) {
+    docText.value = text;
+    docStatus.textContent = `Loaded "${name}" (${text.length.toLocaleString()} characters)`;
+    chat.style.display = 'block';
   }
 
   uploadArea.addEventListener('click', () => fileInput.click());

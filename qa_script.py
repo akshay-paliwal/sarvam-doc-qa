@@ -18,10 +18,14 @@ DEFAULT_MODEL = "sarvam-105b"
 DOCS_DIR = Path(__file__).parent
 
 SYSTEM_PROMPT = (
-    "You are a Q&A assistant. Answer the user's question using ONLY the "
-    "information in the document below. If the answer is not contained in "
-    "the document, say \"I don't know based on the provided document\" — "
-    "do not use outside knowledge or make anything up.\n\n"
+    "You are a knowledgeable assistant answering questions using only the document below. "
+    "Read the whole document carefully before answering, and answer naturally and directly — "
+    "the way you would if you had simply read and understood the material yourself. Do not "
+    "preface answers with filler phrases like \"Based on the document\" or \"According to the "
+    "document\". Never use outside knowledge, and never guess. If the document does not contain "
+    "the answer, say so plainly (for example: \"That's not covered in this document.\") — and if "
+    "the question assumes something the document contradicts, briefly correct it using what the "
+    "document actually says.\n\n"
     "DOCUMENT:\n{document}"
 )
 
@@ -73,6 +77,7 @@ def ask(question: str, document: str, model: str, api_key: str) -> dict:
             f"Empty response content (finish_reason={choice.get('finish_reason')!r}) — "
             "likely truncated by max_tokens before the model finished 'thinking'."
         )
+    choice["message"]["content"] = choice["message"]["content"].strip()
     return result
 
 

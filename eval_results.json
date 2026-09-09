@@ -2,10 +2,10 @@
   "summary": {
     "total": 15,
     "errored": 0,
-    "correct": 14,
-    "partial": 0,
-    "incorrect": 1,
-    "accuracy": 0.9333333333333333,
+    "correct": 13,
+    "partial": 2,
+    "incorrect": 0,
+    "accuracy": 0.8666666666666667,
     "faithful": 15,
     "unfaithful": 0,
     "faithfulness_rate": 1.0
@@ -16,165 +16,165 @@
       "document": "pm_kisan",
       "question": "When did the PM-KISAN scheme take effect, and what was the cut-off date for beneficiary eligibility?",
       "gold_answer": "It took effect from 01.12.2018 (retroactively, for financial year 2018-19). The eligibility cut-off date was 01.02.2019.",
-      "model_answer": "\nBased on the document, the PM-KISAN scheme took effect from 01.12.2018 for transfer of benefit to eligible beneficiaries during financial year 2018-19. The cut-off date for determining eligibility of beneficiaries was 01.02.2019.",
+      "model_answer": "The PM-KISAN scheme took effect from 01.12.2018 for transfer of benefit to eligible beneficiaries during financial year 2018-19, and the cut-off date for determining eligibility of beneficiaries was kept as 01.02.2019.",
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model's answer correctly states the effective date of 01.12.2018 for FY 2018-19 and the eligibility cut-off date of 01.02.2019.",
+      "correctness_reasoning": "The model's answer accurately states the scheme's effective date and the beneficiary eligibility cut-off date, matching the factual content of the reference answer.",
       "faithful": true,
-      "faithfulness_reasoning": "The model's answer accurately extracts and restates the two specific dates from the source document without adding any unsupported claims."
+      "faithfulness_reasoning": "Both the effective date and the cut-off date are explicitly stated in the first section of the source document."
     },
     {
       "id": "pmk-2",
       "document": "pm_kisan",
       "question": "How much annual income support do eligible farmer families receive under PM-KISAN, and how is it paid out?",
       "gold_answer": "Rs 6,000 per year, paid via Direct Benefit Transfer in three equal installments of Rs 2,000 each, released every four months (Apr-Jul, Aug-Nov, Dec-Mar).",
-      "model_answer": "\nBased on the document, eligible farmer families receive an annual income support of **Rs 6,000 per year**, which is paid out in **three equal installments of Rs 2,000 each**, released every four months:\n\n- **First installment** (April to July): Rs 2,000\n- **Second installment** (August to November): Rs 2,000\n- **Third installment** (December to March): Rs 2,000\n\nThe amount is transferred directly to the beneficiary's bank account via Direct Benefit Transfer (DBT).",
+      "model_answer": "Eligible farmer families receive an annual income support of Rs 6,000 under PM-KISAN. This amount is paid out in three equal installments of Rs 2,000 each, released every four months: the first installment from April to July, the second from August to November, and the third from December to March. The payments are transferred directly into the beneficiaries' bank accounts via Direct Benefit Transfer (DBT).",
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model accurately states the annual amount of Rs 6,000, the three equal installments of Rs 2,000, the four-month intervals, and the Direct Benefit Transfer method.",
+      "correctness_reasoning": "The model's answer correctly states the annual income support of Rs 6,000, the three equal installments of Rs 2,000, the four-month release schedule, and the Direct Benefit Transfer payment method.",
       "faithful": true,
-      "faithfulness_reasoning": "The model's answer accurately reflects the annual income support amount, installment breakdown, and payment method as stated in the source document."
+      "faithfulness_reasoning": "Every claim in the model's answer is directly and accurately supported by the source document."
     },
     {
       "id": "pmk-3",
       "document": "pm_kisan",
       "question": "Was PM-KISAN always open to all landholding farmers, regardless of land size?",
       "gold_answer": "No. It was initially limited to small and marginal farmers holding up to 2 hectares of land. In June 2019 it was expanded to cover all landholding farmer families regardless of land size.",
-      "model_answer": "\nI don't know based on the provided document.\n\nThe document states that the scheme was initially limited to small and marginal farmers holding up to 2 hectares of land, and that in June 2019, the scope was expanded to cover all landholding farmer families regardless of land size. However, it does not specify when the scheme first opened or whether it was always open to all landholding farmers from the beginning.",
-      "correctness_verdict": "incorrect",
-      "correctness_reasoning": "The model incorrectly claims it does not know, when the provided text clearly states the scheme was initially limited to small and marginal farmers and later expanded, directly answering the question.",
+      "model_answer": "No, PM-KISAN was not always open to all landholding farmers regardless of land size. Initially, the scheme was limited to small and marginal farmers holding up to 2 hectares of land. The scope was expanded to cover all landholding farmer families across the country, regardless of the size of their land holding, only in June 2019.",
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model accurately captures the initial eligibility limit of 2 hectares for small and marginal farmers and the subsequent expansion to all landholding farmers in June 2019.",
       "faithful": true,
-      "faithfulness_reasoning": "The model's answer accurately reflects the document's information about the scheme's initial and expanded eligibility, and correctly states that the document does not specify when the scheme first opened."
+      "faithfulness_reasoning": "The model's answer accurately reflects the source document's statement that PM-KISAN was initially limited to small and marginal farmers holding up to 2 hectares of land before being expanded in June 2019."
     },
     {
       "id": "pmk-4",
       "document": "pm_kisan",
       "question": "Name two categories of people excluded from PM-KISAN.",
       "gold_answer": "Any two of: institutional landholders; current/former holders of constitutional posts or Ministers/MPs/MLAs/Mayors/District Panchayat Chairpersons; serving/retired government officers/employees (with some lower-level exceptions); pensioners with monthly pension Rs 10,000+ (with exceptions); income taxpayers in the last assessment year; registered practicing professionals (doctors, engineers, lawyers, chartered accountants, architects).",
-      "model_answer": "\nBased on the document, two categories of people excluded from the PM-KISAN scheme are:\n\n1. Institutional landholders\n2. Farmer families with one or more members belonging to categories such as former or current holders of constitutional posts, former or current Ministers/MPs/MLAs/Mayors/Chairpersons of District Panchayats\n\nOther excluded categories mentioned in the document include:\n- Serving or retired officers/employees of Central or State Government Ministries/Offices/Departments\n- All superannuated/retired pensioners with monthly pension of Rs 10,000 or more\n- Persons who paid income tax in the last assessment year\n- Professionals such as doctors, engineers, lawyers, chartered accountants, and architects registered with professional bodies and practicing",
-      "correctness_verdict": "correct",
-      "correctness_reasoning": "The model accurately identifies two of the excluded categories (institutional landholders and holders of constitutional posts/ministers/MPs/MLAs) that match the reference answer, and the extra details provided are also factually consistent with the reference.",
+      "model_answer": "Two categories of people excluded from PM-KISAN are:\n\n1. **Institutional landholders**\n2. **Farmer families with one or more members belonging to categories such as former or current holders of constitutional posts, former or current Ministers/MPs/MLAs/Mayors/Chairpersons of District Panchayats**",
+      "correctness_verdict": "partial",
+      "correctness_reasoning": "The model correctly identifies institutional landholders as excluded but misrepresents the second category by framing it as a 'farmer family' exclusion rather than explicitly stating that holders of constitutional posts, Ministers, MPs, MLAs, Mayors, and District Panchayat Chairpersons are excluded as individuals.",
       "faithful": true,
-      "faithfulness_reasoning": "Both of the named excluded categories are directly stated in the source document's eligibility section, and the additional categories listed are also directly supported by the source."
+      "faithfulness_reasoning": "Both categories listed in the model's answer are explicitly mentioned in the source document under the 'Eligibility' section as excluded categories."
     },
     {
       "id": "pmk-5",
       "document": "pm_kisan",
       "question": "What documents does a farmer need to register for PM-KISAN, and how can they check their registration status?",
       "gold_answer": "Aadhaar card and bank account details are required, registering via the PM-KISAN portal, mobile app, or a Common Service Centre. Status can be checked via the portal's 'Know Your Status' feature after completing e-KYC (Aadhaar OTP or biometric verification at a CSC).",
-      "model_answer": "\nBased on the document, a farmer needs the following documents to register for PM-KISAN:\n\n**Required Documents:**\n- Aadhaar card\n- Bank account details\n\n**How to Check Registration Status:**\nFarmers can check their registration status and installment history through the PM-KISAN portal's \"Know Your Status\" feature after completing mandatory e-KYC (via Aadhaar OTP or biometric verification at a CSC).\n\n**Additional Registration Methods:**\nFarmers can also register through:\n- The PM-KISAN portal\n- The mobile app\n- Local Common Service Centres (CSCs)",
+      "model_answer": "To register for PM-KISAN, a farmer needs to provide an Aadhaar card and bank account details. They can register through the PM-KISAN portal, the mobile app, or at local Common Service Centres (CSCs).\n\nAfter completing the mandatory e-KYC\u2014either via Aadhaar OTP or biometric verification at a CSC\u2014a farmer can check their registration status and installment history through the PM-KISAN portal's \"Know Your Status\" feature.",
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model's answer accurately lists the required documents, registration methods, and the status-checking process with e-KYC, matching the reference answer's substance while adding the detail about installment history.",
+      "correctness_reasoning": "The model's answer accurately captures all the essential requirements and methods from the reference, including the necessary documents, registration channels, and the e-KYC-linked status checking process.",
       "faithful": true,
-      "faithfulness_reasoning": "All claims in the model's answer are directly supported by the source document's Section 5."
+      "faithfulness_reasoning": "Every claim in the model's answer, including the required documents, registration channels, mandatory e-KYC, and method to check registration status, is directly supported by the source document."
     },
     {
       "id": "pmjay-1",
       "document": "ayushman_bharat_pmjay",
       "question": "When and where was AB-PMJAY launched?",
       "gold_answer": "It was launched on 23rd September 2018, in the state of Goa, with a simultaneous national launch in Ranchi, Jharkhand.",
-      "model_answer": "\nBased on the provided document, AB-PMJAY was launched on 23rd September 2018 in the state of Goa, along with a National launch in Ranchi, Jharkhand, on the same date.",
+      "model_answer": "The flagship scheme was launched in the state of Goa on 23rd September 2018, along with a national launch in Ranchi, Jharkhand, on the same date.",
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model accurately captures the launch date, the initial state launch in Goa, and the simultaneous national launch in Ranchi, Jharkhand.",
+      "correctness_reasoning": "The model accurately states the launch date of 23rd September 2018, the state of Goa, and the simultaneous national launch in Ranchi, Jharkhand.",
       "faithful": true,
-      "faithfulness_reasoning": "The model's answer accurately states the launch date, the state of Goa, and the national launch location and date as mentioned in the source document."
+      "faithfulness_reasoning": "The model's answer accurately states that the scheme was launched in Goa and Ranchi, Jharkhand on 23rd September 2018, which is directly supported by the source document."
     },
     {
       "id": "pmjay-2",
       "document": "ayushman_bharat_pmjay",
       "question": "What is the annual health insurance cover provided per family under AB-PMJAY, and what does it cover?",
       "gold_answer": "Rs 5 lakh (Rs 500,000) per family per year, covering secondary and tertiary care hospitalization at public and private empanelled hospitals, including pre- and post-hospitalization expenses, diagnostics, and daycare procedures.",
-      "model_answer": "\nBased on the document provided, the annual health insurance cover under AB-PMJAY is **Rs 5 lakh (Rs 500,000) per family per year**.\n\nThis cover is for **secondary and tertiary care hospitalization** across public and private empanelled hospitals in India.\n\nAdditionally, the coverage includes:\n- **Pre- and post-hospitalization expenses**\n- **Diagnostic services**\n- **Daycare procedures**\n\nThe treatment is cashless and paperless at the point of service, and there is no cap on family size or age of members.",
+      "model_answer": "Under AB-PMJAY, the annual health insurance cover provided per family is Rs 5 lakh (Rs 500,000) per year. This cover is for secondary and tertiary care hospitalization across both public and private empanelled hospitals in India. The coverage also includes pre- and post-hospitalization expenses, diagnostic services, and daycare procedures. Treatment is cashless and paperless at the point of service.",
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model accurately states the Rs 5 lakh annual cover and correctly lists the covered components of secondary and tertiary care hospitalization, including pre- and post-hospitalization expenses, diagnostics, and daycare procedures.",
+      "correctness_reasoning": "The model correctly states the Rs 5 lakh annual cover and accurately lists the covered services, adding the valid extra detail about cashless and paperless treatment.",
       "faithful": true,
-      "faithfulness_reasoning": "Every claim in the model's answer is directly supported by the source document."
+      "faithfulness_reasoning": "All claims in the model's answer are directly supported by the source document, specifically the 'Salient Features' and 'How to Avail Benefits' sections."
     },
     {
       "id": "pmjay-3",
       "document": "ayushman_bharat_pmjay",
       "question": "Is there a limit on family size or age of members for AB-PMJAY coverage?",
       "gold_answer": "No, there is no cap on family size or age of members.",
-      "model_answer": "\nBased on the provided document, there is no cap on family size or age of members for AB-PMJAY coverage. This is stated in section 3(c) of the scheme summary: \"There is no cap on family size or age of members.\"",
+      "model_answer": "Yes, there is no limit on family size or age of members for AB-PMJAY coverage. The scheme provides a cover of Rs 5 lakh per family per year for secondary and tertiary care hospitalization, and this coverage applies to all members of the family regardless of their age.",
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model's answer accurately states that there is no cap on family size or age of members for AB-PMJAY coverage, which matches the substance of the reference answer.",
+      "correctness_reasoning": "The model correctly states that there is no limit on family size or age, matching the core fact of the reference answer while adding relevant supplementary details.",
       "faithful": true,
-      "faithfulness_reasoning": "The model's answer directly quotes and accurately reflects the information provided in section 3(c) of the source document."
+      "faithfulness_reasoning": "The model's answer directly reflects the source document's statement that 'There is no cap on family size or age of members' and accurately summarizes the Rs 5 lakh coverage for secondary and tertiary care hospitalization."
     },
     {
       "id": "pmjay-4",
       "document": "ayushman_bharat_pmjay",
       "question": "What database is used to identify AB-PMJAY beneficiaries?",
       "gold_answer": "The Socio-Economic Caste Census (SECC) 2011 database, along with estimated existing RSBY beneficiary families not in the SECC database.",
-      "model_answer": "\nBased on the document, the Socio-Economic Caste Census (SECC) 2011 database is used to identify AB-PMJAY beneficiaries. The document states that beneficiaries are identified based on deprivation criteria in the SECC 2011 database of the State/UT, along with estimated existing RSBY beneficiary families not figuring in the SECC database. Patients having a PM-JAY Ayushman card, or a Ration card as per SECC data, are eligible.",
-      "correctness_verdict": "correct",
-      "correctness_reasoning": "The model correctly identifies the SECC 2011 database as the primary source for AB-PMJAY beneficiaries and accurately includes the additional detail about estimated existing RSBY beneficiary families not in the SECC database.",
+      "model_answer": "The Socio-Economic Caste Census (SECC) 2011 database is used to identify AB-PMJAY beneficiaries. Patients who have a PM-JAY Ayushman card or a Ration card as per SECC data are eligible for the scheme.",
+      "correctness_verdict": "partial",
+      "correctness_reasoning": "The model correctly identifies the SECC 2011 database but omits the important detail about estimated existing RSBY beneficiary families not in the SECC database that is included in the reference answer.",
       "faithful": true,
-      "faithfulness_reasoning": "The model's answer accurately extracts and directly quotes the relevant information from the source document regarding the SECC 2011 database being used to identify beneficiaries, including the additional mention of RSBY families and eligibility criteria."
+      "faithfulness_reasoning": "The model's answer directly extracts the database used for beneficiary identification and the eligibility criteria from the source document without adding any unsupported claims."
     },
     {
       "id": "pmjay-5",
       "document": "ayushman_bharat_pmjay",
       "question": "What documents are required to register for AB-PMJAY?",
       "gold_answer": "Identity and age proof (Aadhaar Card/PAN Card), mobile number, email address, residential address, and family details as per SECC/Ration card records.",
-      "model_answer": "\nBased on the provided document, the following documents are required for registration for AB-PMJAY:\n\n- Identity and age proof (Aadhaar Card/PAN Card)\n- Mobile number\n- Email address\n- Residential address\n- Family details as per SECC/Ration card records",
+      "model_answer": "To register for AB-PMJAY, the required documents are:\n- Identity and age proof (Aadhaar Card or PAN Card)\n- Mobile number\n- Email address\n- Residential address\n- Family details as per SECC/Ration card records",
       "correctness_verdict": "correct",
       "correctness_reasoning": "The model's answer accurately lists all the required documents mentioned in the reference answer without any factual discrepancies.",
       "faithful": true,
-      "faithfulness_reasoning": "The model's answer lists all the documents required for registration exactly as specified in Section 7 of the source document."
+      "faithfulness_reasoning": "The model's answer accurately lists all the required documents mentioned in section 7 of the source document without adding or omitting any claims."
     },
     {
       "id": "pmay-1",
       "document": "pmay_housing",
       "question": "What are the two components of PMAY, and what does each cover?",
       "gold_answer": "PMAY-Urban (PMAY-U) for urban housing needs, and PMAY-Gramin (PMAY-G, formerly Indira Awas Yojana) for rural housing needs.",
-      "model_answer": "\nBased on the document, the two components of PMAY are:\n\n1. **PMAY-Urban (PMAY-U)**: This component caters to urban housing needs.\n2. **PMAY-Gramin (PMAY-G)**: This component caters to rural housing needs (it was formerly known as Indira Awas Yojana).\n\nThe document does not provide additional details about what each component specifically covers beyond their urban and rural focus areas.",
+      "model_answer": "The two components of PMAY are PMAY-Urban (PMAY-U) and PMAY-Gramin (PMAY-G). PMAY-Urban caters to urban housing needs, while PMAY-Gramin (formerly Indira Awas Yojana) caters to rural housing needs.",
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model's answer accurately identifies the two components of PMAY (PMAY-U and PMAY-G) and correctly describes their respective urban and rural coverage, including the additional detail about the former name of PMAY-G.",
+      "correctness_reasoning": "The model correctly identifies the two components of PMAY and accurately describes their coverage, including the additional correct detail about PMAY-G's former name.",
       "faithful": true,
-      "faithfulness_reasoning": "All claims in the model's answer, including the components and their coverage areas, are directly supported by the source document."
+      "faithfulness_reasoning": "The model's answer accurately identifies the two components of PMAY and their respective coverage as stated in the source document's Overview section."
     },
     {
       "id": "pmay-2",
       "document": "pmay_housing",
       "question": "What is the eligible carpet area and maximum loan amount for the EWS income category under PMAY?",
       "gold_answer": "Eligible carpet area of 30 sqm, with a maximum eligible loan amount of Rs 6,00,000.",
-      "model_answer": "\nBased on the document, for the EWS (Economically Weaker Section) income category under PMAY:\n\n- **Eligible carpet area:** 30 sqm\n- **Eligible maximum loan amount:** Rs 6,00,000\n\nThis information is found in section 5 of the document, which outlines the income criteria and benefits by category.",
+      "model_answer": "For the EWS (Economically Weaker Section) income category under PMAY, the eligible carpet area is 30 sqm, and the eligible maximum loan amount is Rs 6,00,000.",
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model's answer accurately states the eligible carpet area of 30 sqm and the maximum loan amount of Rs 6,00,000 for the EWS category under PMAY, matching the reference answer.",
+      "correctness_reasoning": "The model accurately states the eligible carpet area of 30 sqm and the maximum loan amount of Rs 6,00,000 for the EWS category under PMAY.",
       "faithful": true,
-      "faithfulness_reasoning": "The model's answer correctly states the eligible carpet area and maximum loan amount for EWS, which are directly supported by section 5 of the source document."
+      "faithfulness_reasoning": "The model's answer accurately states the eligible carpet area of 30 sqm and maximum loan amount of Rs 6,00,000 for the EWS category, which is directly supported by section 5 of the source document."
     },
     {
       "id": "pmay-3",
       "document": "pmay_housing",
       "question": "What annual household income range qualifies a family for the MIG I category under PMAY?",
       "gold_answer": "Annual household income between Rs 6,00,001 and Rs 12,00,000.",
-      "model_answer": "\nBased on the document, the MIG I category under PMAY has an annual household income range of between Rs 6,00,001 and Rs 12,00,000.",
+      "model_answer": "The annual household income range that qualifies a family for the MIG I category under PMAY is between Rs 6,00,001 and Rs 12,00,000.",
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model's answer accurately states the annual household income range for the MIG I category under PMAY as between Rs 6,00,001 and Rs 12,00,000.",
+      "correctness_reasoning": "The model's answer accurately restates the exact income range for the MIG I category under PMAY as specified in the reference answer.",
       "faithful": true,
-      "faithfulness_reasoning": "The model's answer accurately states the annual household income range for the MIG I category as between Rs 6,00,001 and Rs 12,00,000, which is directly supported by the source document."
+      "faithfulness_reasoning": "The model's answer directly matches the income range specified for the MIG I category in the source document."
     },
     {
       "id": "pmay-4",
       "document": "pmay_housing",
       "question": "Is woman ownership or co-ownership mandatory for PMAY beneficiaries, and does it apply to all income categories?",
       "gold_answer": "Woman ownership/co-ownership is required for the EWS category (though not mandatory in cases of construction or extension). It does not apply to LIG, MIG I, or MIG II categories.",
-      "model_answer": "\nBased on the document, woman ownership or co-ownership is **not mandatory for all income categories** in PMAY.\n\nAccording to section 6 (Women Ownership Requirement):\n- **For the EWS (Economically Weaker Section) category**, ownership or co-ownership by a woman member of the family is required (though not mandatory in cases of construction or extension).\n- **This requirement does not apply to the LIG, MIG I, or MIG II categories.**\n\nSo the answer is: woman ownership or co-ownership is required only for the EWS category, not for all income categories.",
+      "model_answer": "No, woman ownership or co-ownership is not mandatory for all PMAY beneficiaries and does not apply to all income categories.\n\nAccording to the document, for the **EWS (Economically Weaker Section)** category, ownership or co-ownership by a woman member of the family is required, though this is not mandatory in cases of construction or extension. However, this requirement **does not apply** to the **LIG, MIG I, or MIG II** categories.\n\nAdditionally, for **MIG category beneficiaries**, an Aadhaar number is mandatory to receive the benefit, but the document does not state that woman ownership is required for these categories.",
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model accurately states that woman ownership/co-ownership is required for the EWS category (with the noted exception) and does not apply to LIG, MIG I, or MIG II categories.",
+      "correctness_reasoning": "The model correctly states that woman ownership is not mandatory for all PMAY beneficiaries and does not apply to all income categories, accurately reflecting the nuances of the EWS category exception and the exclusion of LIG/MIG categories.",
       "faithful": true,
-      "faithfulness_reasoning": "The model accurately states that woman ownership or co-ownership is required only for the EWS category and not mandatory for all income categories, directly supported by section 6 of the source document."
+      "faithfulness_reasoning": "The model's answer accurately states that woman ownership is not mandatory for all PMAY beneficiaries and does not apply to all income categories, which is directly supported by the source document's section on the Women Ownership Requirement."
     },
     {
       "id": "pmay-5",
       "document": "pmay_housing",
       "question": "What is the cost-sharing ratio between Centre and State Governments for PMAY-Gramin house construction in plain areas?",
       "gold_answer": "60:40 (Centre:State), with different ratios for hilly, North-Eastern, and Union Territory areas.",
-      "model_answer": "\nBased on the provided document, the cost-sharing ratio between the Centre and State Governments for PMAY-Gramin house construction in plain areas is 60:40.",
+      "model_answer": "The cost-sharing ratio between the Centre and State Governments for PMAY-Gramin house construction in plain areas is 60:40.",
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model accurately states the 60:40 cost-sharing ratio for plain areas, which matches the reference answer.",
+      "correctness_reasoning": "The model correctly states the 60:40 Centre-State cost-sharing ratio for PMAY-Gramin in plain areas, which is the core fact from the reference answer.",
       "faithful": true,
-      "faithfulness_reasoning": "The model's answer directly quotes the 60:40 cost-sharing ratio for PMAY-Gramin in plain areas as stated in the source document."
+      "faithfulness_reasoning": "The model's answer directly states the 60:40 cost-sharing ratio for PMAY-Gramin in plain areas, which is explicitly mentioned in the source document."
     }
   ]
 }

@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 from flask import Flask, jsonify, render_template, request
+from pypdf import PdfReader
 
 from qa_script import DEFAULT_MODEL, SYSTEM_PROMPT, chat_completion
 
@@ -40,6 +41,26 @@ MAX_DOCUMENT_CHARS = 50_000
 @app.get("/")
 def index():
     return render_template("index.html")
+
+
+@app.post("/extract")
+def extract_endpoint():
+    file = request.files.get("file")
+    if file is None or not file.filename:
+        return jsonify(error="No file uploaded."), 400
+
+    try:
+        reader = PdfReader(file.stream)
+        text = "\n\n".join(page.extract_text() or "" for page in reader.pages).strip()
+    except Exception as e:
+        return jsonify(error=f"Could not read PDF: {e}"), 400
+
+    if not text:
+        return jsonify(error="No extractable text found in this PDF (it may be scanned/image-only)."), 400
+    if len(text) > MAX_DOCUMENT_CHARS:
+        text = text[:MAX_DOCUMENT_CHARS]
+
+    return jsonify(text=text)
 
 
 @app.post("/ask")

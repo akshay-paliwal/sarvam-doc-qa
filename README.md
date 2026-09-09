@@ -9,7 +9,7 @@ A small project to practice building a RAG-style document Q&A tool on Sarvam AI'
 4. Build a small gold-standard Q&A set (10-15 questions with known-correct answers) (done — see `gold_qa.json`)
 5. Build an evaluation layer: gold-set comparison + LLM-as-judge faithfulness/hallucination check + manual spot-check (done — see `evaluate.py`)
 6. Deliberately test edge cases (unanswerable questions) to observe and document hallucination behavior (done — see `edge_cases.json` / `test_hallucination.py`)
-7. Write up a short project summary in the same structure as a real evaluation framework (baseline -> approach -> metric -> findings -> next steps)
+7. Write up a short project summary in the same structure as a real evaluation framework (baseline -> approach -> metric -> findings -> next steps) (done — see `SUMMARY.md`)
 
 ## Documents
 - `documents/pm_kisan.txt` — PM-KISAN farmer income support scheme
@@ -22,7 +22,8 @@ export SARVAM_API_KEY=<your key>
 ```
 
 ## Next step
-Write up a short project summary (baseline -> approach -> metric -> findings -> next steps).
+All 7 plan steps are done — see `SUMMARY.md` for the full write-up (baseline, approach,
+metrics, findings, and suggested next steps for extending this project further).
 
 ## Evaluation
 Run `python evaluate.py` to score `qa_script.py`'s answers against `gold_qa.json` using an

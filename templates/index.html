@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document Q&A</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font-family: -apple-system, system-ui, sans-serif;
+    max-width: 720px;
+    margin: 40px auto;
+    padding: 0 16px;
+    line-height: 1.5;
+  }
+  h1 { font-size: 1.4rem; margin-bottom: 4px; }
+  p.sub { color: #777; margin-top: 0; }
+
+  #upload-area {
+    border: 2px dashed #999;
+    border-radius: 8px;
+    padding: 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  #upload-area.drag { border-color: #06c; background: rgba(0, 102, 204, 0.06); }
+
+  #doc-status { margin-top: 8px; font-size: 0.9rem; color: #666; min-height: 1.2em; }
+
+  textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 110px;
+    margin-top: 10px;
+    padding: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+  }
+
+  #chat { margin-top: 24px; display: none; }
+  .msg { margin: 16px 0; }
+  .q { font-weight: 600; }
+  .a { white-space: pre-wrap; margin-top: 4px; }
+  .a.loading { color: #777; font-style: italic; }
+  .a.error { color: #c0392b; }
+
+  #ask-row { display: flex; gap: 8px; margin-top: 12px; }
+  #question { flex: 1; padding: 8px; font-size: 0.95rem; }
+  button {
+    padding: 8px 18px;
+    cursor: pointer;
+    border: 1px solid #444;
+    border-radius: 4px;
+    background: #222;
+    color: #fff;
+  }
+  button:disabled { opacity: 0.5; cursor: default; }
+</style>
+</head>
+<body>
+  <h1>Document Q&A</h1>
+  <p class="sub">Upload a .txt file or paste text below, then ask questions about it.</p>
+
+  <div id="upload-area">
+    <p>Drag &amp; drop a .txt file here, or click to choose one</p>
+    <input type="file" id="file-input" accept=".txt,text/plain" hidden>
+  </div>
+  <div id="doc-status"></div>
+  <textarea id="doc-text" placeholder="...or paste your text here"></textarea>
+
+  <div id="chat">
+    <div id="messages"></div>
+    <div id="ask-row">
+      <input type="text" id="question" placeholder="Ask a question about the document...">
+      <button id="ask-btn">Ask</button>
+    </div>
+  </div>
+
+<script>
+  const uploadArea = document.getElementById('upload-area');
+  const fileInput = document.getElementById('file-input');
+  const docStatus = document.getElementById('doc-status');
+  const docText = document.getElementById('doc-text');
+  const chat = document.getElementById('chat');
+  const messages = document.getElementById('messages');
+  const questionInput = document.getElementById('question');
+  const askBtn = document.getElementById('ask-btn');
+
+  function loadFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      docText.value = reader.result;
+      docStatus.textContent = `Loaded "${file.name}" (${reader.result.length.toLocaleString()} characters)`;
+      chat.style.display = 'block';
+    };
+    reader.readAsText(file);
+  }
+
+  uploadArea.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', (e) => loadFile(e.target.files[0]));
+
+  uploadArea.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadArea.classList.add('drag');
+  });
+  uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('drag'));
+  uploadArea.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadArea.classList.remove('drag');
+    loadFile(e.dataTransfer.files[0]);
+  });
+
+  docText.addEventListener('input', () => {
+    docStatus.textContent = '';
+    if (docText.value.trim()) chat.style.display = 'block';
+  });
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  async function ask() {
+    const question = questionInput.value.trim();
+    const document_ = docText.value.trim();
+    if (!question || !document_) return;
+
+    const qDiv = document.createElement('div');
+    qDiv.className = 'msg';
+    qDiv.innerHTML = `<div class="q">Q: ${escapeHtml(question)}</div><div class="a loading">Thinking...</div>`;
+    messages.appendChild(qDiv);
+    questionInput.value = '';
+    askBtn.disabled = true;
+    qDiv.scrollIntoView({ behavior: 'smooth', block: 'end' });
+
+    const aDiv = qDiv.querySelector('.a');
+    try {
+      const res = await fetch('/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ document: document_, question }),
+      });
+      const data = await res.json();
+      aDiv.classList.remove('loading');
+      if (res.ok) {
+        aDiv.textContent = data.answer;
+      } else {
+        aDiv.textContent = data.error || 'Something went wrong.';
+        aDiv.classList.add('error');
+      }
+    } catch (err) {
+      aDiv.classList.remove('loading');
+      aDiv.classList.add('error');
+      aDiv.textContent = 'Network error: ' + err.message;
+    } finally {
+      askBtn.disabled = false;
+      questionInput.focus();
+    }
+  }
+
+  askBtn.addEventListener('click', ask);
+  questionInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') ask(); });
+</script>
+</body>
+</html>

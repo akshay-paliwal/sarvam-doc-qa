@@ -25,6 +25,19 @@ export SARVAM_API_KEY=<your key>
 All 7 plan steps are done — see `SUMMARY.md` for the full write-up (baseline, approach,
 metrics, findings, and suggested next steps for extending this project further).
 
+## Web UI
+`app.py` is a minimal Flask app wrapping the same `ask()`/`SYSTEM_PROMPT` logic as
+`qa_script.py`. Upload a `.txt` file (drag-and-drop or file picker) or paste text, then ask
+questions in a simple chat-style interface. The document text is never stored server-side —
+the browser resends it with every question — so the backend is a single stateless `/ask`
+JSON endpoint.
+
+```
+export SARVAM_API_KEY=<your key>   # or copy .env.example to .env and fill it in
+python app.py
+```
+Then open http://127.0.0.1:5000.
+
 ## Evaluation
 Run `python evaluate.py` to score `qa_script.py`'s answers against `gold_qa.json` using an
 LLM-as-judge for correctness and faithfulness. Outputs `eval_results.json` (raw, machine-readable)

@@ -35,32 +35,41 @@ was then extended with real retrieval (below) and eval hardening (retrieval-qual
 judge-reliability checks).
 
 ## Web UI
-`app.py` is a minimal Flask app wrapping the same `SYSTEM_PROMPT`/`chat_completion()` logic
-as `qa_script.py`. Upload a `.txt` or `.pdf` file (drag-and-drop or file picker) or paste
-text, then ask questions in a simple chat-style interface. `.txt` files are read
-client-side; `.pdf` files are posted to a `/extract` endpoint that pulls text server-side
-with `pypdf` and returns it to the browser. The server stores nothing between requests —
-the browser resends the full document *and* the running conversation history with every
-question, so the model has real multi-turn context (e.g. "why did you say X earlier?")
-without the backend needing a session store. History resets whenever the document changes.
+`app.py` is a minimal Flask app wrapping the same prompts/`chat_completion()` logic as
+`qa_script.py`. Upload a `.txt` or `.pdf` file (drag-and-drop or file picker) or paste text,
+then ask questions in a simple chat-style interface. `.txt` files are read client-side;
+`.pdf` files are posted to a `/extract` endpoint that pulls text server-side with `pypdf`
+(capped at 400,000 characters — comfortably past any real document; if actually hit, the
+UI clearly reports how much was cut, never silently). The server keeps no *conversation*
+state between requests — the browser resends the full document and the running
+conversation history with every question, so the model gets real multi-turn context (e.g.
+"why did you say X earlier?") without a session store.
+
+Documents over ~4,000 characters automatically switch from whole-document context to real
+chunked retrieval (the same engine `qa_script.py --corpus` uses, scoped to just the one
+uploaded document) — chunked, embedded locally, and only the top-k most relevant chunks are
+sent per question. Expand "Retrieved context" under any such answer to see exactly which
+chunks were used and their similarity scores. Chunk embeddings for a given document are
+cached in memory (keyed by content hash, LRU-evicted) so only the *first* question on a
+large document pays the embedding cost.
 
 ```
 pip install -r requirements.txt
 export SARVAM_API_KEY=<your key>   # or copy .env.example to .env and fill it in
 python app.py
 ```
-Then open http://127.0.0.1:5000. (The web UI is single-document mode only — upload one
-document, ask questions about it. Corpus-wide retrieval is a CLI-only capability for now,
-see below.)
+Then open http://127.0.0.1:5000.
 
-## Retrieval (corpus mode)
+## Retrieval (`retrieval.py`)
 Sarvam AI has no embeddings API, so `retrieval.py` computes embeddings locally with
 `sentence-transformers` (`all-MiniLM-L6-v2`, 384-dim) — a common hybrid pattern: a local/
 open embedding model for retrieval, a hosted LLM for generation. Chunking is
 structure-aware: documents are split on their numbered section headers (`"1. Scheme"`,
 `"2. Objective"`, ...) rather than an arbitrary fixed-size window, since that's how these
-documents are actually organized. Embeddings are cached to disk (`.embeddings_cache.pkl`)
-and only recomputed when a document file changes.
+documents are actually organized. This one module backs two different retrieval scopes:
+the CLI's fixed `documents/` corpus (below, disk-cached to `.embeddings_cache.pkl`) and the
+web UI's ad-hoc single uploaded document (above, cached in memory instead, since an
+arbitrary upload isn't a file already sitting in `documents/`).
 
 ```
 python qa_script.py --corpus "Which scheme provides free LPG connections?"
@@ -175,3 +184,18 @@ entirely, not two variants of the same one.
   global top-4, because it had to compete against chunks from other documents. The model's
   behavior in both cases was correct and honest given what it received — this is retrieval
   recall to fix (larger top-k, or a per-document retrieval quota), not a generation bug.
+- A user uploading their "full file" found only 50,000 characters had actually loaded — the
+  web UI's `/extract` endpoint was silently slicing PDF text to `MAX_DOCUMENT_CHARS` with no
+  indication anything was cut. That limit was a leftover from before retrieval mode existed
+  (when the whole document really did have to fit in one request); once large documents go
+  through chunked retrieval instead, there's no reason to cap so low — raised to 400,000
+  chars, and if that's ever actually hit, `/extract` now reports `truncated` plus the real
+  `original_length` so the UI can say so explicitly rather than quietly dropping content.
+  Verified at both ends: a real 79k-char PDF (over the old cap, under the new one) now loads
+  in full, and a real 510k-char PDF correctly reports `truncated: true` with the exact
+  original size. Separately, testing this in the shared browser pane produced a confusing
+  false alarm — a question about an unrelated document returned chunks from a completely
+  different, unrelated file (leftover content from earlier in the same long-lived browser
+  tab that a `ctrl+a`-then-type sequence didn't fully clear) — a reminder to verify the
+  actual state of a test environment (`document.getElementById(...).value.length` here)
+  before concluding the *application* is wrong.

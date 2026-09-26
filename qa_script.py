@@ -51,6 +51,18 @@ CORPUS_SYSTEM_PROMPT = (
     "EXCERPTS:\n{excerpts}"
 )
 
+EXCERPT_SYSTEM_PROMPT = (
+    "You are a knowledgeable assistant answering questions using only the excerpts below, "
+    "retrieved from a longer document. Read all excerpts carefully before answering. Begin "
+    "your answer directly with the content itself — never with a preamble sentence like "
+    "\"Based on the excerpts...\" or \"According to the provided information...\". Never use "
+    "outside knowledge, and never guess. If the excerpts do not contain the answer, say so "
+    "plainly (for example: \"That is not covered by what was retrieved.\") — and if the "
+    "question assumes something the excerpts contradict, briefly correct it using what they "
+    "actually say.\n\n"
+    "EXCERPTS:\n{excerpts}"
+)
+
 
 def load_document(name: str) -> str:
     path = DOCS_DIR / (name if name.endswith(".txt") else f"{name}.txt")

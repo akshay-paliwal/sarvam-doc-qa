@@ -56,11 +56,33 @@
     color: #fff;
   }
   button:disabled { opacity: 0.5; cursor: default; }
+
+  .retrieval-panel { margin-top: 10px; }
+  .retrieval-panel summary {
+    cursor: pointer;
+    font-size: 0.82rem;
+    color: #888;
+    user-select: none;
+  }
+  .retrieval-panel summary:hover { color: #06c; }
+  .chunk {
+    margin-top: 8px;
+    padding: 8px 10px;
+    background: rgba(128, 128, 128, 0.1);
+    border-left: 3px solid #06c;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    white-space: pre-wrap;
+  }
+  .chunk-meta { color: #888; font-size: 0.75rem; margin-bottom: 4px; }
 </style>
 </head>
 <body>
   <h1>Document Q&A</h1>
-  <p class="sub">Upload a .txt or .pdf file or paste text below, then ask questions about it.</p>
+  <p class="sub">Upload a .txt or .pdf file or paste text below, then ask questions about it.
+    Documents over ~4,000 characters automatically switch to chunked retrieval instead of
+    full-document context — expand "Retrieved context" under an answer to see exactly which
+    chunks were used.</p>
 
   <div id="upload-area">
     <p>Drag &amp; drop a .txt or .pdf file here, or click to choose one</p>
@@ -107,7 +129,10 @@
       const res = await fetch('/extract', { method: 'POST', body: formData });
       const data = await res.json();
       if (res.ok) {
-        setDocument(data.text, file.name);
+        const note = data.truncated
+          ? ` — ⚠ truncated from ${data.original_length.toLocaleString()} characters (${data.limit.toLocaleString()} char limit)`
+          : '';
+        setDocument(data.text, file.name, note);
       } else {
         docStatus.textContent = data.error || 'Could not extract text from this PDF.';
       }
@@ -116,9 +141,9 @@
     }
   }
 
-  function setDocument(text, name) {
+  function setDocument(text, name, note) {
     docText.value = text;
-    docStatus.textContent = `Loaded "${name}" (${text.length.toLocaleString()} characters)`;
+    docStatus.textContent = `Loaded "${name}" (${text.length.toLocaleString()} characters)${note || ''}`;
     chat.style.display = 'block';
     resetConversation();
   }
@@ -156,6 +181,27 @@
     return div.innerHTML;
   }
 
+  function renderRetrieval(retrieval) {
+    const details = document.createElement('details');
+    details.className = 'retrieval-panel';
+    const summary = document.createElement('summary');
+    summary.textContent = `Retrieved context (${retrieval.chunks.length} of ${retrieval.total_chunks} chunks)`;
+    details.appendChild(summary);
+    retrieval.chunks.forEach((chunk, i) => {
+      const chunkDiv = document.createElement('div');
+      chunkDiv.className = 'chunk';
+      const meta = document.createElement('div');
+      meta.className = 'chunk-meta';
+      meta.textContent = `#${i + 1} · similarity ${chunk.score.toFixed(3)}`;
+      chunkDiv.appendChild(meta);
+      const text = document.createElement('div');
+      text.textContent = chunk.text;
+      chunkDiv.appendChild(text);
+      details.appendChild(chunkDiv);
+    });
+    return details;
+  }
+
   async function ask() {
     const question = questionInput.value.trim();
     const document_ = docText.value.trim();
@@ -180,6 +226,9 @@
       aDiv.classList.remove('loading');
       if (res.ok) {
         aDiv.textContent = data.answer;
+        if (data.retrieval) {
+          qDiv.appendChild(renderRetrieval(data.retrieval));
+        }
         conversationHistory.push({ role: 'user', content: question });
         conversationHistory.push({ role: 'assistant', content: data.answer });
       } else {

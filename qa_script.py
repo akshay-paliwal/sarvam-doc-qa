@@ -1,9 +1,17 @@
 #!/usr/bin/env python3
-"""Minimal RAG-style Q&A over a single document using Sarvam AI's chat completion API.
+"""RAG-style Q&A over the documents/ corpus using Sarvam AI's chat completion API.
+
+Two modes:
+  1. Single-document mode (the original, still used by evaluate.py/test_hallucination.py):
+     the whole named document is passed as context — no retrieval needed at this scale.
+  2. Corpus mode (--corpus): retrieval.py embeds and chunks every document in documents/,
+     and only the top-k most relevant chunks (across all documents) are passed as context.
+     Use this when you don't know (or don't want to specify) which document has the answer.
 
 Usage:
     export SARVAM_API_KEY=<your key>
     python qa_script.py pm_kisan "How much money do farmers get per year?"
+    python qa_script.py --corpus "Which scheme provides free LPG connections?"
 """
 
 import argparse
@@ -15,7 +23,7 @@ import requests
 
 API_URL = "https://api.sarvam.ai/v1/chat/completions"
 DEFAULT_MODEL = "sarvam-105b"
-DOCS_DIR = Path(__file__).parent
+DOCS_DIR = Path(__file__).parent / "documents"
 
 SYSTEM_PROMPT = (
     "You are a knowledgeable assistant answering questions using only the document below. "
@@ -27,6 +35,20 @@ SYSTEM_PROMPT = (
     "the question assumes something the document contradicts, briefly correct it using what the "
     "document actually says.\n\n"
     "DOCUMENT:\n{document}"
+)
+
+CORPUS_SYSTEM_PROMPT = (
+    "You are a knowledgeable assistant answering questions using only the excerpts below, "
+    "retrieved from a corpus of government scheme documents and each labeled with its source. "
+    "Read all excerpts carefully before answering. Begin your answer directly with the content "
+    "itself — even when listing multiple schemes — never with a preamble sentence like \"Based "
+    "on the excerpts...\" or \"According to the provided information...\". When you reference "
+    "where something comes from, name the specific scheme (for example \"PM-KISAN provides...\") "
+    "rather than referring to \"the excerpts\" or \"the document\". Never use outside knowledge, "
+    "and never guess. If the excerpts do not contain the answer, say so plainly (for example: "
+    "\"That is not covered by what was retrieved.\") — and if the question assumes something the "
+    "excerpts contradict, briefly correct it using what they actually say.\n\n"
+    "EXCERPTS:\n{excerpts}"
 )
 
 
@@ -81,10 +103,36 @@ def ask(question: str, document: str, model: str, api_key: str) -> dict:
     return result
 
 
+def ask_corpus(question: str, model: str, api_key: str, top_k: int = 4) -> dict:
+    """Answer a question via retrieval across every document in documents/, rather than one
+    named document. Returns (api_result, retrieved) so callers can inspect what was retrieved."""
+    import retrieval  # lazy: avoids loading the embedding model for single-document mode
+
+    chunks, embeddings = retrieval.build_index()
+    retrieved = retrieval.retrieve(question, chunks, embeddings, top_k=top_k)
+
+    excerpts = "\n\n".join(f"[Source: {chunk.doc}]\n{chunk.text}" for chunk, _score in retrieved)
+    messages = [
+        {"role": "system", "content": CORPUS_SYSTEM_PROMPT.format(excerpts=excerpts)},
+        {"role": "user", "content": question},
+    ]
+    result = chat_completion(messages, model, api_key, reasoning_effort=None)
+    choice = result["choices"][0]
+    if choice["message"]["content"] is None:
+        raise ValueError(
+            f"Empty response content (finish_reason={choice.get('finish_reason')!r}) — "
+            "likely truncated by max_tokens before the model finished 'thinking'."
+        )
+    choice["message"]["content"] = choice["message"]["content"].strip()
+    return result, retrieved
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Ask a question about a scheme document via Sarvam AI.")
-    parser.add_argument("document", help="Document name, e.g. pm_kisan, ayushman_bharat_pmjay, pmay_housing")
+    parser = argparse.ArgumentParser(description="Ask a question about the scheme document corpus via Sarvam AI.")
+    parser.add_argument("document", nargs="?", help="Document name (omit this when using --corpus)")
     parser.add_argument("question", help="Question to ask")
+    parser.add_argument("--corpus", action="store_true", help="Retrieve across the whole documents/ corpus instead of one named document")
+    parser.add_argument("--top-k", type=int, default=4, help="Chunks to retrieve in --corpus mode (default: 4)")
     parser.add_argument("--model", default=DEFAULT_MODEL, help=f"Sarvam model (default: {DEFAULT_MODEL})")
     args = parser.parse_args()
 
@@ -92,12 +140,19 @@ def main():
     if not api_key:
         sys.exit("Set SARVAM_API_KEY in your environment.")
 
-    try:
-        document = load_document(args.document)
-    except FileNotFoundError as e:
-        sys.exit(str(e))
+    if args.corpus:
+        result, retrieved = ask_corpus(args.question, args.model, api_key, top_k=args.top_k)
+        sources = ", ".join(sorted({chunk.doc for chunk, _score in retrieved}))
+        print(f"[retrieved from: {sources}]\n", file=sys.stderr)
+    else:
+        if not args.document:
+            sys.exit("Provide a document name, or pass --corpus to search the whole corpus.")
+        try:
+            document = load_document(args.document)
+        except FileNotFoundError as e:
+            sys.exit(str(e))
+        result = ask(args.question, document, args.model, api_key)
 
-    result = ask(args.question, document, args.model, api_key)
     answer = result["choices"][0]["message"]["content"]
     print(answer)
 

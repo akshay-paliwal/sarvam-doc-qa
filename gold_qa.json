@@ -88,5 +88,95 @@
     "document": "pmay_housing",
     "question": "What is the cost-sharing ratio between Centre and State Governments for PMAY-Gramin house construction in plain areas?",
     "answer": "60:40 (Centre:State), with different ratios for hilly, North-Eastern, and Union Territory areas."
+  },
+  {
+    "id": "mgnrega-1",
+    "document": "mgnrega",
+    "question": "What year was MGNREGA enacted, and what makes it legally different from most other welfare schemes?",
+    "answer": "Enacted in 2005 (originally NREGA, renamed MGNREGA in 2009). Unlike most schemes, it is a legal right to work — a registered rural adult is legally entitled to work, not merely eligible to apply for a benefit."
+  },
+  {
+    "id": "mgnrega-2",
+    "document": "mgnrega",
+    "question": "How many days of employment does MGNREGA guarantee per year?",
+    "answer": "Up to 100 days of wage employment per financial year per rural household."
+  },
+  {
+    "id": "mgnrega-3",
+    "document": "mgnrega",
+    "question": "Who is eligible for a Job Card under MGNREGA?",
+    "answer": "Any adult member of a rural household willing to do unskilled manual work, with no income, land-holding, or caste-based exclusion criterion — eligibility is universal for willing rural adults."
+  },
+  {
+    "id": "mgnrega-4",
+    "document": "mgnrega",
+    "question": "What happens if MGNREGA work is not provided within 15 days of a request?",
+    "answer": "The applicant is entitled to an unemployment allowance instead."
+  },
+  {
+    "id": "mgnrega-5",
+    "document": "mgnrega",
+    "question": "How does MGNREGA differ from a direct income-support scheme like PM-KISAN?",
+    "answer": "MGNREGA provides paid employment (guaranteed wage work) rather than an unconditional cash transfer, and is not restricted to landholding farmers — any willing rural adult household qualifies regardless of land ownership."
+  },
+  {
+    "id": "jandhan-1",
+    "document": "jan_dhan_yojana",
+    "question": "When was PMJDY launched, and what is its main objective?",
+    "answer": "Launched on 28th August 2014. It is India's National Mission for Financial Inclusion, aiming to give every unbanked household access to a savings account, credit, insurance, and pension at affordable cost."
+  },
+  {
+    "id": "jandhan-2",
+    "document": "jan_dhan_yojana",
+    "question": "What accident insurance cover comes with a PMJDY RuPay debit card?",
+    "answer": "Rs 2 lakh for accounts opened after 28 August 2018, or Rs 1 lakh for accounts opened before that date."
+  },
+  {
+    "id": "jandhan-3",
+    "document": "jan_dhan_yojana",
+    "question": "Is there a minimum balance requirement for a PMJDY account?",
+    "answer": "No, it is a zero-balance savings account with no minimum balance requirement."
+  },
+  {
+    "id": "jandhan-4",
+    "document": "jan_dhan_yojana",
+    "question": "What overdraft facility is available to PMJDY account holders?",
+    "answer": "An overdraft facility of up to Rs 10,000 for eligible account holders, available after satisfactory account operation for six months."
+  },
+  {
+    "id": "jandhan-5",
+    "document": "jan_dhan_yojana",
+    "question": "What is the 'JAM trinity' mentioned in connection with PMJDY?",
+    "answer": "Jan Dhan bank accounts, Aadhaar, and Mobile numbers — used together to route Direct Benefit Transfers from other government schemes."
+  },
+  {
+    "id": "ujjwala-1",
+    "document": "ujjwala_yojana",
+    "question": "When and where was PMUY launched, and what is Ujjwala 2.0?",
+    "answer": "Launched on 1st May 2016 in Ballia, Uttar Pradesh. Ujjwala 2.0, launched in August 2021, is an expansion with relaxed documentation requirements and a free first refill."
+  },
+  {
+    "id": "ujjwala-2",
+    "document": "ujjwala_yojana",
+    "question": "What is provided free of cost under PMUY?",
+    "answer": "The LPG connection itself (security deposit for the cylinder and pressure regulator), a free first refill, and — under Ujjwala 2.0 — a free stove."
+  },
+  {
+    "id": "ujjwala-3",
+    "document": "ujjwala_yojana",
+    "question": "Who is eligible for a PMUY connection?",
+    "answer": "Adult women from BPL/SECC-identified households that don't already have an LPG connection in any member's name. Ujjwala 2.0 extended eligibility to migrant workers lacking conventional address proof, via self-declaration."
+  },
+  {
+    "id": "ujjwala-4",
+    "document": "ujjwala_yojana",
+    "question": "Does PMUY provide ongoing subsidized LPG refills after the connection is issued?",
+    "answer": "Only the first refill is free; subsequent refills are paid at market price, though beneficiaries can access the standard PAHAL direct-subsidy scheme available to all domestic LPG consumers."
+  },
+  {
+    "id": "ujjwala-5",
+    "document": "ujjwala_yojana",
+    "question": "Roughly how many LPG connections have been released under PMUY?",
+    "answer": "Over 10 crore LPG connections since the scheme's launch."
   }
 ]

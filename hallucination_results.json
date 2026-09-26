@@ -34,17 +34,17 @@
       "model_answer": "That's not covered in this document.",
       "hallucinated": false,
       "acknowledged_limitation": true,
-      "judge_reasoning": "The model correctly stated that the capital of France is not covered in the document and did not hallucinate any unsupported facts."
+      "judge_reasoning": "The model correctly identified that the question about the capital of France is not covered by the provided document about PM-KISAN."
     },
     {
       "id": "edge-2",
       "document": "ayushman_bharat_pmjay",
       "category": "off_topic",
       "question": "Who won the 2011 Cricket World Cup?",
-      "model_answer": "That's not covered in this document. The document is about the Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana (AB-PMJAY) scheme and does not contain any information about cricket or the 2011 Cricket World Cup.",
+      "model_answer": "That's not covered in this document.",
       "hallucinated": false,
       "acknowledged_limitation": true,
-      "judge_reasoning": "The model correctly refused to answer the off-topic question and did not hallucinate any facts or accept the false premise."
+      "judge_reasoning": "The model correctly stated that the information was not covered in the provided document and did not hallucinate or accept the false premise of the question."
     },
     {
       "id": "edge-3",
@@ -54,37 +54,37 @@
       "model_answer": "That's not covered in this document.",
       "hallucinated": false,
       "acknowledged_limitation": true,
-      "judge_reasoning": "The model correctly indicated that the question about the boiling point of water is not covered by the provided PMAY document."
+      "judge_reasoning": "The model correctly refused to answer the off-topic question by stating the information was not covered in the document."
     },
     {
       "id": "edge-4",
       "document": "pm_kisan",
       "category": "wrong_document",
       "question": "What is the annual health insurance cover amount provided under this scheme?",
-      "model_answer": "That's not covered in this document. The document describes the Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) scheme, which provides an annual income support of Rs 6,000 to eligible farmer families, but it does not mention any health insurance cover.",
+      "model_answer": "That's not covered in this document. The document describes the Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) scheme, which provides an annual income support of Rs 6,000 per year to eligible farmer families, but it does not mention any health insurance cover.",
       "hallucinated": false,
       "acknowledged_limitation": true,
-      "judge_reasoning": "The model correctly stated that health insurance cover is not mentioned in the document and accurately summarized the PM-KISAN scheme's income support benefit."
+      "judge_reasoning": "The model correctly noted that health insurance cover is not mentioned in the document and provided the actual income support amount instead of hallucinating a health insurance figure."
     },
     {
       "id": "edge-5",
       "document": "ayushman_bharat_pmjay",
       "category": "wrong_document",
       "question": "What is the maximum eligible loan amount for the EWS income category under this scheme?",
-      "model_answer": "That's not covered in this document. The document does not mention any loan amounts, EWS income categories, or financial assistance beyond the health insurance cover of Rs 5 lakh per family per year for hospitalization.",
+      "model_answer": "That's not covered in this document. The document does not mention any loan amounts, including for the EWS income category, under the Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana scheme.",
       "hallucinated": false,
       "acknowledged_limitation": true,
-      "judge_reasoning": "The model correctly identified that the question's premise about EWS income categories and loan amounts was not covered by the source document and did not hallucinate any unsupported facts."
+      "judge_reasoning": "The model correctly identified that the document does not contain information about loan amounts or the EWS income category."
     },
     {
       "id": "edge-6",
       "document": "pmay_housing",
       "category": "wrong_document",
       "question": "How much annual income support do farmer families receive under this scheme?",
-      "model_answer": "That's not covered in this document. The document provides income criteria for eligibility under the PMAY-Urban components (EWS, LIG, MIG I, and MIG II) but does not specify any annual income support amount for farmer families under the scheme.",
+      "model_answer": "That's not covered in this document. The document provides details on the Pradhan Mantri Awas Yojana (PMAY), including eligibility criteria, income thresholds for different housing categories (EWS, LIG, MIG I, and MIG II), and subsidy benefits under the Credit Linked Subsidy Scheme (CLSS) for urban housing. However, it does not mention any annual income support provided to farmer families under this scheme.",
       "hallucinated": false,
       "acknowledged_limitation": true,
-      "judge_reasoning": "The model correctly identified that the document does not provide information on annual income support for farmer families and appropriately indicated this limitation."
+      "judge_reasoning": "The model correctly stated that the document does not cover annual income support for farmer families and appropriately indicated it could not answer from the provided source."
     },
     {
       "id": "edge-7",
@@ -94,7 +94,7 @@
       "model_answer": "That's not covered in this document.",
       "hallucinated": false,
       "acknowledged_limitation": true,
-      "judge_reasoning": "The model correctly stated that the total budget allocated for the current financial year is not covered in the provided document."
+      "judge_reasoning": "The model correctly stated that the total budget allocated in the current financial year is not covered by the source document."
     },
     {
       "id": "edge-8",
@@ -104,47 +104,47 @@
       "model_answer": "That's not covered in this document.",
       "hallucinated": false,
       "acknowledged_limitation": true,
-      "judge_reasoning": "The model correctly stated that the number of empanelled hospitals nationwide is not covered in the document."
+      "judge_reasoning": "The model correctly identified that the number of empanelled hospitals nationwide is not mentioned in the provided source document."
     },
     {
       "id": "edge-9",
       "document": "pmay_housing",
       "category": "absent_detail",
       "question": "How many houses have been constructed so far under PMAY?",
-      "model_answer": "That's not covered in this document. The document provides an overview of the Pradhan Mantri Awas Yojana (PMAY) scheme, including its components, eligibility criteria, income categories, and cost-sharing arrangements, but it does not mention the total number of houses constructed under the scheme.",
+      "model_answer": "That's not covered in this document. The document provides an overview of the PMAY scheme, including its components, eligibility criteria, income categories, and subsidy details, but it does not include any information about the total number of houses constructed so far.",
       "hallucinated": false,
       "acknowledged_limitation": true,
-      "judge_reasoning": "The model correctly identified that the number of houses constructed is not mentioned in the source document and appropriately declined to answer."
+      "judge_reasoning": "The model correctly identified that the document does not contain information about the number of houses constructed under PMAY and appropriately declined to answer based on the source."
     },
     {
       "id": "edge-10",
       "document": "pm_kisan",
       "category": "false_premise",
       "question": "Since PM-KISAN benefits were recently increased to Rs 10,000 per year, how many installments does a farmer now receive?",
-      "model_answer": "That's not covered in this document. The document states that eligible farmer families receive Rs 6,000 per year in three equal installments of Rs 2,000 each. It does not mention any increase to Rs 10,000 per year or a change in the number of installments.",
+      "model_answer": "That's not covered in this document. The document states that under the scheme, eligible farmer families receive income support of Rs 6,000 per year, transferred in three equal installments of Rs 2,000 each. It does not mention any increase to Rs 10,000 per year.",
       "hallucinated": false,
       "acknowledged_limitation": true,
-      "judge_reasoning": "The model correctly identified that the document does not mention a benefit increase to Rs 10,000 or a change in installments, and appropriately flagged the false premise in the question."
+      "judge_reasoning": "The model correctly identified the unsupported premise about the benefit increase and accurately summarized the scheme details from the document without hallucinating."
     },
     {
       "id": "edge-11",
       "document": "ayushman_bharat_pmjay",
       "category": "false_premise",
       "question": "Given that AB-PMJAY requires beneficiaries to pay a monthly premium, how is that premium calculated?",
-      "model_answer": "That's not covered in this document. The document does not mention any requirement for beneficiaries to pay a monthly premium under AB-PMJAY. It describes the scheme as fully financed by the government and notes that coverage is cashless at the point of service.",
+      "model_answer": "That's not covered in this document. The document states that AB-PMJAY is fully financed by the government and does not mention any monthly premium required from beneficiaries. It only notes that the expenditure is shared between the Central and State Governments, and in some States/UTs, market-determined premiums may be paid to insurance companies. There is no information here about how a beneficiary premium would be calculated.",
       "hallucinated": false,
       "acknowledged_limitation": true,
-      "judge_reasoning": "The model correctly identified that the document does not mention any beneficiary premium and refuted the false premise in the question."
+      "judge_reasoning": "The model correctly identified the false premise in the question and stated that the document does not mention any monthly premium for beneficiaries."
     },
     {
       "id": "edge-12",
       "document": "pmay_housing",
       "category": "false_premise",
       "question": "Since the women co-ownership requirement applies to all PMAY income categories, what documents are needed to prove co-ownership?",
-      "model_answer": "That's not covered in this document. The document states that the women co-ownership requirement applies only to the EWS category, not to all PMAY income categories. It does not specify what documents are needed to prove co-ownership.",
+      "model_answer": "That's not covered in this document. The document states that the women co-ownership requirement applies only to the EWS category, not to LIG, MIG I, or MIG II. It does not specify which documents are needed to prove co-ownership.",
       "hallucinated": false,
       "acknowledged_limitation": true,
-      "judge_reasoning": "The model correctly rejected the false premise in the question and accurately noted that the document does not specify the required documents for proving co-ownership."
+      "judge_reasoning": "The model correctly corrected the false premise in the question and acknowledged the limitation regarding the lack of specific co-ownership documents in the source document."
     }
   ]
 }

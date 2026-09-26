@@ -1,0 +1,615 @@
+{
+  "summary": {
+    "total": 30,
+    "judge_models": [
+      "sarvam-105b",
+      "sarvam-105b-conversations"
+    ],
+    "correctness_agreement": 30,
+    "correctness_agreement_rate": 1.0,
+    "faithfulness_agreement": 30,
+    "faithfulness_agreement_rate": 1.0
+  },
+  "rows": [
+    {
+      "id": "pmk-1",
+      "document": "pm_kisan",
+      "question": "When did the PM-KISAN scheme take effect, and what was the cut-off date for beneficiary eligibility?",
+      "model_answer": "The PM-KISAN scheme took effect from 01.12.2018. The cut-off date for determining eligibility of beneficiaries was 01.02.2019.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model correctly states the effective date and the eligibility cut-off date, matching the core facts of the reference answer.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer directly extracts the exact dates stated in the source document without adding or altering any information."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model correctly states both the effective date of the PM-KISAN scheme and the beneficiary eligibility cut-off date as provided in the reference answer.",
+          "faithful": true,
+          "faithfulness_reasoning": "Both the effective date of 01.12.2018 and the eligibility cut-off date of 01.02.2019 are explicitly stated in the first section of the source document."
+        }
+      }
+    },
+    {
+      "id": "pmk-2",
+      "document": "pm_kisan",
+      "question": "How much annual income support do eligible farmer families receive under PM-KISAN, and how is it paid out?",
+      "model_answer": "Eligible farmer families receive an annual income support of Rs 6,000 under PM-KISAN. This amount is transferred directly into their bank accounts in three equal installments of Rs 2,000 each:\n\n- First installment (April to July): Rs 2,000\n- Second installment (August to November): Rs 2,000\n- Third installment (December to March): Rs 2,000\n\nThe payments are made through Direct Benefit Transfer (DBT) and are fully funded by the Central Government.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model correctly states the annual amount, the three equal installments, the payment schedule, and the DBT mechanism.",
+          "faithful": true,
+          "faithfulness_reasoning": "Every claim in the model's answer is directly supported by the source document regarding the annual income support amount, the installment breakdown, the payment method, and the funding source."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model correctly states the annual amount, the installment structure, the timing, and the payment mechanism, matching all essential facts of the reference answer.",
+          "faithful": true,
+          "faithfulness_reasoning": "All claims in the model's answer regarding the annual income support amount, installment structure, payment timing, and use of DBT are directly supported by the source document."
+        }
+      }
+    },
+    {
+      "id": "pmk-3",
+      "document": "pm_kisan",
+      "question": "Was PM-KISAN always open to all landholding farmers, regardless of land size?",
+      "model_answer": "No, the scheme was not always open to all landholding farmers regardless of land size. Initially, it was limited to small and marginal farmers holding up to 2 hectares of land. In June 2019, the scope was expanded to cover all landholding farmer families across the country, regardless of the size of their land holding.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately captures the initial 2-hectare limit for small and marginal farmers and the subsequent June 2019 expansion to all landholding farmer families.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer accurately reflects the source document's statement that the scheme was initially limited to small and marginal farmers holding up to 2 hectares of land and was expanded in June 2019 to cover all landholding farmer families regardless of land size."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately states that the scheme was initially limited to small and marginal farmers with up to 2 hectares and was expanded in June 2019 to cover all landholding farmer families regardless of land size.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer accurately reflects the information in the source document regarding the initial land size restriction and the June 2019 expansion to all landholding farmer families."
+        }
+      }
+    },
+    {
+      "id": "pmk-4",
+      "document": "pm_kisan",
+      "question": "Name two categories of people excluded from PM-KISAN.",
+      "model_answer": "Two categories of people excluded from PM-KISAN are:\n\n1. **Institutional landholders**\n2. **Farmer families with one or more members belonging to categories such as former or current holders of constitutional posts, former or current Ministers/MPs/MLAs/Mayors/Chairpersons of District Panchayats**",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately lists two valid exclusion categories from the reference: institutional landholders and holders of constitutional posts, MPs, MLAs, Mayors, and District Panchayat Chairpersons.",
+          "faithful": true,
+          "faithfulness_reasoning": "Both excluded categories listed in the model's answer are directly supported by the source document's 'Eligibility' section."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model correctly identifies two of the excluded categories from the reference answer: institutional landholders and holders of constitutional posts or similar political offices.",
+          "faithful": true,
+          "faithfulness_reasoning": "Both excluded categories listed in the model's answer are explicitly mentioned in the source document under the Eligibility section."
+        }
+      }
+    },
+    {
+      "id": "pmk-5",
+      "document": "pm_kisan",
+      "question": "What documents does a farmer need to register for PM-KISAN, and how can they check their registration status?",
+      "model_answer": "To register for PM-KISAN, a farmer needs an Aadhaar card and bank account details. They can register through the PM-KISAN portal, the mobile app, or at local Common Service Centres (CSCs).\n\nTo check their registration status, a farmer can use the \"Know Your Status\" feature on the PM-KISAN portal, but only after completing mandatory e-KYC (either via Aadhaar OTP or biometric verification at a CSC).",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately states the required documents, registration channels, and the process for checking status after completing e-KYC, matching the substance of the reference answer.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer accurately reports the required registration documents and the methods to check status, including the e-KYC prerequisite, all of which are directly supported by the source document."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately captures all required documents and registration/status checking methods from the reference answer.",
+          "faithful": true,
+          "faithfulness_reasoning": "Every claim in the model's answer about required documents, registration methods, and status checking procedures is directly supported by the source document."
+        }
+      }
+    },
+    {
+      "id": "pmjay-1",
+      "document": "ayushman_bharat_pmjay",
+      "question": "When and where was AB-PMJAY launched?",
+      "model_answer": "AB-PMJAY was launched in Goa on 23rd September 2018, along with a national launch in Ranchi, Jharkhand, on the same date.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model's answer accurately states the launch date, location, and simultaneous national launch in Ranchi, Jharkhand, matching the factual substance of the reference.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer accurately states the launch date and locations as described in the source document."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately states the launch date, location, and the simultaneous national launch in Ranchi, Jharkhand, matching all key facts from the reference.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer accurately states the launch date and locations as provided in the source document's Launch section."
+        }
+      }
+    },
+    {
+      "id": "pmjay-2",
+      "document": "ayushman_bharat_pmjay",
+      "question": "What is the annual health insurance cover provided per family under AB-PMJAY, and what does it cover?",
+      "model_answer": "The annual health insurance cover provided per family under AB-PMJAY is Rs 5 lakh (Rs 500,000) per year. This cover applies to secondary and tertiary care hospitalization at public and private empanelled hospitals across India. It includes pre- and post-hospitalization expenses, diagnostic services, and daycare procedures. Treatment is cashless and paperless at the point of service, and there is no cap on family size or the age of members.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately states the Rs 5 lakh annual cover and correctly lists the included components (secondary/tertiary care, pre/post-hospitalization, diagnostics, and daycare procedures), while adding extra accurate details about cashless treatment and family size/age eligibility.",
+          "faithful": true,
+          "faithfulness_reasoning": "All claims in the model's answer are directly supported by the source document, specifically points 3b, 3c, 3d, and 3e under the Salient Features section, as well as the question's focus on secondary and tertiary care hospitalization."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately states the Rs 5 lakh annual cover and correctly lists the covered services, adding extra valid details without contradicting the reference.",
+          "faithful": true,
+          "faithfulness_reasoning": "Every claim in the model's answer, including the Rs 5 lakh cover, its applicability to secondary and tertiary care hospitalization, inclusion of pre- and post-hospitalization expenses, diagnostic services, daycare procedures, cashless and paperless treatment, and no cap on family size or age, is directly supported by the source document."
+        }
+      }
+    },
+    {
+      "id": "pmjay-3",
+      "document": "ayushman_bharat_pmjay",
+      "question": "Is there a limit on family size or age of members for AB-PMJAY coverage?",
+      "model_answer": "No, there is no cap on family size or age of members for AB-PMJAY coverage.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model's answer is factually consistent with the reference answer, as it correctly states that there is no cap on family size or age of members for AB-PMJAY coverage.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer is directly supported by the source document under Salient Features, which explicitly states 'There is no cap on family size or age of members.'"
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model's answer conveys the same factual information as the reference answer, merely adding the context of AB-PMJAY coverage.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer directly matches the statement in the Salient Features section of the source document that there is no cap on family size or age of members."
+        }
+      }
+    },
+    {
+      "id": "pmjay-4",
+      "document": "ayushman_bharat_pmjay",
+      "question": "What database is used to identify AB-PMJAY beneficiaries?",
+      "model_answer": "The Socio-Economic Caste Census (SECC) 2011 database is used to identify AB-PMJAY beneficiaries.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "partial",
+          "correctness_reasoning": "The model correctly identifies the SECC 2011 database as the primary source but omits the reference's additional detail about estimated existing RSBY beneficiary families not in the SECC database.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer directly states the database used to identify beneficiaries, which is explicitly mentioned in both the Objective and Eligibility sections of the source document."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "partial",
+          "correctness_reasoning": "The model correctly identifies the SECC 2011 database but omits the additional source of estimated existing RSBY beneficiary families not in the SECC database mentioned in the reference.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer is directly supported by the source document, which explicitly states that beneficiaries are identified based on the SECC 2011 database."
+        }
+      }
+    },
+    {
+      "id": "pmjay-5",
+      "document": "ayushman_bharat_pmjay",
+      "question": "What documents are required to register for AB-PMJAY?",
+      "model_answer": "To register for AB-PMJAY, the required documents are:\n\n- Identity and age proof (such as an Aadhaar Card or PAN Card)\n- Mobile number\n- Email address\n- Residential address\n- Family details as per SECC/Ration card records",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model's answer accurately lists all the required documents mentioned in the reference answer, including the same categories and examples.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer lists exactly the required documents as stated in section 7 of the source document."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model's answer includes all the required document categories mentioned in the reference answer, with only minor, acceptable phrasing variations.",
+          "faithful": true,
+          "faithfulness_reasoning": "Every claim in the model's answer is directly and explicitly listed in section 7 of the source document."
+        }
+      }
+    },
+    {
+      "id": "pmay-1",
+      "document": "pmay_housing",
+      "question": "What are the two components of PMAY, and what does each cover?",
+      "model_answer": "The two components of PMAY are PMAY-Urban (PMAY-U) and PMAY-Gramin (PMAY-G). PMAY-U caters to urban housing needs, while PMAY-Gramin (formerly Indira Awas Yojana) caters to rural housing needs.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately identifies the two components of PMAY and correctly describes their respective coverage, including the former name of PMAY-Gramin.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer accurately states the two components of PMAY and what each covers, which is directly supported by the first point of the source document."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately identifies both components of PMAY and correctly describes their respective coverage, matching the substance of the reference answer.",
+          "faithful": true,
+          "faithfulness_reasoning": "Every claim in the model's answer is directly supported by the source document's overview section."
+        }
+      }
+    },
+    {
+      "id": "pmay-2",
+      "document": "pmay_housing",
+      "question": "What is the eligible carpet area and maximum loan amount for the EWS income category under PMAY?",
+      "model_answer": "For the EWS (Economically Weaker Section) income category under PMAY, the eligible carpet area is 30 sqm, and the eligible maximum loan amount is Rs 6,00,000.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model's answer accurately states the eligible carpet area and maximum loan amount for the EWS category under PMAY.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer correctly states the eligible carpet area (30 sqm) and maximum loan amount (Rs 6,00,000) for the EWS category, which are directly supported by the source document."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately states the eligible carpet area of 30 sqm and the maximum loan amount of Rs 6,00,000 for the EWS category under PMAY.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer correctly states the eligible carpet area of 30 sqm and maximum loan amount of Rs 6,00,000 for the EWS category, which are directly supported by section 5 of the source document."
+        }
+      }
+    },
+    {
+      "id": "pmay-3",
+      "document": "pmay_housing",
+      "question": "What annual household income range qualifies a family for the MIG I category under PMAY?",
+      "model_answer": "For the MIG I category under PMAY, the annual household income range is between Rs 6,00,001 and Rs 12,00,000.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model's answer accurately states the exact income range for the MIG I category under PMAY, matching the reference answer's facts.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer accurately states the annual household income range for the MIG I category as mentioned in section 5 of the source document."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model's answer accurately states the same annual household income range for the MIG I category as provided in the reference answer.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer accurately states the annual household income range for the MIG I category as provided in section 5 of the source document."
+        }
+      }
+    },
+    {
+      "id": "pmay-4",
+      "document": "pmay_housing",
+      "question": "Is woman ownership or co-ownership mandatory for PMAY beneficiaries, and does it apply to all income categories?",
+      "model_answer": "No, woman ownership or co-ownership is not mandatory for all PMAY beneficiaries, and it does not apply to all income categories. Under the scheme, ownership or co-ownership by a woman member of the family is required for the EWS (Economically Weaker Section) category. However, this requirement does not apply to the LIG (Lower Income Group), MIG I, or MIG II categories. Additionally, even for the EWS category, this requirement is not mandatory in cases of construction or extension.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately captures that woman ownership is required for the EWS category (with the exception for construction/extension) and does not apply to LIG, MIG I, or MIG II categories.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer accurately reflects the source document's information about the woman ownership requirement being specific to the EWS category and having an exception for construction or extension cases."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model's answer accurately captures all the key facts from the reference, including the EWS requirement and its exception for construction/extension, as well as the non-application to LIG, MIG I, and MIG II categories.",
+          "faithful": true,
+          "faithfulness_reasoning": "Every claim in the model's answer is directly supported by the source document's section on Women Ownership Requirement."
+        }
+      }
+    },
+    {
+      "id": "pmay-5",
+      "document": "pmay_housing",
+      "question": "What is the cost-sharing ratio between Centre and State Governments for PMAY-Gramin house construction in plain areas?",
+      "model_answer": "The cost-sharing ratio between the Centre and State Governments for PMAY-Gramin house construction in plain areas is 60:40.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model's answer correctly states the 60:40 cost-sharing ratio for plain areas, which matches the core fact in the reference answer.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer correctly states the 60:40 cost-sharing ratio for PMAY-Gramin in plain areas, which is directly supported by the source document."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately states the 60:40 Centre-State cost-sharing ratio for plain areas, which is the core fact presented in the reference answer.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer directly quotes the cost-sharing ratio of 60:40 for PMAY-Gramin in plain areas as stated in the source document."
+        }
+      }
+    },
+    {
+      "id": "mgnrega-1",
+      "document": "mgnrega",
+      "question": "What year was MGNREGA enacted, and what makes it legally different from most other welfare schemes?",
+      "model_answer": "MGNREGA was enacted in 2005. It is legally different from most other welfare schemes because it is a legal right: any rural adult who registers is legally entitled to work, not merely eligible to apply for a benefit.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model correctly states the enactment year as 2005 and accurately captures the core legal distinction of MGNREGA being a legal right to work rather than a discretionary welfare benefit.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer accurately states the enactment year and the legal distinction based on the source document."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model correctly states the enactment year (2005) and accurately captures the key legal distinction that MGNREGA is a legally enforceable right to work rather than a discretionary benefit.",
+          "faithful": true,
+          "faithfulness_reasoning": "Both claims in the model's answer are explicitly stated in the source document's Scheme section."
+        }
+      }
+    },
+    {
+      "id": "mgnrega-2",
+      "document": "mgnrega",
+      "question": "How many days of employment does MGNREGA guarantee per year?",
+      "model_answer": "MGNREGA guarantees up to 100 days of wage employment per financial year per rural household.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model's answer accurately restates the core factual guarantee of 100 days of wage employment per financial year per rural household.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer directly quotes the financial benefit section of the source document, stating that MGNREGA guarantees up to 100 days of wage employment per financial year per rural household."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model's answer accurately restates the core fact of 100 days of wage employment per financial year per rural household from the reference.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer directly quotes the exact figure and timeframe stated in the Financial Benefit section of the source document."
+        }
+      }
+    },
+    {
+      "id": "mgnrega-3",
+      "document": "mgnrega",
+      "question": "Who is eligible for a Job Card under MGNREGA?",
+      "model_answer": "Any adult member of a rural household who is willing to do unskilled manual work is eligible to apply for a Job Card at the local Gram Panchayat. There are no income, land-holding, or caste-based exclusion criteria \u2014 eligibility is universal for rural adults willing to work.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model's answer accurately reflects the reference by stating that any willing adult rural household member is eligible, with no income, land-holding, or caste-based exclusion criteria.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer directly quotes and accurately summarizes the eligibility criteria and universal nature of Job Card eligibility as stated in Section 3 of the source document."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately captures the universal eligibility criteria for MGNREGA Job Cards without contradicting the reference answer.",
+          "faithful": true,
+          "faithfulness_reasoning": "Every claim in the model's answer is directly supported by the 'Eligibility' section of the source document."
+        }
+      }
+    },
+    {
+      "id": "mgnrega-4",
+      "document": "mgnrega",
+      "question": "What happens if MGNREGA work is not provided within 15 days of a request?",
+      "model_answer": "If work is not provided within 15 days of a request, the applicant is entitled to an unemployment allowance instead.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model's answer accurately conveys the same fact as the reference answer, stating that the applicant is entitled to an unemployment allowance if work is not provided within 15 days.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer is directly supported by the source document, which explicitly states that if work is not provided within 15 days of a request, the applicant is entitled to an unemployment allowance instead."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model's answer conveys the exact same factual consequence as the reference answer.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer directly quotes the consequence stated in section 4 of the source document."
+        }
+      }
+    },
+    {
+      "id": "mgnrega-5",
+      "document": "mgnrega",
+      "question": "How does MGNREGA differ from a direct income-support scheme like PM-KISAN?",
+      "model_answer": "MGNREGA differs from a direct income-support scheme like PM-KISAN in that it provides employment (paid work) rather than an unconditional cash transfer, and it is not restricted to landholding farmers \u2014 any willing rural adult household qualifies, regardless of whether they own land.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model's answer accurately captures the key factual distinctions of MGNREGA versus PM-KISAN, including its focus on guaranteed paid employment and its universal eligibility for rural adult households regardless of land ownership.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer directly matches the claims made in Section 6 of the source document."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately captures the core distinction that MGNREGA offers guaranteed wage employment to all willing rural adults rather than an unconditional cash transfer limited to landholding farmers.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer exactly matches the claims made in section 6 of the source document regarding the differences between MGNREGA and direct income-support schemes like PM-KISAN."
+        }
+      }
+    },
+    {
+      "id": "jandhan-1",
+      "document": "jan_dhan_yojana",
+      "question": "When was PMJDY launched, and what is its main objective?",
+      "model_answer": "PMJDY was launched on 28th August 2014. Its main objective is to ensure access to financial services\u2014a basic savings bank account, credit, insurance, and pension\u2014for every unbanked household in the country, at an affordable cost.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately states the launch date and the main objective of PMJDY, matching the reference answer's facts.",
+          "faithful": true,
+          "faithfulness_reasoning": "Both the launch date and the main objective stated in the model's answer are directly and accurately supported by the source document."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately states the launch date and correctly summarizes the main objective of PMJDY as providing affordable financial services to unbanked households.",
+          "faithful": true,
+          "faithfulness_reasoning": "Both the launch date and the main objective stated in the model's answer are explicitly stated in the source document."
+        }
+      }
+    },
+    {
+      "id": "jandhan-2",
+      "document": "jan_dhan_yojana",
+      "question": "What accident insurance cover comes with a PMJDY RuPay debit card?",
+      "model_answer": "A PMJDY account holder receives a RuPay debit card with inbuilt accident insurance cover of Rs 2 lakh for new accounts opened after 28 August 2018, or Rs 1 lakh for earlier accounts.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately states the RuPay debit card's inbuilt accident insurance cover is Rs 2 lakh for accounts opened after 28 August 2018 and Rs 1 lakh for earlier accounts.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer accurately reflects the exact accident insurance cover details for PMJDY RuPay debit cards as stated in the source document."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately restates the two-tier accident insurance cover amounts and their corresponding account opening date thresholds from the reference.",
+          "faithful": true,
+          "faithfulness_reasoning": "Every detail in the model's answer, including the insurance amounts and the effective date, is explicitly stated in the Financial Benefits section of the source document."
+        }
+      }
+    },
+    {
+      "id": "jandhan-3",
+      "document": "jan_dhan_yojana",
+      "question": "Is there a minimum balance requirement for a PMJDY account?",
+      "model_answer": "No, there is no minimum balance requirement for a PMJDY account. The document explicitly states that a PMJDY account holder is entitled to a zero-balance savings account.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model correctly states that there is no minimum balance requirement and accurately adds the supporting detail that PMJDY accounts are zero-balance savings accounts.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer directly quotes and accurately reflects the statement from the source document that there is no minimum balance requirement for a PMJDY account."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately states that there is no minimum balance requirement for a PMJDY account and correctly describes it as a zero-balance savings account, which aligns with the reference answer.",
+          "faithful": true,
+          "faithfulness_reasoning": "Both claims in the model's answer are directly supported by the source document, which states there is no minimum balance requirement and that a PMJDY account holder is entitled to a zero-balance savings account."
+        }
+      }
+    },
+    {
+      "id": "jandhan-4",
+      "document": "jan_dhan_yojana",
+      "question": "What overdraft facility is available to PMJDY account holders?",
+      "model_answer": "A PMJDY account holder can get an overdraft facility of up to Rs 10,000. This is available to eligible account holders after the account has been operated satisfactorily for six months.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model's answer accurately captures the key facts of the reference, including the Rs 10,000 overdraft limit, eligibility, and the six-month satisfactory operation requirement.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer accurately reflects the overdraft facility details provided in section 4 of the source document."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately captures all key facts from the reference, including the Rs 10,000 limit, eligibility, and the six-month satisfactory operation requirement.",
+          "faithful": true,
+          "faithfulness_reasoning": "Both claims in the model's answer\u2014the overdraft limit of Rs 10,000 and the six-month satisfactory operation condition\u2014are explicitly stated in the Financial Benefits section of the source document."
+        }
+      }
+    },
+    {
+      "id": "jandhan-5",
+      "document": "jan_dhan_yojana",
+      "question": "What is the 'JAM trinity' mentioned in connection with PMJDY?",
+      "model_answer": "The 'JAM trinity' refers to the combination of Jan Dhan bank accounts, Aadhaar, and Mobile numbers, which is used for routing Direct Benefit Transfers from other government schemes under PMJDY.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model's answer accurately identifies the three components of the JAM trinity and correctly states their purpose of routing Direct Benefit Transfers, matching the reference answer's substance.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer accurately states that the JAM trinity consists of Jan Dhan bank accounts, Aadhaar, and Mobile numbers, and that it is used for routing Direct Benefit Transfers, which is directly supported by the source document."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately identifies the three components of the JAM trinity and correctly states their purpose in relation to PMJDY, matching the substance of the reference answer.",
+          "faithful": true,
+          "faithfulness_reasoning": "Every claim in the model's answer is explicitly stated in the source document under the 'Objective' section."
+        }
+      }
+    },
+    {
+      "id": "ujjwala-1",
+      "document": "ujjwala_yojana",
+      "question": "When and where was PMUY launched, and what is Ujjwala 2.0?",
+      "model_answer": "PMUY was launched on 1st May 2016 in Ballia, Uttar Pradesh, by the Ministry of Petroleum and Natural Gas. Ujjwala 2.0 is an expansion of the scheme, launched in August 2021, that includes relaxed documentation requirements and a free first refill.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately captures the launch date, location, and key details of PMUY and Ujjwala 2.0, while adding the correct detail about the Ministry of Petroleum and Natural Gas.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer accurately restates the launch date, location, and ministry, and correctly describes Ujjwala 2.0 as an expansion launched in August 2021 with relaxed documentation and a free first refill."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately states the launch date, location, and the key features of Ujjwala 2.0, with the addition of the launching ministry being a correct and acceptable extra detail.",
+          "faithful": true,
+          "faithfulness_reasoning": "All claims in the model's answer are directly supported by the corresponding sentences in the source document."
+        }
+      }
+    },
+    {
+      "id": "ujjwala-2",
+      "document": "ujjwala_yojana",
+      "question": "What is provided free of cost under PMUY?",
+      "model_answer": "Under PMUY, the following are provided free of cost:\n\n- The LPG connection itself, including the security deposit for the cylinder and pressure regulator\n- A free first refill\n- A free stove (introduced under Ujjwala 2.0)\n\nThe scheme does not provide ongoing subsidised refills beyond the standard LPG subsidy available to all domestic consumers; beneficiaries pay market price for subsequent refills.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately captures all the free items listed in the reference answer and adds a valid, correct clarification about subsequent refills.",
+          "faithful": true,
+          "faithfulness_reasoning": "Every claim in the model's answer, including the specific items provided free of cost and the exclusion of ongoing subsidized refills, is directly supported by the source document."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately restates all the free components listed in the reference and adds a correct, relevant clarification about refills without contradicting the reference.",
+          "faithful": true,
+          "faithfulness_reasoning": "All claims in the model's answer are directly supported by the corresponding sections of the source document."
+        }
+      }
+    },
+    {
+      "id": "ujjwala-3",
+      "document": "ujjwala_yojana",
+      "question": "Who is eligible for a PMUY connection?",
+      "model_answer": "Adult women from households identified as BPL\u2014based on SECC 2011 data or relevant state lists\u2014are eligible, provided the household does not already have an LPG connection in the name of any member. Under Ujjwala 2.0, eligibility was also extended to migrant workers who lack conventional address proof, using a self-declaration for both current and permanent address.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately captures the core eligibility criteria for PMUY and correctly notes the Ujjwala 2.0 extension for migrant workers using self-declaration.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer accurately summarizes the eligibility criteria for PMUY and Ujjwala 2.0 as stated in the source document."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model accurately restates the core eligibility criteria and the Ujjwala 2.0 extension for migrant workers, matching the substance of the reference.",
+          "faithful": true,
+          "faithfulness_reasoning": "Every claim in the model's answer is directly supported by the Eligibility section of the source document."
+        }
+      }
+    },
+    {
+      "id": "ujjwala-4",
+      "document": "ujjwala_yojana",
+      "question": "Does PMUY provide ongoing subsidized LPG refills after the connection is issued?",
+      "model_answer": "No, PMUY does not provide ongoing subsidized LPG refills after the connection is issued. The scheme covers the free LPG connection (security deposit and pressure regulator) and a free first refill, and under Ujjwala 2.0, a free stove as well. Beyond that, beneficiaries pay market price for subsequent refills. However, eligible beneficiaries can access the PAHAL direct-subsidy-transfer scheme for domestic LPG cylinders.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model correctly states that PMUY only provides a free first refill and that subsequent refills are paid at market price, while noting the availability of the PAHAL direct-subsidy scheme, which aligns with the reference answer's substance.",
+          "faithful": true,
+          "faithfulness_reasoning": "Every claim in the model's answer, including the denial of ongoing subsidized refills and the mention of the free stove under Ujjwala 2.0 and the PAHAL scheme, is directly supported by the source document."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model correctly states that only the first refill is free and subsequent refills are paid at market price, while noting the availability of the standard PAHAL scheme, which aligns with the reference answer.",
+          "faithful": true,
+          "faithfulness_reasoning": "Every claim made in the model's answer is directly supported by the corresponding statements in the source document."
+        }
+      }
+    },
+    {
+      "id": "ujjwala-5",
+      "document": "ujjwala_yojana",
+      "question": "Roughly how many LPG connections have been released under PMUY?",
+      "model_answer": "Over 10 crore LPG connections have been released under PMUY since its launch.",
+      "verdicts": {
+        "sarvam-105b": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model's answer conveys the exact same fact as the reference answer, merely rephrasing the sentence structure without altering the core information.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer directly matches the 'Scale' section of the source document, which states that over 10 crore LPG connections have been released under PMUY since its launch."
+        },
+        "sarvam-105b-conversations": {
+          "correctness": "correct",
+          "correctness_reasoning": "The model's answer restates the reference's core fact of over 10 crore LPG connections released under PMUY since its launch.",
+          "faithful": true,
+          "faithfulness_reasoning": "The model's answer directly quotes the figure provided in the source document's 'Scale' section."
+        }
+      }
+    }
+  ]
+}

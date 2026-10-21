@@ -1,17 +1,17 @@
 {
   "split": "dev",
   "summary": {
-    "total": 14,
-    "hit_at_1": 9,
-    "hit_at_1_rate": 0.6428571428571429,
-    "hit_at_k": 14,
-    "hit_at_k_rate": 1.0,
+    "total": 24,
+    "hit_at_1": 17,
+    "hit_at_1_rate": 0.7083333333333334,
+    "hit_at_k": 23,
+    "hit_at_k_rate": 0.9583333333333334,
     "top_k": 4,
     "errored": 0,
-    "correct": 11,
-    "accuracy": 0.7333333333333333,
-    "faithful": 14,
-    "faithfulness_rate": 0.9333333333333333
+    "correct": 19,
+    "accuracy": 0.7307692307692307,
+    "faithful": 26,
+    "faithfulness_rate": 1.0
   },
   "hit_results": [
     {
@@ -59,7 +59,7 @@
         "pmay_housing",
         "pmay_housing",
         "pmay_g_framework_2022",
-        "pmay_housing"
+        "rbi_kyc_master_direction"
       ],
       "hit_at_1": true,
       "hit_at_k": true,
@@ -251,6 +251,177 @@
       "hit_at_1": true,
       "hit_at_k": true,
       "rank": 1
+    },
+    {
+      "id": "dpdp-3",
+      "document": "dpdp_act_2023",
+      "gold_docs": [
+        "dpdp_act_2023"
+      ],
+      "question": "Within how many days must an appeal to the Appellate Tribunal be filed, and within what period should the Tribunal try to dispose of it?",
+      "retrieved_docs": [
+        "dpdp_act_2023",
+        "dpdp_act_2023",
+        "dpdp_act_2023",
+        "dpdp_act_2023"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1
+    },
+    {
+      "id": "dpdp-5",
+      "document": "dpdp_act_2023",
+      "gold_docs": [
+        "dpdp_act_2023"
+      ],
+      "question": "What is the maximum penalty under the DPDP Act for breaching the additional obligations in relation to children (section 9)?",
+      "retrieved_docs": [
+        "dpdp_rules_2025_pib_explainer",
+        "dpdp_act_2023",
+        "dpdp_act_2023",
+        "dpdp_act_2023"
+      ],
+      "hit_at_1": false,
+      "hit_at_k": true,
+      "rank": 2
+    },
+    {
+      "id": "dpdp-10",
+      "document": "dpdp_act_2023",
+      "gold_docs": [
+        "dpdp_act_2023"
+      ],
+      "question": "What must a Significant Data Fiduciary appoint under section 10, and where must its Data Protection Officer be based?",
+      "retrieved_docs": [
+        "dpdp_act_2023",
+        "dpdp_act_2023",
+        "dpdp_rules_2025_pib_explainer",
+        "dpdp_act_2023"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1
+    },
+    {
+      "id": "dpdp-12",
+      "document": "dpdp_act_2023",
+      "gold_docs": [
+        "dpdp_act_2023"
+      ],
+      "question": "Which body is the 'Appellate Tribunal' under the DPDP Act?",
+      "retrieved_docs": [
+        "dpdp_act_2023",
+        "dpdp_rules_2025_pib_explainer",
+        "dpdp_act_2023",
+        "pmay_g_framework_2022"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1
+    },
+    {
+      "id": "pibdp-1",
+      "document": "dpdp_rules_2025_pib_explainer",
+      "gold_docs": [
+        "dpdp_rules_2025_pib_explainer"
+      ],
+      "question": "How long is the phased-compliance period introduced by the DPDP Rules?",
+      "retrieved_docs": [
+        "dpdp_rules_2025_pib_explainer",
+        "dpdp_act_2023",
+        "rbi_kyc_master_direction",
+        "dpdp_act_2023"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1
+    },
+    {
+      "id": "pibdp-4",
+      "document": "dpdp_rules_2025_pib_explainer",
+      "gold_docs": [
+        "dpdp_rules_2025_pib_explainer"
+      ],
+      "question": "What kind of entity must a Consent Manager be under the Rules?",
+      "retrieved_docs": [
+        "dpdp_act_2023",
+        "dpdp_act_2023",
+        "dpdp_act_2023",
+        "rbi_kyc_master_direction"
+      ],
+      "hit_at_1": false,
+      "hit_at_k": false,
+      "rank": null
+    },
+    {
+      "id": "rbikyc-3",
+      "document": "rbi_kyc_master_direction",
+      "gold_docs": [
+        "rbi_kyc_master_direction"
+      ],
+      "question": "For how long must Regulated Entities keep transaction records and customer identification records?",
+      "retrieved_docs": [
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1
+    },
+    {
+      "id": "rbikyc-4",
+      "document": "rbi_kyc_master_direction",
+      "gold_docs": [
+        "rbi_kyc_master_direction"
+      ],
+      "question": "Within how many days of starting an account-based relationship must a Regulated Entity upload the customer's KYC records to the CKYCR?",
+      "retrieved_docs": [
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1
+    },
+    {
+      "id": "rbikyc-7",
+      "document": "rbi_kyc_master_direction",
+      "gold_docs": [
+        "rbi_kyc_master_direction"
+      ],
+      "question": "What limit applies to the aggregate balance of all deposit accounts of a customer whose account was opened by Aadhaar OTP-based e-KYC in non-face-to-face mode, and what happens if it is exceeded?",
+      "retrieved_docs": [
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1
+    },
+    {
+      "id": "xdoc-2",
+      "document": "dpdp_act_2023",
+      "gold_docs": [
+        "dpdp_act_2023",
+        "dpdp_rules_2025_pib_explainer"
+      ],
+      "question": "How many members will the Data Protection Board have, and what does the Act itself say about the Board's size?",
+      "retrieved_docs": [
+        "dpdp_act_2023",
+        "dpdp_rules_2025_pib_explainer",
+        "dpdp_act_2023",
+        "dpdp_rules_2025_pib_explainer"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1
     }
   ],
   "answer_results": [
@@ -259,7 +430,7 @@
       "document": "pm_kisan",
       "question": "Was PM-KISAN always open to all landholding farmers, regardless of land size?",
       "gold_answer": "No. It was initially limited to small and marginal farmers holding up to 2 hectares of land. In June 2019 it was expanded to cover all landholding farmer families regardless of land size.",
-      "model_answer": "No. The PM-KISAN scheme was initially limited to small and marginal farmers holding up to 2 hectares of land. In June 2019, the scope was expanded to cover all landholding farmer families across the country, regardless of the size of their land holding.",
+      "model_answer": "No, PM-KISAN was not always open to all landholding farmers regardless of land size. The scheme was initially limited to small and marginal farmers holding up to 2 hectares of land. In June 2019, the scope was expanded to cover all landholding farmer families across the country, regardless of the size of their land holding.",
       "retrieved_docs": [
         "pm_kisan",
         "mgnrega",
@@ -267,16 +438,16 @@
         "pm_kisan"
       ],
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model's answer accurately conveys the same facts as the reference answer regarding the initial landholding limit and the June 2019 expansion to all farmers.",
+      "correctness_reasoning": "The model's answer accurately reflects the initial 2-hectare limit and the June 2019 expansion to all landholding farmers, matching the core facts of the reference answer.",
       "faithful": true,
-      "faithfulness_reasoning": "The model's answer accurately reflects the source document's statement that PM-KISAN was initially limited to small and marginal farmers holding up to 2 hectares and was expanded in June 2019 to cover all landholding farmer families regardless of land size."
+      "faithfulness_reasoning": "The model correctly states that PM-KISAN was initially limited to small and marginal farmers with up to 2 hectares of land and was later expanded to all landholding farmer families in June 2019, which is directly supported by the source document."
     },
     {
       "id": "pmjay-1",
       "document": "ayushman_bharat_pmjay",
       "question": "When and where was AB-PMJAY launched?",
       "gold_answer": "It was launched on 23rd September 2018, in the state of Goa, with a simultaneous national launch in Ranchi, Jharkhand.",
-      "model_answer": "That is not covered by what was retrieved.",
+      "model_answer": "That is not covered by what was retrieved. The excerpts do not mention the launch date or location of AB-PMJAY.",
       "retrieved_docs": [
         "ujjwala_yojana",
         "jan_dhan_yojana",
@@ -284,33 +455,33 @@
         "ayushman_bharat_pmjay"
       ],
       "correctness_verdict": "incorrect",
-      "correctness_reasoning": "The model's answer states that the information is not covered by what was retrieved, which contradicts the reference answer's specific factual details about the launch date, location, and state.",
+      "correctness_reasoning": "The model incorrectly claims the retrieved information does not mention the launch date or location, whereas the reference answer clearly states the launch date and locations.",
       "faithful": true,
-      "faithfulness_reasoning": "The model correctly stated that the launch details of AB-PMJAY are not covered by the provided source document, which only contains information about the scheme's objectives and salient features."
+      "faithfulness_reasoning": "The model correctly states that the provided source document excerpts do not mention the launch date or location of AB-PMJAY."
     },
     {
       "id": "pmay-4",
       "document": "pmay_housing",
       "question": "Is woman ownership or co-ownership mandatory for PMAY beneficiaries, and does it apply to all income categories?",
       "gold_answer": "Woman ownership/co-ownership is required for the EWS category (though not mandatory in cases of construction or extension). It does not apply to LIG, MIG I, or MIG II categories.",
-      "model_answer": "For the EWS category, ownership or co-ownership by a woman member of the family is required (though not mandatory in cases of construction or extension). This requirement does not apply to the LIG, MIG I, or MIG II categories.",
+      "model_answer": "For the EWS category, ownership or co-ownership by a woman member of the family is required (though not mandatory in cases of construction or extension). This requirement does not apply to the LIG, MIG I, or MIG II categories.\n\n[Source: pmay_housing]",
       "retrieved_docs": [
         "pmay_housing",
         "pmay_housing",
         "pmay_g_framework_2022",
-        "pmay_housing"
+        "rbi_kyc_master_direction"
       ],
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model's answer accurately reflects that woman ownership is required for the EWS category (with the same exception) and does not apply to LIG, MIG I, or MIG II categories.",
+      "correctness_reasoning": "The model's answer accurately reflects the reference by stating the mandatory woman ownership requirement for EWS (with the noted exception) and the exclusion of LIG, MIG I, and MIG II categories.",
       "faithful": true,
-      "faithfulness_reasoning": "The model's answer accurately reproduces the exact claim from the source document regarding woman ownership requirements for the EWS and other PMAY income categories."
+      "faithfulness_reasoning": "The model's answer accurately reflects the exact wording from the source document regarding the woman ownership requirement for the EWS category and its non-applicability to LIG, MIG I, and MIG II categories."
     },
     {
       "id": "pmay-5",
       "document": "pmay_housing",
       "question": "What is the cost-sharing ratio between Centre and State Governments for PMAY-Gramin house construction in plain areas?",
       "gold_answer": "60:40 (Centre:State), with different ratios for hilly, North-Eastern, and Union Territory areas.",
-      "model_answer": "The cost-sharing ratio between the Centre and State Governments for PMAY-Gramin house construction in plain areas is 60:40. This is stated in the \"pmay_housing\" excerpt: \"The Centre and State Governments divide the expenses of building houses under PMAY-Gramin in a 60:40 ratio in the case of plain areas (with different ratios for hilly/North-Eastern/Union Territory areas).\"",
+      "model_answer": "The cost-sharing ratio between Centre and State Governments for PMAY-Gramin house construction in plain areas is 60:40.",
       "retrieved_docs": [
         "pmay_housing",
         "pmay_g_framework_2022",
@@ -318,16 +489,16 @@
         "pmay_g_framework_2022"
       ],
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model correctly states the 60:40 cost-sharing ratio for plain areas and appropriately notes the existence of different ratios for hilly, North-Eastern, and Union Territory areas as mentioned in the reference.",
+      "correctness_reasoning": "The model correctly states the cost-sharing ratio of 60:40 for plain areas as mentioned in the reference.",
       "faithful": true,
-      "faithfulness_reasoning": "The model's answer accurately states the 60:40 cost-sharing ratio for plain areas and correctly attributes it to the source document."
+      "faithfulness_reasoning": "The model's answer directly matches the cost-sharing ratio of 60:40 for plain areas as stated in the source document."
     },
     {
       "id": "mgnrega-1",
       "document": "mgnrega",
       "question": "What year was MGNREGA enacted, and what makes it legally different from most other welfare schemes?",
       "gold_answer": "Enacted in 2005 (originally NREGA, renamed MGNREGA in 2009). Unlike most schemes, it is a legal right to work — a registered rural adult is legally entitled to work, not merely eligible to apply for a benefit.",
-      "model_answer": "MGNREGA was enacted in 2005 (originally notified as NREGA, renamed MGNREGA in 2009). Unlike most government welfare schemes, it is a legal right: any rural adult who registers is legally entitled to work, not merely eligible to apply for a benefit.",
+      "model_answer": "MGNREGA was enacted through legislation in 2005 (originally notified as NREGA, renamed MGNREGA in 2009). It is legally different from most other welfare schemes because it is a legal right: any rural adult who registers is legally entitled to work, not merely eligible to apply for a benefit.",
       "retrieved_docs": [
         "mgnrega",
         "mgnrega",
@@ -335,16 +506,16 @@
         "mgnrega"
       ],
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model accurately states the enactment year, the renaming in 2009, and the key legal distinction of a right to work rather than mere eligibility for a benefit.",
+      "correctness_reasoning": "The model accurately states the enactment year (2005), the renaming in 2009, and the core legal distinction that it confers a legal right to work rather than merely eligibility to apply.",
       "faithful": true,
-      "faithfulness_reasoning": "The model's answer accurately states the enactment year and the legal distinction from other welfare schemes based on the source document."
+      "faithfulness_reasoning": "Both claims in the model's answer—that MGNREGA was enacted in 2005 and that it is a legal right rather than a mere eligibility—are directly supported by the source document."
     },
     {
       "id": "jandhan-4",
       "document": "jan_dhan_yojana",
       "question": "What overdraft facility is available to PMJDY account holders?",
       "gold_answer": "An overdraft facility of up to Rs 10,000 for eligible account holders, available after satisfactory account operation for six months.",
-      "model_answer": "A PMJDY account holder is eligible for an overdraft facility of up to Rs 10,000, available after satisfactory account operation for six months.",
+      "model_answer": "PMJDY account holders are eligible for an overdraft facility of up to Rs 10,000, available after satisfactory account operation for six months. This is covered under the Jan Dhan Yojana scheme.",
       "retrieved_docs": [
         "jan_dhan_yojana",
         "jan_dhan_yojana",
@@ -352,16 +523,16 @@
         "jan_dhan_yojana"
       ],
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model's answer accurately captures all the key factual details from the reference regarding the Rs 10,000 overdraft limit and the six-month account operation requirement.",
+      "correctness_reasoning": "The model's answer accurately reflects the overdraft limit of Rs 10,000 and the six-month satisfactory account operation requirement, adding only correct supplementary context about the Jan Dhan Yojana scheme.",
       "faithful": true,
-      "faithfulness_reasoning": "The model's answer accurately extracts the overdraft facility of up to Rs 10,000 and the six-month account operation condition directly from the source document."
+      "faithfulness_reasoning": "The model accurately states that PMJDY account holders are eligible for an overdraft facility of up to Rs 10,000, available after satisfactory account operation for six months, which is directly supported by the source document."
     },
     {
       "id": "jandhan-5",
       "document": "jan_dhan_yojana",
       "question": "What is the 'JAM trinity' mentioned in connection with PMJDY?",
       "gold_answer": "Jan Dhan bank accounts, Aadhaar, and Mobile numbers — used together to route Direct Benefit Transfers from other government schemes.",
-      "model_answer": "The 'JAM trinity' refers to Jan Dhan bank accounts, Aadhaar, and Mobile numbers, which underpin the routing of Direct Benefit Transfers from other government schemes in connection with the Pradhan Mantri Jan Dhan Yojana (PMJDY).",
+      "model_answer": "The 'JAM trinity' mentioned in connection with PMJDY refers to Jan Dhan bank accounts, Aadhaar, and Mobile numbers, which are used for routing Direct Benefit Transfers from other government schemes.",
       "retrieved_docs": [
         "jan_dhan_yojana",
         "jan_dhan_yojana",
@@ -369,9 +540,9 @@
         "jan_dhan_yojana"
       ],
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model's answer accurately captures the three components of the JAM trinity, their role in Direct Benefit Transfers, and correctly contextualizes them with PMJDY.",
+      "correctness_reasoning": "The model's answer accurately captures the three components of the JAM trinity and their purpose of routing Direct Benefit Transfers, matching the substance of the reference answer.",
       "faithful": true,
-      "faithfulness_reasoning": "The model accurately identifies the 'JAM trinity' as Jan Dhan bank accounts, Aadhaar, and Mobile numbers, and correctly states that it underpins Direct Benefit Transfers, as supported by the source document."
+      "faithfulness_reasoning": "The model's answer directly matches the source document's definition of the JAM trinity and its purpose for routing Direct Benefit Transfers."
     },
     {
       "id": "ujjwala-3",
@@ -386,16 +557,16 @@
         "ujjwala_yojana"
       ],
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model's answer accurately captures the core eligibility criteria and correctly extends the Ujjwala 2.0 provision for migrant workers lacking conventional address proof.",
+      "correctness_reasoning": "The model's answer accurately captures the core eligibility criteria for PMUY and the extension for migrant workers under Ujjwala 2.0, aligning perfectly with the reference answer's substance.",
       "faithful": true,
-      "faithfulness_reasoning": "The model's answer accurately restates the eligibility criteria for PMUY as described in the source document."
+      "faithfulness_reasoning": "The model's answer directly quotes and accurately summarizes the eligibility criteria for Ujjwala Yojana from the provided source document."
     },
     {
       "id": "pmayg-2",
       "document": "pmay_g_framework_2022",
       "question": "What is the minimum size of a house built under PMAY-G?",
       "gold_answer": "25 square metres, including a dedicated area for hygienic cooking.",
-      "model_answer": "The minimum size of the house under PMAY-G has been increased to 25 sq.mt. (from 20 sq.mt.) with a hygienic cooking space. This information is from the source pmay_g_framework_2022.",
+      "model_answer": "The minimum size of a house built under PMAY-G is 25 sq.mt. (from 20 sq.mt.) with a hygienic cooking space. This is stated in the PMAY-G Framework 2022.",
       "retrieved_docs": [
         "pmay_housing",
         "pmay_g_framework_2022",
@@ -403,16 +574,16 @@
         "pmay_g_framework_2022"
       ],
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model correctly states the 25 sq.mt. minimum size and the inclusion of hygienic cooking space, matching the core facts of the reference answer.",
+      "correctness_reasoning": "The model correctly states the minimum size as 25 square metres and mentions the hygienic cooking space, which aligns with the substance of the reference answer.",
       "faithful": true,
-      "faithfulness_reasoning": "The model accurately states the minimum house size of 25 sq.mt. as specified in the source document and correctly attributes it to pmay_g_framework_2022."
+      "faithfulness_reasoning": "The model correctly states the minimum house size of 25 sq.mt. with a hygienic cooking space, which is directly supported by the source document."
     },
     {
       "id": "pmayg-3",
       "document": "pmay_g_framework_2022",
       "question": "In what ratio do the Centre and the States share the cost under PMAY-G, and which areas follow a different ratio?",
       "gold_answer": "60:40 (Centre:State) in general. 90:10 for the North-Eastern Region States, the two Hill States (Himachal Pradesh and Uttarakhand) and Jammu & Kashmir; the Centre bears 100% in the other Union Territories.",
-      "model_answer": "Under PMAY-G, the Centre and States share the cost in a 60:40 ratio in plain areas. The following areas follow a different ratio:\n- Hill States (specifically Himachal Pradesh and Uttarakhand) and the Union Territory of Jammu and Kashmir: 90:10\n- Other Union Territories: 100% cost is borne by the Government of India.\n- Hilly/North-Eastern/Union Territory areas: different ratios apply (specific percentages not detailed in the provided excerpts).\n\nSource: pmay_g_framework_2022",
+      "model_answer": "Under PMAY-G, the Centre and State Governments share the cost of unit assistance in a 60:40 ratio in plain areas. For 2 Hill States (Himachal Pradesh and Uttarakhand) and the UT of Jammu and Kashmir, the ratio is 90:10. For other Union Territories, 100% of the cost is borne by the Government of India.\n\nSources: pmay_housing, pmay_g_framework_2022.",
       "retrieved_docs": [
         "pmay_housing",
         "pmay_g_framework_2022",
@@ -420,16 +591,16 @@
         "pmay_g_framework_2022"
       ],
       "correctness_verdict": "partial",
-      "correctness_reasoning": "The model correctly identifies the 60:40 ratio and the 90:10 ratio for hill states and J&K, but it incorrectly excludes the North-Eastern Region States from the 90:10 ratio and vaguely groups them with other UTs, while also misclassifying J&K as a Union Territory.",
+      "correctness_reasoning": "The model correctly identifies the 60:40 ratio and the 90:10 ratio for Himachal Pradesh, Uttarakhand, and Jammu & Kashmir, but omits the North-Eastern Region States from the 90:10 category and incorrectly excludes the North-Eastern Region States from the 90:10 ratio, and also omits the UT of Jammu & Kashmir from the 90:10 ratio.",
       "faithful": true,
-      "faithfulness_reasoning": "The model's answer accurately reflects the 60:40 cost sharing ratio for plain areas, the 90:10 ratio for Himachal Pradesh, Uttarakhand, and Jammu and Kashmir, and the 100% central funding for other Union Territories as stated in the source document."
+      "faithfulness_reasoning": "The model's answer accurately states the cost-sharing ratios for PMAY-G in plain areas, 2 Hill States, and other UTs as directly supported by the source document."
     },
     {
       "id": "pmayg-9",
       "document": "pmay_g_framework_2022",
       "question": "How are PMAY-G beneficiaries identified?",
       "gold_answer": "Using housing deprivation parameters in the Socio Economic and Caste Census (SECC) 2011 data, which is verified by the Gram Sabhas.",
-      "model_answer": "PMAY-G beneficiaries are identified using housing deprivation parameters in the Socio Economic and Caste Census (SECC), 2011 data, which is verified by the Gram Sabhas. The SECC data captures specific deprivation related to housing among households, allowing households that are houseless and living in 0, 1, and 2 kutcha wall and kutcha roof houses to be segregated and targeted. The Permanent Wait List generated from this data also ensures that states have a ready list of households to be covered under the scheme through Annual Select Lists, and an appellate process is in place to address grievances in beneficiary selection.",
+      "model_answer": "PMAY-G beneficiaries are identified using housing deprivation parameters in the Socio Economic and Caste Census (SECC) 2011 data, which is verified by the Gram Sabhas. The SECC data captures specific housing deprivation, segregating households that are houseless and living in 0, 1, and 2 kutcha wall and kutcha roof houses. This generates a Permanent Wait List, ensuring states have a ready list of households to be covered under the scheme through Annual Select Lists. To address grievances in beneficiary selection, an appellate process has also been put in place.",
       "retrieved_docs": [
         "pmay_g_framework_2022",
         "pmay_g_framework_2022",
@@ -437,16 +608,16 @@
         "pmay_g_framework_2022"
       ],
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model's answer accurately restates the core identification criteria (SECC 2011 housing deprivation parameters verified by Gram Sabhas) and adds correct, relevant details without contradicting the reference.",
+      "correctness_reasoning": "The model's answer accurately reflects the reference's core facts about using SECC 2011 deprivation parameters and Gram Sabha verification, while adding valid, relevant details about the Permanent Wait List and the grievance redressal mechanism.",
       "faithful": true,
-      "faithfulness_reasoning": "The model's answer accurately reflects the beneficiary identification process described in the source document, including the use of SECC 2011 data, Gram Sabha verification, housing deprivation parameters, and the appellate process."
+      "faithfulness_reasoning": "The model's answer accurately summarizes the beneficiary identification process described in the source document, including the use of SECC 2011 data, Gram Sabha verification, specific housing deprivation parameters, the generation of a Permanent Wait List, Annual Select Lists, and the appellate process for grievances."
     },
     {
       "id": "pmayg-12",
       "document": "pmay_g_framework_2022",
       "question": "For a house in Himachal Pradesh under PMAY-G, how much of the unit assistance does the Centre bear?",
       "gold_answer": "Himachal Pradesh is a Hill State, so the unit assistance is Rs 1.30 lakh and the cost is shared 90:10; the Centre bears Rs 1.17 lakh and the State Rs 13,000.",
-      "model_answer": "For a house in Himachal Pradesh under PMAY-G, the Centre bears 90% of the unit assistance cost, with the remaining 10% borne by the State Government. This is because Himachal Pradesh is classified as a Hill State/UT, and the cost-sharing ratio for Hill States/UTs is 90:10 between the Central and State Governments. This information is from the PMAY-G Framework 2022.",
+      "model_answer": "For a house in Himachal Pradesh under PMAY-G, the Centre bears 90% of the unit assistance cost, as the cost-sharing ratio is 90:10 between the Central and State Governments for Hill States, which include Himachal Pradesh. This is specified in the PMAY-G framework document.",
       "retrieved_docs": [
         "pmay_g_framework_2022",
         "pmay_g_framework_2022",
@@ -454,16 +625,16 @@
         "pmay_g_framework_2022"
       ],
       "correctness_verdict": "partial",
-      "correctness_reasoning": "The model correctly identifies the 90:10 cost-sharing ratio for hill states but fails to mention the actual rupee amounts (Rs 1.30 lakh total, Rs 1.17 lakh by Centre and Rs 13,000 by State) stated in the reference answer.",
+      "correctness_reasoning": "The model correctly states the 90:10 cost-sharing ratio for Hill States but omits the specific unit assistance amount of Rs 1.30 lakh and the exact Centre's share of Rs 1.17 lakh, which are key facts in the reference answer.",
       "faithful": true,
-      "faithfulness_reasoning": "The model's answer correctly states the 90:10 cost-sharing ratio for Hill States/UTs like Himachal Pradesh, which is directly supported by the source document."
+      "faithfulness_reasoning": "The model's answer correctly states that the Centre bears 90% of the unit assistance cost for Himachal Pradesh, which is supported by the 90:10 cost-sharing ratio for Hill States specified in the source document."
     },
     {
       "id": "pmayg-14",
       "document": "pmay_g_framework_2022",
       "question": "What interest subsidy rate does a PMAY-G beneficiary receive on a housing loan?",
       "gold_answer": "Not stated. The framework only mentions facilitating a loan of up to Rs 70,000 from banks and gives no interest-subsidy rate. A good answer says this is not covered and does not substitute a PMAY-Urban subsidy rate.",
-      "model_answer": "That is not covered by what was retrieved. The excerpts from the PMAY-G framework and PMAY housing documents do not specify any interest subsidy rate for housing loans. They mention that beneficiaries may be facilitated to avail institutional finance of up to Rs.70,000 and that loans should be provided by Primary Lending Institutions, but they do not state the interest subsidy rate.",
+      "model_answer": "That is not covered by what was retrieved. The excerpts mention that beneficiaries may be facilitated to avail a loan of up to Rs. 70,000, and that State/UT and Banks should give wide publicity about loan products offered by Primary Lending Institutions, including terms and conditions. However, no specific interest subsidy rate for PMAY-G is provided in the excerpts.",
       "retrieved_docs": [
         "pmay_g_framework_2022",
         "pmay_housing",
@@ -471,16 +642,16 @@
         "pmay_g_framework_2022"
       ],
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model correctly states that the retrieved excerpts do not specify an interest subsidy rate, aligning with the reference answer's substance.",
+      "correctness_reasoning": "The model correctly states that the interest subsidy rate is not covered in the retrieved excerpts, aligning with the reference answer's core fact.",
       "faithful": true,
-      "faithfulness_reasoning": "The model correctly states that the provided source documents do not specify any interest subsidy rate for housing loans."
+      "faithfulness_reasoning": "The model's answer correctly states that the provided excerpts do not contain a specific interest subsidy rate for PMAY-G loans, only mentioning that beneficiaries may be facilitated to avail loans up to Rs. 70,000 and that terms and conditions should be discussed."
     },
     {
       "id": "pmayg-17",
       "document": "pmay_g_framework_2022",
       "question": "Since contractors build most PMAY-G houses, how are the contractors paid their instalments?",
       "gold_answer": "The premise is false: no contractor should be engaged. The beneficiary builds the house or has it built under their supervision, and instalments are released to the beneficiary's account.",
-      "model_answer": "That is not covered by what was retrieved. The excerpts state that no contractor should be engaged by the State in construction of houses under PMAY-G, and that the Ministry of Rural Development has the right to recover releases made to the State for houses constructed through a contractor. The instalments are released directly to the beneficiary, not to contractors, and are mapped to specific construction stages in AwaasSoft.",
+      "model_answer": "That is not covered by what was retrieved. The excerpts explicitly state that no contractor should be engaged by the State in construction of houses under PMAY-G, and if any case of construction through a contractor comes to notice, the Ministry of Rural Development has the right to recover the releases made to the State for those houses. The beneficiary is expected to get the house constructed by himself/herself or under his/her supervision, and the State is required to closely monitor construction by the beneficiary.",
       "retrieved_docs": [
         "pmay_housing",
         "pmay_g_framework_2022",
@@ -488,9 +659,9 @@
         "pmay_g_framework_2022"
       ],
       "correctness_verdict": "correct",
-      "correctness_reasoning": "Both the model and reference answers correctly state that contractors are not engaged and that instalments are released to the beneficiary's account rather than to contractors.",
+      "correctness_reasoning": "Both answers correctly state that contractors should not be engaged and that instalments are released to the beneficiary's account for construction under their supervision.",
       "faithful": true,
-      "faithfulness_reasoning": "The model's answer correctly states that contractors are not engaged and instalments are paid to beneficiaries based on the source document's explicit provisions."
+      "faithfulness_reasoning": "The model's answer correctly states that the retrieved excerpts do not cover contractor payments because they explicitly prohibit contractors from building PMAY-G houses."
     },
     {
       "id": "pmayg-18",
@@ -505,9 +676,196 @@
         "pmay_g_framework_2022"
       ],
       "correctness_verdict": "incorrect",
-      "correctness_reasoning": "The model's answer claims the information is not covered, but the reference answer explicitly lists the seven stages of house construction that PMAY-G instalments can be linked to.",
-      "faithful": false,
-      "faithfulness_reasoning": "The model's answer states that the information is not covered by the retrieved document, which is not a claim supported by the document but rather a rejection of the query."
+      "correctness_reasoning": "The model's answer is not factually consistent because it incorrectly states that the retrieved information does not cover the question, whereas the reference answer clearly provides the specific seven stages for PMAY-G instalments.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model's answer correctly states that the provided document does not contain information about the stages of house construction that PMAY-G instalments can be linked to."
+    },
+    {
+      "id": "dpdp-3",
+      "document": "dpdp_act_2023",
+      "question": "Within how many days must an appeal to the Appellate Tribunal be filed, and within what period should the Tribunal try to dispose of it?",
+      "gold_answer": "Within sixty days of receiving the order or direction appealed against; the Tribunal should endeavour to dispose of the appeal within six months of its being presented.",
+      "model_answer": "Within sixty days from the date of receipt of the order or direction appealed against, an appeal must be filed before the Appellate Tribunal. The Tribunal shall endeavour to dispose of the appeal finally within six months from the date on which the appeal is presented to it.",
+      "retrieved_docs": [
+        "dpdp_act_2023",
+        "dpdp_act_2023",
+        "dpdp_act_2023",
+        "dpdp_act_2023"
+      ],
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model accurately states the 60-day filing period and the 6-month disposal timeframe, matching the substance of the reference answer.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model's answer accurately states the 60-day filing period and the 6-month disposal period as specified in the source document."
+    },
+    {
+      "id": "dpdp-5",
+      "document": "dpdp_act_2023",
+      "question": "What is the maximum penalty under the DPDP Act for breaching the additional obligations in relation to children (section 9)?",
+      "gold_answer": "Up to two hundred crore rupees (Rs 200 crore), per the Schedule.",
+      "model_answer": "₹200 crore.",
+      "retrieved_docs": [
+        "dpdp_rules_2025_pib_explainer",
+        "dpdp_act_2023",
+        "dpdp_act_2023",
+        "dpdp_act_2023"
+      ],
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model's answer correctly identifies the maximum penalty of ₹200 crore, which is factually consistent with the reference answer's substance.",
+      "faithful": true,
+      "faithfulness_reasoning": "The source document explicitly states that violations of obligations relating to children can attract penalties of up to ₹200 crore."
+    },
+    {
+      "id": "dpdp-10",
+      "document": "dpdp_act_2023",
+      "question": "What must a Significant Data Fiduciary appoint under section 10, and where must its Data Protection Officer be based?",
+      "gold_answer": "A Data Protection Officer, who must be based in India, and an independent data auditor; it must also undertake periodic Data Protection Impact Assessments and periodic audits.",
+      "model_answer": "A Significant Data Fiduciary must appoint a Data Protection Officer and an independent data auditor under section 10. The Data Protection Officer must be based in India.",
+      "retrieved_docs": [
+        "dpdp_act_2023",
+        "dpdp_act_2023",
+        "dpdp_rules_2025_pib_explainer",
+        "dpdp_act_2023"
+      ],
+      "correctness_verdict": "partial",
+      "correctness_reasoning": "The model correctly identifies the required appointees and the DPO's location in India, but omits the reference answer's details about periodic Data Protection Impact Assessments, periodic audits, and the DPO's India-based requirement.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model's answer is directly supported by the source document, which states that a Significant Data Fiduciary must appoint a Data Protection Officer and an independent data auditor under section 10, and that the Data Protection Officer must be based in India."
+    },
+    {
+      "id": "dpdp-12",
+      "document": "dpdp_act_2023",
+      "question": "Which body is the 'Appellate Tribunal' under the DPDP Act?",
+      "gold_answer": "The Telecom Disputes Settlement and Appellate Tribunal (established under section 14 of the TRAI Act, 1997).",
+      "model_answer": "the Appellate Tribunal: The Telecom Disputes Settlement and Appellate Tribunal (TDSAT), which hears appeals against decisions of the Data Protection Board.  \n[Source: dpdp_rules_2025_pib_explainer]",
+      "retrieved_docs": [
+        "dpdp_act_2023",
+        "dpdp_rules_2025_pib_explainer",
+        "dpdp_act_2023",
+        "pmay_g_framework_2022"
+      ],
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model correctly identifies TDSAT as the Appellate Tribunal under the DPDP Act, which aligns with the reference answer's mention of the Telecom Disputes Settlement and Appellate Tribunal.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model's answer is directly supported by the source document which explicitly states that the Appellate Tribunal is the Telecom Disputes Settlement and Appellate Tribunal (TDSAT)."
+    },
+    {
+      "id": "pibdp-1",
+      "document": "dpdp_rules_2025_pib_explainer",
+      "question": "How long is the phased-compliance period introduced by the DPDP Rules?",
+      "gold_answer": "Eighteen months.",
+      "model_answer": "That is not covered by what was retrieved. The provided excerpts from the DPDP Rules, 2025 and the DPDP Act, 2023 do not mention any phased-compliance period.",
+      "retrieved_docs": [
+        "dpdp_rules_2025_pib_explainer",
+        "dpdp_act_2023",
+        "rbi_kyc_master_direction",
+        "dpdp_act_2023"
+      ],
+      "correctness_verdict": "incorrect",
+      "correctness_reasoning": "The model incorrectly claims the phased-compliance period is not mentioned, whereas the reference answer clearly states it is eighteen months.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model correctly states that the provided excerpts do not mention a phased-compliance period."
+    },
+    {
+      "id": "pibdp-4",
+      "document": "dpdp_rules_2025_pib_explainer",
+      "question": "What kind of entity must a Consent Manager be under the Rules?",
+      "gold_answer": "A company based in India.",
+      "model_answer": "That is not covered by what was retrieved. The excerpts from the DPDP Act 2023 mention that a Consent Manager shall be registered with the Board subject to technical, operational, financial and other conditions as may be prescribed, but they do not specify what kind of entity a Consent Manager must be under the Rules. The rules referenced are not included in the retrieved excerpts.",
+      "retrieved_docs": [
+        "dpdp_act_2023",
+        "dpdp_act_2023",
+        "dpdp_act_2023",
+        "rbi_kyc_master_direction"
+      ],
+      "correctness_verdict": "incorrect",
+      "correctness_reasoning": "The model incorrectly claims the retrieved excerpts do not specify the entity type, whereas the reference answer clearly states it must be a company based in India.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model correctly states that the retrieved excerpts do not specify what kind of entity a Consent Manager must be under the Rules, and accurately describes the limited information about registration conditions provided in the source document."
+    },
+    {
+      "id": "rbikyc-3",
+      "document": "rbi_kyc_master_direction",
+      "question": "For how long must Regulated Entities keep transaction records and customer identification records?",
+      "gold_answer": "Transaction records for at least five years from the date of the transaction; identification and address records for at least five years after the business relationship has ended.",
+      "model_answer": "For at least five years from the date of transaction, Regulated Entities must maintain all necessary records of transactions between the RE and the customer, both domestic and international. They must also preserve records pertaining to the identification of the customers and their addresses obtained while opening the account and during the course of the business relationship for at least five years after the business relationship is ended.",
+      "retrieved_docs": [
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction"
+      ],
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model's answer correctly states the five-year retention periods for both transaction records and identification/address records after the business relationship ends, matching the substance of the reference answer.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model's answer accurately reflects the five-year retention period for transaction records and customer identification records as stated in paragraph 46 of the source document."
+    },
+    {
+      "id": "rbikyc-4",
+      "document": "rbi_kyc_master_direction",
+      "question": "Within how many days of starting an account-based relationship must a Regulated Entity upload the customer's KYC records to the CKYCR?",
+      "gold_answer": "Within 10 days.",
+      "model_answer": "Within 10 days of commencement of an account-based relationship with the customer.",
+      "retrieved_docs": [
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction"
+      ],
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model's answer correctly states the 10-day timeframe and simply adds the contextual phrase 'of commencement of an account-based relationship with the customer,' which does not alter the core fact.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model's answer directly quotes the requirement stated in clause (b) of the source document."
+    },
+    {
+      "id": "rbikyc-7",
+      "document": "rbi_kyc_master_direction",
+      "question": "What limit applies to the aggregate balance of all deposit accounts of a customer whose account was opened by Aadhaar OTP-based e-KYC in non-face-to-face mode, and what happens if it is exceeded?",
+      "gold_answer": "The aggregate balance of all the customer's deposit accounts must not exceed Rs 1 lakh; if it does, the account ceases to be operational until the prescribed CDD is completed.",
+      "model_answer": "The aggregate balance of all deposit accounts of a customer whose account was opened using Aadhaar OTP based e-KYC in non-face-to-face mode shall not exceed rupees one lakh. In case the balance exceeds the threshold, the account shall cease to be operational till CDD as mentioned at (v i) below is complete.",
+      "retrieved_docs": [
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction"
+      ],
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model accurately states the Rs 1 lakh aggregate balance limit and that the account ceases to be operational until the prescribed CDD is completed, matching the substance of the reference answer.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model's answer accurately states the one-lakh rupee aggregate balance limit and the consequence of the account ceasing to be operational until CDD is completed, which are directly supported by conditions iii and vii of paragraph 17 in the source document."
+    },
+    {
+      "id": "rbikyc-12",
+      "document": "rbi_kyc_master_direction",
+      "question": "What is the minimum age at which an individual can open a Small Account?",
+      "gold_answer": "Not covered. The document describes Small Account limits and conditions but states no minimum age.",
+      "model_answer": "That is not covered by what was retrieved.",
+      "retrieved_docs": [
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction",
+        "jan_dhan_yojana",
+        "rbi_kyc_master_direction"
+      ],
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model's answer correctly conveys that the minimum age is not covered by the retrieved document, matching the substance of the reference answer.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model correctly states that the retrieved documents do not contain information about the minimum age for opening a Small Account."
+    },
+    {
+      "id": "xdoc-2",
+      "document": "dpdp_act_2023",
+      "question": "How many members will the Data Protection Board have, and what does the Act itself say about the Board's size?",
+      "gold_answer": "The PIB explainer says the Board will consist of four members under the Rules. The Act itself does not fix a number: the Board consists of a Chairperson and such number of other Members as the Central Government notifies.",
+      "model_answer": "The DPDP Act, 2023 states that the Board shall consist of a Chairperson and such number of other Members as the Central Government may notify. The Act itself does not specify a fixed number of members. The DPDP Rules, 2025, notified on 14 November 2025, establish a fully digital Data Protection Board of India, which will consist of four members. This is based on the information provided in the DPDP Rules, 2025 (dpdp_rules_2025_pib_explainer).",
+      "retrieved_docs": [
+        "dpdp_act_2023",
+        "dpdp_rules_2025_pib_explainer",
+        "dpdp_act_2023",
+        "dpdp_rules_2025_pib_explainer"
+      ],
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model accurately states that the Act does not fix a number of members but allows the Central Government to notify them, and correctly notes that the Rules specify four members.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model's answer correctly states that the Act specifies a Chairperson and such number of other Members as the Central Government may notify (from dpdp_act_2023), and that the Rules establish a fully digital Board with four members (from dpdp_rules_2025_pib_explainer), with all claims directly supported by the provided source documents."
     }
   ]
 }

@@ -25,6 +25,30 @@ chunks from different chapters and get one, (c) the structure-aware chunker degr
 1,500-character windows on this document because its headings are `5.1.1`, not `1. Title`
 (median chunk length is exactly the cap). Not yet addressed — baseline recorded first.
 
+## 2026-10-21 — Baseline on the 10-document, multi-domain corpus
+
+Added three non-scheme documents so the corpus is no longer one domain: the DPDP Act 2023
+(statute with a penalty-schedule table), a PIB explainer on the DPDP Rules (a deliberate
+look-alike of the Act: paraphrase plus Rules-only facts), and the RBI KYC Master Direction
+(107 pages; thresholds, and footnotes that quote *deleted* provisions). Gold set: 49 → 87
+questions; dev split n=26. The real-world documents are fetched by `fetch_corpus.py`
+(checksummed), not committed.
+
+| Dev split, n=26 | full document as context | retrieval (top-4) |
+|---|---|---|
+| Correctness | 23/26 (88%, 95% CI 71–96%) | 19/26 (73%, 54–86%) |
+| Faithfulness | 26/26 | 26/26 |
+| Retrieval hit@1 / hit@4 | – | 17/24 (71%) / 23/24 (96%) |
+
+By type (full-context / retrieval): numeric 10/10 vs 8/10; single_fact 10/11 vs 7/11;
+multi_hop 0/2 vs 1/2; absent 2/2 vs 2/2; false_premise 1/1 vs 1/1.
+
+Observations (leads, not conclusions — n is small): both PIB-explainer questions failed
+retrieval (0/2) because the Act's near-identical wording outranked the explainer's chunks;
+multi-hop is the weakest type in both modes; no faithfulness failures in either mode.
+Retrieval is ~15 points below full-context on this slice, which is the headline question for
+the held-out test run. Still untouched: chunker (fixed windows on PDFs), top-k, reranking.
+
 ## 2026-10-21 — Remove the "PM-KISAN provides..." example from the corpus prompt
 
 **Trigger:** a dev answer to a PMAY-G question began "PM-KISAN provides... no, wait, that's a

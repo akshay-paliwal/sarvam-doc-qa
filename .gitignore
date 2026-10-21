@@ -7,3 +7,9 @@ venv/
 *.egg-info/
 .DS_Store
 gold_review.md
+# Real-world source documents are not redistributed: run `python fetch_corpus.py` (see sources.json)
+documents_src/
+documents/pmay_g_framework_2022.txt
+documents/dpdp_act_2023.txt
+documents/dpdp_rules_2025_pib_explainer.txt
+documents/rbi_kyc_master_direction.txt

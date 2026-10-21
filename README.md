@@ -17,7 +17,7 @@ this — see [SUMMARY.md](SUMMARY.md).
 
 ```mermaid
 flowchart LR
-    DOCS[("documents/\n(6 files)")] -->|"single-doc mode"| CORE
+    DOCS[("documents/\n(10 files)")] -->|"single-doc mode"| CORE
     DOCS -->|"--corpus mode"| RET
     UPLOAD["Uploaded .txt / .pdf\n(web UI)"] -->|"greater than 4,000 chars"| RET
     UPLOAD -->|"4,000 chars or less"| CORE
@@ -72,7 +72,11 @@ retrieval.py           Chunking, local embeddings, cosine-similarity search
 app.py                 Flask web UI (upload/paste a document, chat-style Q&A)
 templates/index.html   Web UI front end (vanilla HTML/JS, no framework)
 
-documents/             6 Indian government scheme summaries (the fixed corpus)
+documents/             The corpus: 6 authored scheme summaries + 4 fetched real-world documents
+sources.json           Manifest (URL, size, SHA-256) of the real-world documents
+fetch_corpus.py        Download + verify + ingest the manifest documents (they are not redistributed)
+ingest_pdf.py          PDF -> corpus text with [Page N] markers (refuses scanned PDFs)
+TUNING_LOG.md          Every prompt/chunking change with its dev-split evidence
 gold_qa.json           Gold Q&A with type, evidence quote, dev/test split, verified flag
 gold.py                Gold-set loading, validation, splitting, human-review workflow
 stats.py               Wilson confidence intervals, exact McNemar test
@@ -102,6 +106,7 @@ git clone <this-repo-url>
 cd sarvam-doc-qa
 pip install -r requirements.txt
 cp .env.example .env        # then edit .env and set SARVAM_API_KEY=<your key>
+python fetch_corpus.py      # downloads + ingests the real-world documents (long PDFs, a statute, a regulation)
 ```
 
 (Alternatively, `export SARVAM_API_KEY=<your key>` instead of using `.env`.)

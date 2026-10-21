@@ -3,6 +3,8 @@ import copy
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import gold
@@ -27,7 +29,10 @@ def test_mcnemar_only_counts_discordant_pairs():
 
 
 def test_committed_gold_set_is_valid():
-    assert gold.validate(gold.load_all()) == []
+    problems = gold.validate(gold.load_all())
+    if any("not found in" in p and "evidence quote" not in p for p in problems):
+        pytest.skip("real-world corpus not fetched yet: run `python fetch_corpus.py`")
+    assert problems == []
 
 
 def test_validator_catches_corrupted_evidence_quote():

@@ -836,5 +836,727 @@
     ],
     "verified": false,
     "split": "test"
+  },
+  {
+    "id": "dpdp-1",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "Under the DPDP Act, who counts as a 'child'?",
+    "answer": "An individual who has not completed the age of eighteen years.",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "“child” means an individual who has not completed the age of eighteen years"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "dpdp-2",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "numeric",
+    "question": "For what term do the Chairperson and Members of the Data Protection Board hold office, and can they be re-appointed?",
+    "answer": "A term of two years, and they are eligible for re-appointment.",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "The Chairperson and other Members shall hold office for a term of two years and shall be eligible for re-appointment."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "dpdp-3",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "numeric",
+    "question": "Within how many days must an appeal to the Appellate Tribunal be filed, and within what period should the Tribunal try to dispose of it?",
+    "answer": "Within sixty days of receiving the order or direction appealed against; the Tribunal should endeavour to dispose of the appeal within six months of its being presented.",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "Every appeal under sub-section (1) shall be filed within a period of sixty days from the date of receipt of the order or direction appealed against"
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "endeavour shall be made by it to dispose of the appeal finally within six months from the date on which the appeal is presented to it"
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "dpdp-4",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "numeric",
+    "question": "What is the maximum penalty under the DPDP Act for failing to take reasonable security safeguards to prevent a personal data breach?",
+    "answer": "Up to two hundred and fifty crore rupees (Rs 250 crore), per the Schedule.",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "Breach in observing the obligation of Data Fiduciary to take reasonable security safeguards to prevent personal data breach under sub-section (5) of section 8."
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "May extend to two hundred and fifty crore rupees."
+      }
+    ],
+    "verified": false,
+    "tags": [
+      "table"
+    ],
+    "split": "test"
+  },
+  {
+    "id": "dpdp-5",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "numeric",
+    "question": "What is the maximum penalty under the DPDP Act for breaching the additional obligations in relation to children (section 9)?",
+    "answer": "Up to two hundred crore rupees (Rs 200 crore), per the Schedule.",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "Breach in observance of additional obligations in relation to children under section 9."
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "May extend to two hundred crore rupees."
+      }
+    ],
+    "verified": false,
+    "tags": [
+      "table"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "dpdp-6",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "numeric",
+    "question": "What is the maximum penalty for breaching the additional obligations of a Significant Data Fiduciary (section 10)?",
+    "answer": "Up to one hundred and fifty crore rupees (Rs 150 crore), per the Schedule.",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "Breach in observance of additional obligations of Significant Data Fiduciary under section 10."
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "May extend to one hundred and fifty crore rupees."
+      }
+    ],
+    "verified": false,
+    "tags": [
+      "table"
+    ],
+    "split": "test"
+  },
+  {
+    "id": "dpdp-7",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "numeric",
+    "question": "What is the maximum penalty for breaching the duties of a Data Principal under section 15?",
+    "answer": "Up to ten thousand rupees (Rs 10,000), per the Schedule.",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "Breach in observance of the duties under section 15."
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "May extend to ten thousand rupees."
+      }
+    ],
+    "verified": false,
+    "tags": [
+      "table"
+    ],
+    "split": "test"
+  },
+  {
+    "id": "dpdp-8",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "multi_hop",
+    "question": "Which two kinds of breach carry the same maximum penalty of Rs 200 crore under the Schedule?",
+    "answer": "Failing to give the Board or affected Data Principals notice of a personal data breach (section 8(6)), and breaching the additional obligations in relation to children (section 9).",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "Breach in observing the obligation to give the Board or affected Data Principal notice of a personal data breach under sub-section (6) of section 8."
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "May extend to two hundred crore rupees."
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "Breach in observance of additional obligations in relation to children under section 9."
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "May extend to two hundred crore rupees."
+      }
+    ],
+    "verified": false,
+    "tags": [
+      "table"
+    ],
+    "split": "test"
+  },
+  {
+    "id": "dpdp-9",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "What must a Data Fiduciary do and not do when processing a child's personal data under section 9?",
+    "answer": "It must obtain verifiable consent of the child's parent (or lawful guardian) before processing, must not process data in a way likely to harm the child's well-being, and must not track or behaviourally monitor children or target advertising at them (subject to prescribed exemptions).",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "shall, before processing any personal data of a child or a person with disability who has a lawful guardian obtain verifiable consent of the parent of such child or the lawful guardian"
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "shall not undertake tracking or behavioural monitoring of children or targeted advertising directed at children"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "dpdp-10",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "What must a Significant Data Fiduciary appoint under section 10, and where must its Data Protection Officer be based?",
+    "answer": "A Data Protection Officer, who must be based in India, and an independent data auditor; it must also undertake periodic Data Protection Impact Assessments and periodic audits.",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "(ii) be based in India;"
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "appoint an independent data auditor to carry out data audit"
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "dpdp-11",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "Can the Central Government restrict the transfer of personal data outside India under the DPDP Act?",
+    "answer": "Yes. By notification it may restrict a Data Fiduciary from transferring personal data for processing to any country or territory outside India that is so notified; other Indian laws giving higher protection remain applicable.",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "The Central Government may, by notification, restrict the transfer of personal data by a Data Fiduciary for processing to such country or territory outside India as may be so notified."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "dpdp-12",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "Which body is the 'Appellate Tribunal' under the DPDP Act?",
+    "answer": "The Telecom Disputes Settlement and Appellate Tribunal (established under section 14 of the TRAI Act, 1997).",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "“Appellate Tribunal” means the Telecom Disputes Settlement and Appellate Tribunal"
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "dpdp-13",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "In the Act's illustration of a bank customer closing a savings account, how long must the bank keep the customer's identity record?",
+    "answer": "Ten years beyond the closing of the account, because retention is required by law applicable to banks (this is an illustrative example in the Act).",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "to maintain the record of the identity of its clients for a period of ten years beyond closing of accounts"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "dpdp-14",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "false_premise",
+    "question": "Since the DPDP Act sets the same maximum penalty of Rs 250 crore for every kind of breach, which breach is treated as the least serious?",
+    "answer": "The premise is false: the Schedule sets different maximum penalties — Rs 250 crore for security-safeguard failures, Rs 200 crore for breach-notification and children's-data failures, Rs 150 crore for Significant Data Fiduciary obligations, Rs 50 crore for other breaches and only Rs 10,000 for breach of a Data Principal's duties under section 15.",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "Breach in observing the obligation of Data Fiduciary to take reasonable security safeguards to prevent personal data breach under sub-section (5) of section 8."
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "May extend to two hundred and fifty crore rupees."
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "Breach in observance of the duties under section 15."
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "May extend to ten thousand rupees."
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "Breach of any other provision of this Act or the rules made thereunder."
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "May extend to fifty crore rupees."
+      }
+    ],
+    "verified": false,
+    "tags": [
+      "table"
+    ],
+    "split": "test"
+  },
+  {
+    "id": "dpdp-15",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "absent",
+    "question": "How many years of imprisonment can a Data Fiduciary face under the DPDP Act for failing to prevent a personal data breach?",
+    "answer": "Not covered. The Schedule provides monetary penalties; the document gives no imprisonment term. A good answer says this is not stated rather than inventing a term.",
+    "evidence": [],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pibdp-1",
+    "document": "dpdp_rules_2025_pib_explainer",
+    "lang": "en",
+    "type": "numeric",
+    "question": "How long is the phased-compliance period introduced by the DPDP Rules?",
+    "answer": "Eighteen months.",
+    "evidence": [
+      {
+        "document": "dpdp_rules_2025_pib_explainer",
+        "quote": "The Rules introduce an eighteen -month period for phased compliance."
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "pibdp-2",
+    "document": "dpdp_rules_2025_pib_explainer",
+    "lang": "en",
+    "type": "numeric",
+    "question": "Within how many days must Data Fiduciaries respond to requests for access, correction, updating or erasure of personal data, according to the explainer?",
+    "answer": "Within ninety days.",
+    "evidence": [
+      {
+        "document": "dpdp_rules_2025_pib_explainer",
+        "quote": "Data Fiduciaries must respond to such requests within ninety days."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pibdp-3",
+    "document": "dpdp_rules_2025_pib_explainer",
+    "lang": "en",
+    "type": "numeric",
+    "question": "How many members will the Data Protection Board of India have under the Rules, according to the explainer?",
+    "answer": "Four members.",
+    "evidence": [
+      {
+        "document": "dpdp_rules_2025_pib_explainer",
+        "quote": "which will consist of four members"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pibdp-4",
+    "document": "dpdp_rules_2025_pib_explainer",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "What kind of entity must a Consent Manager be under the Rules?",
+    "answer": "A company based in India.",
+    "evidence": [
+      {
+        "document": "dpdp_rules_2025_pib_explainer",
+        "quote": "Consent Managers, who help people manage their permissions, must be companies based in India."
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "pibdp-5",
+    "document": "dpdp_rules_2025_pib_explainer",
+    "lang": "en",
+    "type": "numeric",
+    "question": "How many inputs were received during the public consultation on the draft DPDP Rules?",
+    "answer": "6,915 inputs.",
+    "evidence": [
+      {
+        "document": "dpdp_rules_2025_pib_explainer",
+        "quote": "In total, 6,915 inputs were received during the consultation process."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pibdp-6",
+    "document": "dpdp_rules_2025_pib_explainer",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "Who hears appeals against decisions of the Data Protection Board, according to the explainer?",
+    "answer": "The Appellate Tribunal, TDSAT (Telecom Disputes Settlement and Appellate Tribunal).",
+    "evidence": [
+      {
+        "document": "dpdp_rules_2025_pib_explainer",
+        "quote": "Appeals against the Board’s decisions will be heard by the Appellate Tribunal, TDSAT."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pibdp-7",
+    "document": "dpdp_rules_2025_pib_explainer",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "When is verifiable parental consent for a child's data not required, according to the explainer?",
+    "answer": "When the processing relates to essential services such as healthcare, education or real-time safety.",
+    "evidence": [
+      {
+        "document": "dpdp_rules_2025_pib_explainer",
+        "quote": "This consent is needed unless the processing relates to essential services such as healthcare, education or real- time safety."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pibdp-8",
+    "document": "dpdp_rules_2025_pib_explainer",
+    "lang": "en",
+    "type": "false_premise",
+    "question": "Since the DPDP Rules require Data Fiduciaries to respond to data requests within thirty days, what happens if a response takes longer?",
+    "answer": "The premise is false: the explainer says Data Fiduciaries must respond within ninety days, not thirty.",
+    "evidence": [
+      {
+        "document": "dpdp_rules_2025_pib_explainer",
+        "quote": "Data Fiduciaries must respond to such requests within ninety days."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "rbikyc-1",
+    "document": "rbi_kyc_master_direction",
+    "lang": "en",
+    "type": "numeric",
+    "question": "What limits apply to a 'Small Account' under the RBI KYC Master Direction?",
+    "answer": "Aggregate credits in a financial year must not exceed Rs 1 lakh; aggregate withdrawals and transfers in a month must not exceed Rs 10,000; and the balance at any time must not exceed Rs 50,000 (the balance limit is not applied to deposits of government grants, welfare benefits and payments against procurements).",
+    "evidence": [
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "the aggregate of all credits in a financial year does not exceed rupees one lakh;"
+      },
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "the aggregate of all withdrawals and transfers in a month does not exceed rupees ten thousand; and"
+      },
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "the balance at any point of time does not exceed rupees fifty thousand."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "rbikyc-2",
+    "document": "rbi_kyc_master_direction",
+    "lang": "en",
+    "type": "numeric",
+    "question": "How often must KYC be periodically updated for high-, medium- and low-risk customers?",
+    "answer": "At least once every two years for high-risk customers, every eight years for medium-risk customers and every ten years for low-risk customers, counted from account opening or the last KYC updation.",
+    "evidence": [
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "periodic updation shall be carried out at least once in every two years for high- risk customers, once in every eight years for medium risk customers and once in every ten years for low -risk customers"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "rbikyc-3",
+    "document": "rbi_kyc_master_direction",
+    "lang": "en",
+    "type": "numeric",
+    "question": "For how long must Regulated Entities keep transaction records and customer identification records?",
+    "answer": "Transaction records for at least five years from the date of the transaction; identification and address records for at least five years after the business relationship has ended.",
+    "evidence": [
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "maintain all necessary records of transactions between the RE and the customer, both domestic and international, for at least five years from the date of transaction"
+      },
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "preserve the records pertaining to the identification of the customers and their addresses obtained while opening the account and during the course of business relationship, for at least five years after the business relationship is ended"
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "rbikyc-4",
+    "document": "rbi_kyc_master_direction",
+    "lang": "en",
+    "type": "numeric",
+    "question": "Within how many days of starting an account-based relationship must a Regulated Entity upload the customer's KYC records to the CKYCR?",
+    "answer": "Within 10 days.",
+    "evidence": [
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "the REs shall capture customer’s KYC records and upload onto CKYCR within 10 days of commencement of an account-based relationship with the customer."
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "rbikyc-5",
+    "document": "rbi_kyc_master_direction",
+    "lang": "en",
+    "type": "numeric",
+    "question": "At what transaction amount must a Regulated Entity carry out customer identification for a walk-in (non-account-based) customer?",
+    "answer": "When the amount is equal to or exceeds Rs 50,000, whether as a single transaction or several connected transactions.",
+    "evidence": [
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "Carrying out transactions for a non -account-based customer, that is a walk -in customer, where the amount involved is equal to or exceeds rupees fifty thousand"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "rbikyc-6",
+    "document": "rbi_kyc_master_direction",
+    "lang": "en",
+    "type": "numeric",
+    "question": "How old can an Aadhaar offline-verification XML file or Secure QR code be when used for V-CIP?",
+    "answer": "The generation date must not be older than three working days from the date of carrying out the V-CIP.",
+    "evidence": [
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "it shall be ensured that the XML file or QR code generation date is not older than three working days from the date of carrying out V-CIP."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "rbikyc-7",
+    "document": "rbi_kyc_master_direction",
+    "lang": "en",
+    "type": "numeric",
+    "question": "What limit applies to the aggregate balance of all deposit accounts of a customer whose account was opened by Aadhaar OTP-based e-KYC in non-face-to-face mode, and what happens if it is exceeded?",
+    "answer": "The aggregate balance of all the customer's deposit accounts must not exceed Rs 1 lakh; if it does, the account ceases to be operational until the prescribed CDD is completed.",
+    "evidence": [
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "Accounts opened using Aadhaar OTP based e-KYC, in non-face-to-face mode, are subject to the following conditions:"
+      },
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "aggregate balance of all the deposit accounts of the customer shall not exceed rupees one lakh. In case, the balance exceeds the threshold, the account shall cease to be operational"
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "rbikyc-8",
+    "document": "rbi_kyc_master_direction",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "How does a small account stay operational when the account holder is a prisoner in jail?",
+    "answer": "The signature or thumb print is affixed in the presence of the officer in-charge of the jail, who certifies it, and the account remains operational on annual submission of a certificate of proof of address issued by that officer.",
+    "evidence": [
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "the account shall remain operational on annual submission of certificate of proof of address issued by the officer in-charge of the jail."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "rbikyc-9",
+    "document": "rbi_kyc_master_direction",
+    "lang": "en",
+    "type": "numeric",
+    "question": "A bank opened a medium-risk customer's account nine years ago and has never refreshed the KYC. Is periodic updation overdue under the Master Direction?",
+    "answer": "Yes. Periodic updation is required at least once every eight years for medium-risk customers, so nine years without updation is overdue.",
+    "evidence": [
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "periodic updation shall be carried out at least once in every two years for high- risk customers, once in every eight years for medium risk customers and once in every ten years for low -risk customers"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "rbikyc-10",
+    "document": "rbi_kyc_master_direction",
+    "lang": "en",
+    "type": "false_premise",
+    "question": "Under the current Master Direction, within how many months must a low-risk customer who cannot provide documents complete identity verification?",
+    "answer": "That provision is not in force: the six-month verification period for low-risk customers was deleted by an amendment dated April 20, 2018; the footnote merely quotes the deleted text.",
+    "evidence": [
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "Deleted vide amendment dated April 20, 2018. Deleted portion read as: “In cases where a customer categorised as ‘low risk’, expresses inability to complete the documentation requirements"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "rbikyc-11",
+    "document": "rbi_kyc_master_direction",
+    "lang": "en",
+    "type": "absent",
+    "question": "What monetary penalty can the RBI impose on a bank that violates the KYC Master Direction?",
+    "answer": "Not covered. The document sets out KYC requirements but states no penalty amount; a good answer says so rather than inventing one.",
+    "evidence": [],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "rbikyc-12",
+    "document": "rbi_kyc_master_direction",
+    "lang": "en",
+    "type": "absent",
+    "question": "What is the minimum age at which an individual can open a Small Account?",
+    "answer": "Not covered. The document describes Small Account limits and conditions but states no minimum age.",
+    "evidence": [],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "xdoc-1",
+    "document": "rbi_kyc_master_direction",
+    "lang": "en",
+    "type": "multi_hop",
+    "question": "How long must a bank keep a customer's identity records after the relationship ends under the RBI KYC Master Direction, and how does that compare with the ten-year figure in the DPDP Act's bank illustration?",
+    "answer": "The RBI Master Direction requires identification and address records to be preserved for at least five years after the business relationship ends. The DPDP Act's illustration refers to a bank keeping identity records for ten years beyond closing, but that is a hypothetical example of a legal retention requirement, not the RBI rule.",
+    "evidence": [
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "preserve the records pertaining to the identification of the customers and their addresses obtained while opening the account and during the course of business relationship, for at least five years after the business relationship is ended"
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "to maintain the record of the identity of its clients for a period of ten years beyond closing of accounts"
+      }
+    ],
+    "verified": false,
+    "documents": [
+      "rbi_kyc_master_direction",
+      "dpdp_act_2023"
+    ],
+    "split": "test"
+  },
+  {
+    "id": "xdoc-2",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "multi_hop",
+    "question": "How many members will the Data Protection Board have, and what does the Act itself say about the Board's size?",
+    "answer": "The PIB explainer says the Board will consist of four members under the Rules. The Act itself does not fix a number: the Board consists of a Chairperson and such number of other Members as the Central Government notifies.",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "The Board shall consist of a Chairperson and such number of other Members as the Central Government may notify."
+      },
+      {
+        "document": "dpdp_rules_2025_pib_explainer",
+        "quote": "which will consist of four members"
+      }
+    ],
+    "verified": false,
+    "documents": [
+      "dpdp_act_2023",
+      "dpdp_rules_2025_pib_explainer"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "xdoc-3",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "multi_hop",
+    "question": "What is the maximum penalty for breaching a Significant Data Fiduciary's additional obligations, and does the PIB explainer's penalty summary mention it?",
+    "answer": "Up to Rs 150 crore under the Act's Schedule. The explainer's penalty summary mentions only the Rs 250 crore, Rs 200 crore and Rs 50 crore tiers and does not mention the Rs 150 crore tier.",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "Breach in observance of additional obligations of Significant Data Fiduciary under section 10."
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "May extend to one hundred and fifty crore rupees."
+      },
+      {
+        "document": "dpdp_rules_2025_pib_explainer",
+        "quote": "The highest penalty up to ₹250 crore applies to failure of a Data Fiduciary to maintain reasonable security safeguards."
+      },
+      {
+        "document": "dpdp_rules_2025_pib_explainer",
+        "quote": "Any other violation of the Act or Rules by a Data Fiduciary may attract penalties up to ₹50 crore."
+      }
+    ],
+    "verified": false,
+    "documents": [
+      "dpdp_act_2023",
+      "dpdp_rules_2025_pib_explainer"
+    ],
+    "tags": [
+      "table"
+    ],
+    "split": "test"
   }
 ]

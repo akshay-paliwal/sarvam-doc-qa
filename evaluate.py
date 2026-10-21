@@ -110,6 +110,7 @@ def run_eval(gold_set: list, model: str, judge_model: str, api_key: str) -> list
             "id": item["id"],
             "document": item["document"],
             "type": item.get("type"),
+            "tags": item.get("tags", []),
             "verified": bool(item.get("verified")),
             "question": item["question"],
             "gold_answer": item["answer"],
@@ -150,6 +151,14 @@ def summarize(results: list) -> dict:
         t["correct"] += r["correctness_verdict"] == "correct"
         t["faithful"] += r["faithful"] is True
 
+    by_tag = {}
+    for r in scored:
+        for tag in r.get("tags", []):
+            t = by_tag.setdefault(tag, {"n": 0, "correct": 0, "faithful": 0})
+            t["n"] += 1
+            t["correct"] += r["correctness_verdict"] == "correct"
+            t["faithful"] += r["faithful"] is True
+
     return {
         "total": total,
         "scored": len(scored),
@@ -163,6 +172,7 @@ def summarize(results: list) -> dict:
         "faithfulness_rate": faithful / len(scored) if scored else 0,
         "verified": sum(1 for r in results if r.get("verified")),
         "by_type": by_type,
+        "by_tag": by_tag,
     }
 
 
@@ -184,6 +194,8 @@ def write_report(results: list, summary: dict, path: Path, split: str) -> None:
     lines.append("|---|---|---|---|")
     for t, v in sorted(summary["by_type"].items()):
         lines.append(f"| {t} | {v['n']} | {fmt_rate(v['correct'], v['n'])} | {fmt_rate(v['faithful'], v['n'])} |")
+    for tag, v in sorted(summary.get("by_tag", {}).items()):
+        lines.append(f"| tag: {tag} | {v['n']} | {fmt_rate(v['correct'], v['n'])} | {fmt_rate(v['faithful'], v['n'])} |")
     lines.append("")
     lines.append("## Flagged for manual spot-check")
     lines.append(

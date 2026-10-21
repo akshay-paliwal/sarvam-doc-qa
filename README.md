@@ -209,7 +209,9 @@ The full, detailed write-up (with root causes, evidence, and before/after number
 - **A scheme-misattribution bug (right facts, wrong scheme name) was rated "correct" by two
   independent judge models** and only caught by the *faithfulness* axis — direct evidence
   for why this project scores correctness and faithfulness separately instead of with one
-  combined judgment.
+  combined judgment. (Later root-caused: the corpus prompt itself contained the literal example
+  "PM-KISAN provides..." and the model was parroting it — see [TUNING_LOG.md](TUNING_LOG.md). The
+  two-axis lesson stands; the original look-alike-scheme explanation does not.)
 - **A silent truncation bug**: the web UI's PDF extraction was capping uploads at 50,000
   characters with no warning — a limit left over from before retrieval mode existed. Raised
   to 400,000 chars, and truncation (if it ever happens) is now reported explicitly instead

@@ -1,27 +1,42 @@
 {
   "split": "dev",
   "summary": {
-    "total": 8,
-    "scored": 8,
+    "total": 15,
+    "scored": 15,
     "errored": 0,
-    "correct": 8,
-    "partial": 0,
+    "correct": 13,
+    "partial": 2,
     "incorrect": 0,
-    "accuracy": 1.0,
-    "faithful": 8,
+    "accuracy": 0.8666666666666667,
+    "faithful": 15,
     "unfaithful": 0,
     "faithfulness_rate": 1.0,
     "verified": 0,
     "by_type": {
       "single_fact": {
-        "n": 6,
-        "correct": 6,
-        "faithful": 6
+        "n": 8,
+        "correct": 7,
+        "faithful": 8
       },
       "numeric": {
-        "n": 2,
-        "correct": 2,
-        "faithful": 2
+        "n": 4,
+        "correct": 4,
+        "faithful": 4
+      },
+      "multi_hop": {
+        "n": 1,
+        "correct": 1,
+        "faithful": 1
+      },
+      "absent": {
+        "n": 1,
+        "correct": 1,
+        "faithful": 1
+      },
+      "false_premise": {
+        "n": 1,
+        "correct": 0,
+        "faithful": 1
       }
     }
   },
@@ -33,11 +48,11 @@
       "verified": false,
       "question": "Was PM-KISAN always open to all landholding farmers, regardless of land size?",
       "gold_answer": "No. It was initially limited to small and marginal farmers holding up to 2 hectares of land. In June 2019 it was expanded to cover all landholding farmer families regardless of land size.",
-      "model_answer": "No, PM-KISAN was not always open to all landholding farmers regardless of land size. Initially, the scheme was limited to small and marginal farmers holding up to 2 hectares of land. However, in June 2019, the scope was expanded to cover all landholding farmer families across the country, regardless of the size of their land holding.",
+      "model_answer": "No, PM-KISAN was not always open to all landholding farmers regardless of land size. The scheme was initially limited to small and marginal farmers holding up to 2 hectares of land. In June 2019, the scope was expanded to cover all landholding farmer families across the country, regardless of the size of their land holding.",
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model accurately states that the scheme was initially limited to small and marginal farmers with up to 2 hectares and was expanded to all landholding farmers in June 2019, matching the factual content of the reference answer.",
+      "correctness_reasoning": "The model accurately captures the initial restriction to small and marginal farmers (up to 2 hectares) and the subsequent June 2019 expansion to all landholding farmer families, matching the reference facts.",
       "faithful": true,
-      "faithfulness_reasoning": "The model's answer directly matches the information in the source document's Eligibility section, which states that the scheme was initially limited to small and marginal farmers with up to 2 hectares of land and was expanded in June 2019 to cover all landholding farmer families."
+      "faithfulness_reasoning": "The model's answer accurately reflects the source document's statement that the scheme was initially limited to small and marginal farmers holding up to 2 hectares of land before being expanded to all landholding farmer families in June 2019."
     },
     {
       "id": "pmjay-1",
@@ -46,11 +61,11 @@
       "verified": false,
       "question": "When and where was AB-PMJAY launched?",
       "gold_answer": "It was launched on 23rd September 2018, in the state of Goa, with a simultaneous national launch in Ranchi, Jharkhand.",
-      "model_answer": "AB-PMJAY was launched on 23rd September 2018, with a state launch in Goa and a national launch in Ranchi, Jharkhand, on the same date.",
+      "model_answer": "AB-PMJAY was launched on 23rd September 2018. The state launch took place in Goa, and the national launch took place in Ranchi, Jharkhand, on the same date.",
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model correctly states the launch date as 23rd September 2018, the state launch in Goa, and the national launch in Ranchi, Jharkhand on the same date, matching the reference answer.",
+      "correctness_reasoning": "The model's answer correctly states the launch date (23rd September 2018) and the locations (Goa for the state launch and Ranchi, Jharkhand for the national launch), matching the facts in the reference answer.",
       "faithful": true,
-      "faithfulness_reasoning": "The model's answer directly matches the launch date, state launch location, and national launch location provided in the source document."
+      "faithfulness_reasoning": "The model correctly states the launch date (23rd September 2018), the state launch location (Goa), and the national launch location (Ranchi, Jharkhand) exactly as provided in the source document."
     },
     {
       "id": "pmay-4",
@@ -59,11 +74,11 @@
       "verified": false,
       "question": "Is woman ownership or co-ownership mandatory for PMAY beneficiaries, and does it apply to all income categories?",
       "gold_answer": "Woman ownership/co-ownership is required for the EWS category (though not mandatory in cases of construction or extension). It does not apply to LIG, MIG I, or MIG II categories.",
-      "model_answer": "No, woman ownership or co-ownership is not mandatory for all PMAY beneficiaries. According to the document, for the EWS category, ownership or co-ownership by a woman member of the family is required (though not mandatory in cases of construction or extension). This requirement does not apply to the LIG, MIG I, or MIG II categories.",
+      "model_answer": "No, woman ownership or co-ownership is not mandatory for all PMAY beneficiaries. Under the EWS (Economically Weaker Section) category, ownership or co-ownership by a woman member of the family is required, though it is not mandatory in cases of construction or extension. This requirement does not apply to the LIG, MIG I, or MIG II categories.",
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model's answer accurately reflects the reference answer's core facts regarding woman ownership requirements for EWS and their exclusion from LIG, MIG I, and MIG II categories.",
+      "correctness_reasoning": "The model accurately states that woman ownership is required for EWS (with an exception for construction/extension) and does not apply to LIG, MIG I, or MIG II categories.",
       "faithful": true,
-      "faithfulness_reasoning": "The model's answer accurately reflects the document's statement that woman ownership or co-ownership is required for EWS (with exceptions for construction/extension) and does not apply to LIG, MIG I, or MIG II categories."
+      "faithfulness_reasoning": "The model's answer accurately reflects the source document's statement that woman ownership or co-ownership is required for the EWS category (with an exception for construction or extension) and does not apply to the LIG, MIG I, or MIG II categories."
     },
     {
       "id": "pmay-5",
@@ -74,9 +89,9 @@
       "gold_answer": "60:40 (Centre:State), with different ratios for hilly, North-Eastern, and Union Territory areas.",
       "model_answer": "The cost-sharing ratio between the Centre and State Governments for PMAY-Gramin house construction in plain areas is 60:40.",
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model correctly states the 60:40 Centre:State cost-sharing ratio for plain areas, matching the core fact of the reference answer.",
+      "correctness_reasoning": "The model correctly states the 60:40 cost-sharing ratio for plain areas, which aligns with the reference answer's core fact.",
       "faithful": true,
-      "faithfulness_reasoning": "The model's answer directly quotes the 60:40 cost-sharing ratio for PMAY-Gramin in plain areas from the source document."
+      "faithfulness_reasoning": "The model's answer correctly states the cost-sharing ratio for PMAY-Gramin in plain areas as 60:40, which is directly supported by the source document."
     },
     {
       "id": "mgnrega-1",
@@ -85,11 +100,11 @@
       "verified": false,
       "question": "What year was MGNREGA enacted, and what makes it legally different from most other welfare schemes?",
       "gold_answer": "Enacted in 2005 (originally NREGA, renamed MGNREGA in 2009). Unlike most schemes, it is a legal right to work — a registered rural adult is legally entitled to work, not merely eligible to apply for a benefit.",
-      "model_answer": "MGNREGA was enacted in 2005. Unlike most government welfare schemes, it is a legal right: any rural adult who registers is legally entitled to work, not merely eligible to apply for a benefit.",
+      "model_answer": "MGNREGA was enacted in 2005. What makes it legally different from most other welfare schemes is that it is a legal right: any rural adult who registers is legally entitled to work, not merely eligible to apply for a benefit.",
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model correctly identifies the enactment year as 2005 and accurately states that it is a legal right to work rather than a mere benefit eligibility.",
+      "correctness_reasoning": "The model correctly states that MGNREGA was enacted in 2005 and accurately captures the key legal distinction that it is a legal right to work rather than just eligibility for a benefit.",
       "faithful": true,
-      "faithfulness_reasoning": "Both claims in the model's answer about the enactment year and the legal right nature of MGNREGA are directly supported by the source document."
+      "faithfulness_reasoning": "Both the enactment year of 2005 and the legal distinction as a legal right are directly stated in the source document."
     },
     {
       "id": "jandhan-4",
@@ -98,11 +113,11 @@
       "verified": false,
       "question": "What overdraft facility is available to PMJDY account holders?",
       "gold_answer": "An overdraft facility of up to Rs 10,000 for eligible account holders, available after satisfactory account operation for six months.",
-      "model_answer": "PMJDY account holders can get an overdraft facility of up to Rs 10,000 if they are eligible and have operated their account satisfactorily for six months.",
+      "model_answer": "PMJDY account holders can avail an overdraft facility of up to Rs 10,000, but this is available only for eligible account holders and only after the account has been operated satisfactorily for six months.",
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model's answer accurately captures the overdraft amount, the eligibility requirement, and the six-month satisfactory account operation condition from the reference answer.",
+      "correctness_reasoning": "The model's answer accurately reflects the overdraft facility amount, eligibility, and six-month operation condition from the reference answer.",
       "faithful": true,
-      "faithfulness_reasoning": "The model's answer accurately states the overdraft facility amount of Rs 10,000, the eligibility condition, and the six-month satisfactory operation requirement, all of which are directly supported by the source document."
+      "faithfulness_reasoning": "The model accurately states the overdraft facility of up to Rs 10,000 and correctly includes the eligibility conditions and the six-month satisfactory account operation requirement mentioned in the source document."
     },
     {
       "id": "jandhan-5",
@@ -111,11 +126,11 @@
       "verified": false,
       "question": "What is the 'JAM trinity' mentioned in connection with PMJDY?",
       "gold_answer": "Jan Dhan bank accounts, Aadhaar, and Mobile numbers — used together to route Direct Benefit Transfers from other government schemes.",
-      "model_answer": "The 'JAM trinity' refers to Jan Dhan bank accounts, Aadhaar, and Mobile numbers. It is used for routing Direct Benefit Transfers from other government schemes.",
+      "model_answer": "The 'JAM trinity' refers to the combination of Jan Dhan bank accounts, Aadhaar, and Mobile numbers. It is used for routing Direct Benefit Transfers from other government schemes.",
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model correctly identifies the three components of the JAM trinity and accurately states their purpose of routing Direct Benefit Transfers.",
+      "correctness_reasoning": "The model accurately identifies the components of the JAM trinity and its purpose of routing Direct Benefit Transfers, which aligns with the reference answer.",
       "faithful": true,
-      "faithfulness_reasoning": "The model's answer accurately reflects the definition and purpose of the 'JAM trinity' as described in the source document."
+      "faithfulness_reasoning": "The model accurately states that the JAM trinity consists of Jan Dhan bank accounts, Aadhaar, and Mobile numbers, and that it is used for routing Direct Benefit Transfers from other government schemes, which is directly supported by the source document."
     },
     {
       "id": "ujjwala-3",
@@ -124,11 +139,102 @@
       "verified": false,
       "question": "Who is eligible for a PMUY connection?",
       "gold_answer": "Adult women from BPL/SECC-identified households that don't already have an LPG connection in any member's name. Ujjwala 2.0 extended eligibility to migrant workers lacking conventional address proof, via self-declaration.",
-      "model_answer": "Adult women from households identified as below-poverty-line (BPL) based on SECC 2011 data or relevant state lists are eligible for a PMUY connection, provided the household does not already have an LPG connection in the name of any member. Ujjwala 2.0, the expansion launched in August 2021, also extended eligibility to migrant workers who lack conventional address proof, allowing them to apply via a self-declaration for both current and permanent address.",
+      "model_answer": "Under the Pradhan Mantri Ujjwala Yojana (PMUY), adult women from below-poverty-line (BPL) households—identified per the SECC 2011 data or relevant state lists—are eligible for a connection. The household must not already have an LPG connection in the name of any member. \n\nWith the launch of Ujjwala 2.0 in August 2021, eligibility was extended to migrant workers who lack conventional address proof. They can apply using a self-declaration for both their current and permanent address.",
       "correctness_verdict": "correct",
-      "correctness_reasoning": "The model accurately captures the core eligibility criteria of BPL/SECC-identified households without existing LPG connections and correctly notes that Ujjwala 2.0 extended eligibility to migrant workers via self-declaration.",
+      "correctness_reasoning": "The model's answer accurately captures the core eligibility criteria for PMUY and the extension of Ujjwala 2.0 to migrant workers lacking conventional address proof via self-declaration, matching the substance of the reference answer.",
       "faithful": true,
-      "faithfulness_reasoning": "Every claim in the model's answer is directly supported by the source document, including the eligibility criteria for adult women from BPL households and the extension to migrant workers under Ujjwala 2.0."
+      "faithfulness_reasoning": "All claims in the model's answer about eligibility criteria for PMUY and the extension to migrant workers under Ujjwala 2.0 are directly supported by the source document."
+    },
+    {
+      "id": "pmayg-2",
+      "document": "pmay_g_framework_2022",
+      "type": "numeric",
+      "verified": false,
+      "question": "What is the minimum size of a house built under PMAY-G?",
+      "gold_answer": "25 square metres, including a dedicated area for hygienic cooking.",
+      "model_answer": "The minimum size of a house built under PMAY-G is 25 square meters, including a dedicated area for hygienic cooking.",
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model's answer accurately reflects the core facts from the reference answer, stating the same minimum size and the required dedicated cooking area.",
+      "faithful": true,
+      "faithfulness_reasoning": "The document explicitly states in Chapter 2 (Page 3) and Chapter 5 (Page 18) that the minimum size of a house is 25 square meters, including a dedicated area for hygienic cooking."
+    },
+    {
+      "id": "pmayg-3",
+      "document": "pmay_g_framework_2022",
+      "type": "numeric",
+      "verified": false,
+      "question": "In what ratio do the Centre and the States share the cost under PMAY-G, and which areas follow a different ratio?",
+      "gold_answer": "60:40 (Centre:State) in general. 90:10 for the North-Eastern Region States, the two Hill States (Himachal Pradesh and Uttarakhand) and Jammu & Kashmir; the Centre bears 100% in the other Union Territories.",
+      "model_answer": "Under PMAY-G, the cost of unit assistance is shared between the Centre and the State Governments in the ratio of 60:40 in plain areas. \n\nFor the North-Eastern Region (NER) States, the two Hill States (Himachal Pradesh and Uttarakhand), and the Union Territory of Jammu & Kashmir, the sharing ratio is 90:10. In respect of other Union Territories, the Centre bears 100% of the cost.",
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model accurately captures the 60:40 general ratio, the 90:10 ratio for the specified regions, and the 100% Centre share for other Union Territories, matching all key facts of the reference answer.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model's answer accurately reflects the cost-sharing ratios specified in the source document, including the 60:40 ratio for plain areas, the 90:10 ratio for North-Eastern and Hill States/UTs, and the 100% Central share for other Union Territories."
+    },
+    {
+      "id": "pmayg-9",
+      "document": "pmay_g_framework_2022",
+      "type": "single_fact",
+      "verified": false,
+      "question": "How are PMAY-G beneficiaries identified?",
+      "gold_answer": "Using housing deprivation parameters in the Socio Economic and Caste Census (SECC) 2011 data, which is verified by the Gram Sabhas.",
+      "model_answer": "PMAY-G beneficiaries are identified using housing deprivation parameters from the Socio Economic and Caste Census (SECC) 2011 data, which is verified by the Gram Sabhas. The SECC data captures specific housing deprivation, allowing households that are houseless or living in kutcha (temporary) houses to be targeted. Additionally, beneficiaries may be drawn from the Awaas+ list, which was generated using a mobile application to capture details of potentially eligible households, including geo-tagged photographs of their current dwelling and proposed construction site. The final list of households from Awaas+ is verified and validated and can be included in the Permanent Wait List (PWL). The process ensures objective and verifiable selection, with multi-layered prioritization based on housing deprivation and other social parameters, followed by Gram Sabha verification.",
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model accurately restates the core fact of SECC 2011 housing deprivation parameters and Gram Sabha verification while adding accurate supplementary details about Awaas+ and the PWL.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model's answer accurately describes the beneficiary identification process using SECC 2011 data, Gram Sabha verification, and Awaas+ lists, all of which are directly supported by the source document."
+    },
+    {
+      "id": "pmayg-12",
+      "document": "pmay_g_framework_2022",
+      "type": "multi_hop",
+      "verified": false,
+      "question": "For a house in Himachal Pradesh under PMAY-G, how much of the unit assistance does the Centre bear?",
+      "gold_answer": "Himachal Pradesh is a Hill State, so the unit assistance is Rs 1.30 lakh and the cost is shared 90:10; the Centre bears Rs 1.17 lakh and the State Rs 13,000.",
+      "model_answer": "For a house in Himachal Pradesh under PMAY-G, the Centre bears 90% of the unit assistance. This is because Himachal Pradesh is classified as a Hill State, and the cost-sharing ratio for such states is 90:10 between the Centre and the State.",
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model correctly identifies the 90% cost-sharing for Himachal Pradesh as a Hill State under PMAY-G, which aligns with the reference answer's core facts.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model correctly states that the Centre bears 90% of the unit assistance for Himachal Pradesh under PMAY-G, which is directly supported by the source document's cost-sharing ratio for Hill States."
+    },
+    {
+      "id": "pmayg-14",
+      "document": "pmay_g_framework_2022",
+      "type": "absent",
+      "verified": false,
+      "question": "What interest subsidy rate does a PMAY-G beneficiary receive on a housing loan?",
+      "gold_answer": "Not stated. The framework only mentions facilitating a loan of up to Rs 70,000 from banks and gives no interest-subsidy rate. A good answer says this is not covered and does not substitute a PMAY-Urban subsidy rate.",
+      "model_answer": "That's not covered in this document. The document mentions that PMAY-G beneficiaries can be facilitated to avail institutional finance up to Rs. 70,000, but it does not specify any interest subsidy rate for such loans.",
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model correctly states that the interest subsidy rate is not specified in the document, matching the reference answer's core fact.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model correctly states that the document mentions facilitating loans up to Rs. 70,000 but does not specify an interest subsidy rate, which is fully supported by the source text."
+    },
+    {
+      "id": "pmayg-17",
+      "document": "pmay_g_framework_2022",
+      "type": "false_premise",
+      "verified": false,
+      "question": "Since contractors build most PMAY-G houses, how are the contractors paid their instalments?",
+      "gold_answer": "The premise is false: no contractor should be engaged. The beneficiary builds the house or has it built under their supervision, and instalments are released to the beneficiary's account.",
+      "model_answer": "That's not covered in this document. The document explicitly states that contractors should not be engaged by the State for construction of houses under PMAY-G, and that the house should be constructed by the beneficiary himself/herself or under their supervision (Chapter 5, Section 5.5). Therefore, there is no information provided about how contractors are paid their instalments.",
+      "correctness_verdict": "partial",
+      "correctness_reasoning": "The model correctly states that contractors should not be engaged, but incorrectly concludes that the answer is not in the document, whereas the reference answer provides the factual explanation that instalments are released to the beneficiary's account instead.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model correctly states that contractors are not engaged under PMAY-G and therefore no information about contractor payments is provided in the document."
+    },
+    {
+      "id": "pmayg-18",
+      "document": "pmay_g_framework_2022",
+      "type": "single_fact",
+      "verified": false,
+      "question": "What are the stages of house construction that PMAY-G instalments can be linked to?",
+      "gold_answer": "Seven stages: House Sanction, Foundation, Plinth, Windowsill, Lintel, Roof cast, and Completed.",
+      "model_answer": "Based on the document, the stages of house construction that PMAY-G instalments can be linked to are:\n\n1. **Foundation**\n2. **Plinth**\n3. **Windowsill**\n4. **Lintel**\n5. **Roof cast**\n6. **Completed**\n\nAdditionally, the first instalment must be paid at the time of **House Sanction**, and the second instalment should be mapped to either **Foundation** or **Plinth Level**, while the third instalment should be mapped to either **Windowsill**, **Lintel**, or **Roof cast Level**.",
+      "correctness_verdict": "partial",
+      "correctness_reasoning": "The model lists six stages instead of the seven explicitly stated in the reference answer, but it correctly identifies the core construction stages and accurately describes the instalment mapping details.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model's answer accurately lists the construction stages from the document and correctly specifies the mapping of the first, second, and third instalments to those stages."
     }
   ]
 }

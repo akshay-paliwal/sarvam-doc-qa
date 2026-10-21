@@ -97,8 +97,9 @@ def validate(items: list, docs_dir: Path = DOCS_DIR) -> list:
             problems.append(f"{qid}: type {q.get('type')!r} not in {TYPES}")
         if q.get("split") not in SPLITS:
             problems.append(f"{qid}: split {q.get('split')!r} not in {SPLITS} (run `gold.py split`)")
-        if doc_text(q.get("document", "")) is None:
-            problems.append(f"{qid}: document {q.get('document')!r} not found in {docs_dir}")
+        for d in q.get("documents") or [q.get("document", "")]:
+            if doc_text(d) is None:
+                problems.append(f"{qid}: document {d!r} not found in {docs_dir}")
 
         evidence = q.get("evidence", [])
         if q.get("type") == "absent":

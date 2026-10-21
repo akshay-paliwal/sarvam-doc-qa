@@ -171,6 +171,14 @@ than expected.
   against the actual source) caught it. Correctness-only evaluation, even doubled up
   across two judge models, would have shipped this bug undetected.
 
+  **Correction (2026-10-21):** the cause was not look-alike-scheme confusion. The corpus prompt
+  contained the literal example "PM-KISAN provides..." and the model sometimes reproduced it
+  (4/18 answers with the example vs 0/18 without, on dev questions whose retrieved chunks had
+  no PM-KISAN text; Fisher p = 0.10, so suggestive rather than conclusive). The prompt has been
+  fixed. The point about scoring faithfulness separately from correctness stands; the claim
+  that two same-family judges share a blind spot for *scheme confusion* was built on this bug
+  and should be treated as unproven. Details in TUNING_LOG.md.
+
 - **Judge-model agreement measures judge variance, not judge accuracy — and 100% agreement
   turned out to be a static number covering a real, shared blind spot.** Re-judging the same
   30 stored answers with both of Sarvam's available models produced 100% agreement on both

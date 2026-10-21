@@ -43,7 +43,7 @@ CORPUS_SYSTEM_PROMPT = (
     "Read all excerpts carefully before answering. Begin your answer directly with the content "
     "itself — even when listing multiple schemes — never with a preamble sentence like \"Based "
     "on the excerpts...\" or \"According to the provided information...\". When you reference "
-    "where something comes from, name the specific scheme (for example \"PM-KISAN provides...\") "
+    "where something comes from, name the specific scheme "
     "rather than referring to \"the excerpts\" or \"the document\". Never use outside knowledge, "
     "and never guess. If the excerpts do not contain the answer, say so plainly (for example: "
     "\"That is not covered by what was retrieved.\") — and if the question assumes something the "

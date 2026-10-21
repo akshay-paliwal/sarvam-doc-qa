@@ -58,6 +58,9 @@ FAITHFULNESS_JUDGE_PROMPT = (
     "Source document:\n{document}\n\n"
     "Question: {question}\n"
     "Model's answer: {model_answer}\n\n"
+    "The question may itself contain false or unsupported claims. Those are NOT claims made "
+    "by the model, so ignore them; if the model correctly rejects or corrects a false premise "
+    "using the document, that is faithful. Judge only what the model's answer itself asserts.\n\n"
     "Judge whether every claim in the model's answer is directly supported by the "
     "source document.\n\n"
     "Respond with ONLY a JSON object, no other text, in this exact form:\n"
@@ -100,7 +103,8 @@ def run_eval(gold_set: list, model: str, judge_model: str, api_key: str) -> list
     results = []
     for i, item in enumerate(gold_set, 1):
         print(f"[{i}/{len(gold_set)}] {item['id']}...", file=sys.stderr)
-        document = load_document(item["document"])
+        docs = item.get("documents") or [item["document"]]  # cross-document questions list several
+        document = "\n\n".join(load_document(d) for d in docs)
 
         entry = {
             "id": item["id"],

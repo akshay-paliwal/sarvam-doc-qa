@@ -58,14 +58,19 @@ def evaluate_hit_rate(gold_set: list, chunks: list, embeddings, top_k: int = TOP
             continue  # no document holds the answer, so "did it retrieve the source" is undefined
         retrieved = retrieval.retrieve(item["question"], chunks, embeddings, top_k=top_k)
         retrieved_docs = [chunk.doc for chunk, _score in retrieved]
-        rank = retrieved_docs.index(item["document"]) + 1 if item["document"] in retrieved_docs else None
+        # A cross-document question has several source documents; hit@k then requires ALL of
+        # them to be retrieved, while hit@1 only asks that the top result is one of them.
+        gold_docs = {ev["document"] for ev in item.get("evidence", [])} or {item["document"]}
+        ranks = [i + 1 for i, d in enumerate(retrieved_docs) if d in gold_docs]
+        rank = ranks[0] if ranks else None
         results.append({
             "id": item["id"],
             "document": item["document"],
+            "gold_docs": sorted(gold_docs),
             "question": item["question"],
             "retrieved_docs": retrieved_docs,
             "hit_at_1": rank == 1,
-            "hit_at_k": rank is not None,
+            "hit_at_k": gold_docs.issubset(set(retrieved_docs)),
             "rank": rank,
         })
     return results

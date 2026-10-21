@@ -73,7 +73,10 @@ app.py                 Flask web UI (upload/paste a document, chat-style Q&A)
 templates/index.html   Web UI front end (vanilla HTML/JS, no framework)
 
 documents/             6 Indian government scheme summaries (the fixed corpus)
-gold_qa.json           30 hand-written Q&A pairs with known-correct answers (5/doc)
+gold_qa.json           Gold Q&A with type, evidence quote, dev/test split, verified flag
+gold.py                Gold-set loading, validation, splitting, human-review workflow
+stats.py               Wilson confidence intervals, exact McNemar test
+tests/                 Offline tests for gold tooling and statistics
 edge_cases.json        12 adversarial questions (off-topic, wrong-doc, absent-detail, false-premise)
 
 evaluate.py            Gold-set scoring: correctness + faithfulness, LLM-as-judge
@@ -138,20 +141,44 @@ picker) or paste text, then ask questions in a chat-style interface:
 
 ### Evaluation suite
 
-Run in this order (each of the later scripts either reads an earlier one's output, or
-reuses `qa_script`/`retrieval` directly):
+Every score is reported with a 95% Wilson confidence interval and broken down by question
+type. Scripts default to the **dev** split — the one you may tune prompts/chunking against.
+Report numbers only from `--split test`; each test run is appended to `test_runs.log`, so
+repeated peeking is visible in the repo history.
 
 ```bash
-python evaluate.py               # gold-set correctness + faithfulness (oracle mode)
-python test_hallucination.py     # adversarial hallucination + refusal testing
-python evaluate_retrieval.py     # retrieval hit-rate + corpus-mode end-to-end quality
-python judge_reliability.py      # cross-model judge agreement (run evaluate.py first)
+python evaluate.py                   # gold-set correctness + faithfulness (dev split)
+python evaluate.py --split test      # held-out split, for reportable numbers
+python test_hallucination.py         # adversarial hallucination + refusal testing
+python evaluate_retrieval.py         # retrieval hit-rate + corpus-mode end-to-end quality
+python judge_reliability.py          # cross-model judge agreement (reads eval_results_dev.json)
+python -m pytest tests               # offline tests for the gold-set tooling and statistics
 ```
 
-Each writes its own `*_results.json` (raw) and `*_report.md` (human-readable, with anything
-not judged both correct and faithful flagged for manual review).
+Each writes its own `*_results_<split>.json` (raw) and `*_report_<split>.md` (human-readable,
+with anything not judged both correct and faithful flagged for manual review).
+
+### Gold-set protocol
+
+`gold_qa.json` questions carry a `type` (single_fact, numeric, multi_hop, absent,
+false_premise), a verbatim `evidence` quote from the source, a frozen dev/test `split`, and a
+`verified` flag. A wrong reference answer silently corrupts every score, so:
+
+```bash
+python gold.py validate                      # every evidence quote must appear verbatim in its document
+python gold.py review --unverified-only      # writes gold_review.md: question, answer, evidence side by side
+python gold.py verify --ids pmk-1,pmk-2 --by <name>   # record that a human checked them
+python gold.py stats                         # counts by type / split / document
+```
+The quote check catches many wrong or invented reference answers mechanically, but it does
+not replace a human reading question, answer and evidence together — which is what `verified`
+records. Reports state how many reference answers in a run were human-verified.
 
 ## Evaluation results
+
+> These figures come from the original 30-question run (all questions, unsplit, reference
+> answers not yet human-verified). They are being superseded by dev/test-split numbers with
+> confidence intervals as the corpus and gold set grow.
 
 | Metric | Result |
 |---|---|

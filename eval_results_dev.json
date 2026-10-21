@@ -1,0 +1,134 @@
+{
+  "split": "dev",
+  "summary": {
+    "total": 8,
+    "scored": 8,
+    "errored": 0,
+    "correct": 8,
+    "partial": 0,
+    "incorrect": 0,
+    "accuracy": 1.0,
+    "faithful": 8,
+    "unfaithful": 0,
+    "faithfulness_rate": 1.0,
+    "verified": 0,
+    "by_type": {
+      "single_fact": {
+        "n": 6,
+        "correct": 6,
+        "faithful": 6
+      },
+      "numeric": {
+        "n": 2,
+        "correct": 2,
+        "faithful": 2
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "pmk-3",
+      "document": "pm_kisan",
+      "type": "single_fact",
+      "verified": false,
+      "question": "Was PM-KISAN always open to all landholding farmers, regardless of land size?",
+      "gold_answer": "No. It was initially limited to small and marginal farmers holding up to 2 hectares of land. In June 2019 it was expanded to cover all landholding farmer families regardless of land size.",
+      "model_answer": "No, PM-KISAN was not always open to all landholding farmers regardless of land size. Initially, the scheme was limited to small and marginal farmers holding up to 2 hectares of land. However, in June 2019, the scope was expanded to cover all landholding farmer families across the country, regardless of the size of their land holding.",
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model accurately states that the scheme was initially limited to small and marginal farmers with up to 2 hectares and was expanded to all landholding farmers in June 2019, matching the factual content of the reference answer.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model's answer directly matches the information in the source document's Eligibility section, which states that the scheme was initially limited to small and marginal farmers with up to 2 hectares of land and was expanded in June 2019 to cover all landholding farmer families."
+    },
+    {
+      "id": "pmjay-1",
+      "document": "ayushman_bharat_pmjay",
+      "type": "single_fact",
+      "verified": false,
+      "question": "When and where was AB-PMJAY launched?",
+      "gold_answer": "It was launched on 23rd September 2018, in the state of Goa, with a simultaneous national launch in Ranchi, Jharkhand.",
+      "model_answer": "AB-PMJAY was launched on 23rd September 2018, with a state launch in Goa and a national launch in Ranchi, Jharkhand, on the same date.",
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model correctly states the launch date as 23rd September 2018, the state launch in Goa, and the national launch in Ranchi, Jharkhand on the same date, matching the reference answer.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model's answer directly matches the launch date, state launch location, and national launch location provided in the source document."
+    },
+    {
+      "id": "pmay-4",
+      "document": "pmay_housing",
+      "type": "single_fact",
+      "verified": false,
+      "question": "Is woman ownership or co-ownership mandatory for PMAY beneficiaries, and does it apply to all income categories?",
+      "gold_answer": "Woman ownership/co-ownership is required for the EWS category (though not mandatory in cases of construction or extension). It does not apply to LIG, MIG I, or MIG II categories.",
+      "model_answer": "No, woman ownership or co-ownership is not mandatory for all PMAY beneficiaries. According to the document, for the EWS category, ownership or co-ownership by a woman member of the family is required (though not mandatory in cases of construction or extension). This requirement does not apply to the LIG, MIG I, or MIG II categories.",
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model's answer accurately reflects the reference answer's core facts regarding woman ownership requirements for EWS and their exclusion from LIG, MIG I, and MIG II categories.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model's answer accurately reflects the document's statement that woman ownership or co-ownership is required for EWS (with exceptions for construction/extension) and does not apply to LIG, MIG I, or MIG II categories."
+    },
+    {
+      "id": "pmay-5",
+      "document": "pmay_housing",
+      "type": "numeric",
+      "verified": false,
+      "question": "What is the cost-sharing ratio between Centre and State Governments for PMAY-Gramin house construction in plain areas?",
+      "gold_answer": "60:40 (Centre:State), with different ratios for hilly, North-Eastern, and Union Territory areas.",
+      "model_answer": "The cost-sharing ratio between the Centre and State Governments for PMAY-Gramin house construction in plain areas is 60:40.",
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model correctly states the 60:40 Centre:State cost-sharing ratio for plain areas, matching the core fact of the reference answer.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model's answer directly quotes the 60:40 cost-sharing ratio for PMAY-Gramin in plain areas from the source document."
+    },
+    {
+      "id": "mgnrega-1",
+      "document": "mgnrega",
+      "type": "single_fact",
+      "verified": false,
+      "question": "What year was MGNREGA enacted, and what makes it legally different from most other welfare schemes?",
+      "gold_answer": "Enacted in 2005 (originally NREGA, renamed MGNREGA in 2009). Unlike most schemes, it is a legal right to work — a registered rural adult is legally entitled to work, not merely eligible to apply for a benefit.",
+      "model_answer": "MGNREGA was enacted in 2005. Unlike most government welfare schemes, it is a legal right: any rural adult who registers is legally entitled to work, not merely eligible to apply for a benefit.",
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model correctly identifies the enactment year as 2005 and accurately states that it is a legal right to work rather than a mere benefit eligibility.",
+      "faithful": true,
+      "faithfulness_reasoning": "Both claims in the model's answer about the enactment year and the legal right nature of MGNREGA are directly supported by the source document."
+    },
+    {
+      "id": "jandhan-4",
+      "document": "jan_dhan_yojana",
+      "type": "numeric",
+      "verified": false,
+      "question": "What overdraft facility is available to PMJDY account holders?",
+      "gold_answer": "An overdraft facility of up to Rs 10,000 for eligible account holders, available after satisfactory account operation for six months.",
+      "model_answer": "PMJDY account holders can get an overdraft facility of up to Rs 10,000 if they are eligible and have operated their account satisfactorily for six months.",
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model's answer accurately captures the overdraft amount, the eligibility requirement, and the six-month satisfactory account operation condition from the reference answer.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model's answer accurately states the overdraft facility amount of Rs 10,000, the eligibility condition, and the six-month satisfactory operation requirement, all of which are directly supported by the source document."
+    },
+    {
+      "id": "jandhan-5",
+      "document": "jan_dhan_yojana",
+      "type": "single_fact",
+      "verified": false,
+      "question": "What is the 'JAM trinity' mentioned in connection with PMJDY?",
+      "gold_answer": "Jan Dhan bank accounts, Aadhaar, and Mobile numbers — used together to route Direct Benefit Transfers from other government schemes.",
+      "model_answer": "The 'JAM trinity' refers to Jan Dhan bank accounts, Aadhaar, and Mobile numbers. It is used for routing Direct Benefit Transfers from other government schemes.",
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model correctly identifies the three components of the JAM trinity and accurately states their purpose of routing Direct Benefit Transfers.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model's answer accurately reflects the definition and purpose of the 'JAM trinity' as described in the source document."
+    },
+    {
+      "id": "ujjwala-3",
+      "document": "ujjwala_yojana",
+      "type": "single_fact",
+      "verified": false,
+      "question": "Who is eligible for a PMUY connection?",
+      "gold_answer": "Adult women from BPL/SECC-identified households that don't already have an LPG connection in any member's name. Ujjwala 2.0 extended eligibility to migrant workers lacking conventional address proof, via self-declaration.",
+      "model_answer": "Adult women from households identified as below-poverty-line (BPL) based on SECC 2011 data or relevant state lists are eligible for a PMUY connection, provided the household does not already have an LPG connection in the name of any member. Ujjwala 2.0, the expansion launched in August 2021, also extended eligibility to migrant workers who lack conventional address proof, allowing them to apply via a self-declaration for both current and permanent address.",
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model accurately captures the core eligibility criteria of BPL/SECC-identified households without existing LPG connections and correctly notes that Ujjwala 2.0 extended eligibility to migrant workers via self-declaration.",
+      "faithful": true,
+      "faithfulness_reasoning": "Every claim in the model's answer is directly supported by the source document, including the eligibility criteria for adult women from BPL households and the extension to migrant workers under Ujjwala 2.0."
+    }
+  ]
+}

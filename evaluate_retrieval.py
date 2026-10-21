@@ -31,13 +31,22 @@ import os
 import sys
 from pathlib import Path
 
+import gold
 import qa_script
 import retrieval
 from evaluate import judge_correctness, judge_faithfulness
+from stats import fmt_rate
 
-GOLD_SET_PATH = Path(__file__).parent / "gold_qa.json"
-RESULTS_PATH = Path(__file__).parent / "retrieval_eval_results.json"
-REPORT_PATH = Path(__file__).parent / "retrieval_eval_report.md"
+ROOT = Path(__file__).parent
+
+
+def results_path(split: str) -> Path:
+    return ROOT / f"retrieval_eval_results_{split}.json"
+
+
+def report_path(split: str) -> Path:
+    return ROOT / f"retrieval_eval_report_{split}.md"
+
 
 TOP_K = 4
 
@@ -45,6 +54,8 @@ TOP_K = 4
 def evaluate_hit_rate(gold_set: list, chunks: list, embeddings, top_k: int = TOP_K) -> list:
     results = []
     for item in gold_set:
+        if item.get("type") == "absent":
+            continue  # no document holds the answer, so "did it retrieve the source" is undefined
         retrieved = retrieval.retrieve(item["question"], chunks, embeddings, top_k=top_k)
         retrieved_docs = [chunk.doc for chunk, _score in retrieved]
         rank = retrieved_docs.index(item["document"]) + 1 if item["document"] in retrieved_docs else None
@@ -119,24 +130,14 @@ def summarize(hit_results: list, answer_results: list) -> dict:
     }
 
 
-def write_report(hit_results: list, answer_results: list, summary: dict, path: Path) -> None:
-    lines = ["# Retrieval Evaluation Report", ""]
-    lines.append(
-        f"- Retrieval hit@1: {summary['hit_at_1']}/{summary['total']} "
-        f"({summary['hit_at_1_rate']:.0%}) — top retrieved chunk was from the correct document"
-    )
-    lines.append(
-        f"- Retrieval hit@{summary['top_k']}: {summary['hit_at_k']}/{summary['total']} "
-        f"({summary['hit_at_k_rate']:.0%}) — correct document appeared anywhere in top-{summary['top_k']}"
-    )
-    lines.append(
-        f"- Corpus-mode (retrieval + generation) accuracy: {summary['correct']}/{summary['total']} "
-        f"({summary['accuracy']:.0%}) — compare to evaluate.py's oracle-mode accuracy"
-    )
-    lines.append(
-        f"- Corpus-mode faithfulness: {summary['faithful']}/{summary['total']} "
-        f"({summary['faithfulness_rate']:.0%}) — grounded in what was actually retrieved"
-    )
+def write_report(hit_results: list, answer_results: list, summary: dict, path: Path, split: str) -> None:
+    n_hit = summary["total"]
+    n_ans = len([r for r in answer_results if "error" not in r])
+    lines = [f"# Retrieval Evaluation Report ({split} split)", ""]
+    lines.append(f"- Retrieval hit@1: {fmt_rate(summary['hit_at_1'], n_hit)} — top retrieved chunk was from the correct document")
+    lines.append(f"- Retrieval hit@{summary['top_k']}: {fmt_rate(summary['hit_at_k'], n_hit)} — correct document anywhere in top-{summary['top_k']}")
+    lines.append(f"- Corpus-mode (retrieval + generation) correctness: {fmt_rate(summary['correct'], n_ans)} — compare to evaluate.py's oracle mode")
+    lines.append(f"- Corpus-mode faithfulness: {fmt_rate(summary['faithful'], n_ans)} — grounded in what was actually retrieved")
     lines.append("")
 
     misses = [r for r in hit_results if not r["hit_at_k"]]
@@ -175,30 +176,41 @@ def main():
     parser.add_argument("--model", default=qa_script.DEFAULT_MODEL, help="Model under test (default: %(default)s)")
     parser.add_argument("--judge-model", default=qa_script.DEFAULT_MODEL, help="Model used as judge (default: %(default)s)")
     parser.add_argument("--top-k", type=int, default=TOP_K, help="Chunks to retrieve (default: %(default)s)")
+    parser.add_argument("--split", choices=["dev", "test", "all"], default="dev",
+                        help="Gold split to run (default: dev; 'test' is logged to test_runs.log)")
+    parser.add_argument("--verified-only", action="store_true", help="only human-verified reference answers")
     args = parser.parse_args()
 
     api_key = os.environ.get("SARVAM_API_KEY")
     if not api_key:
         sys.exit("Set SARVAM_API_KEY in your environment.")
 
-    gold_set = json.loads(GOLD_SET_PATH.read_text())
+    gold_set = gold.load_gold(split=args.split, verified_only=args.verified_only)
+    if not gold_set:
+        sys.exit("No gold questions match those filters.")
+    print(gold.verification_banner(gold_set), file=sys.stderr)
+    if args.split in ("test", "all"):
+        gold.log_test_run("evaluate_retrieval.py", args.split, len(gold_set))
 
     chunks, embeddings = retrieval.build_index()
     hit_results = evaluate_hit_rate(gold_set, chunks, embeddings, top_k=args.top_k)
     answer_results = evaluate_corpus_answers(gold_set, args.model, args.judge_model, api_key, top_k=args.top_k)
     summary = summarize(hit_results, answer_results)
 
-    RESULTS_PATH.write_text(json.dumps(
-        {"summary": summary, "hit_results": hit_results, "answer_results": answer_results}, indent=2
+    out, rep_path = results_path(args.split), report_path(args.split)
+    out.write_text(json.dumps(
+        {"split": args.split, "summary": summary, "hit_results": hit_results, "answer_results": answer_results},
+        indent=2, ensure_ascii=False,
     ))
-    write_report(hit_results, answer_results, summary, REPORT_PATH)
+    write_report(hit_results, answer_results, summary, rep_path, args.split)
 
-    print(f"\nRetrieval hit@1: {summary['hit_at_1']}/{summary['total']} ({summary['hit_at_1_rate']:.0%})")
-    print(f"Retrieval hit@{args.top_k}: {summary['hit_at_k']}/{summary['total']} ({summary['hit_at_k_rate']:.0%})")
-    print(f"Corpus-mode accuracy: {summary['correct']}/{summary['total']} ({summary['accuracy']:.0%})")
-    print(f"Corpus-mode faithfulness: {summary['faithful']}/{summary['total']} ({summary['faithfulness_rate']:.0%})")
-    print(f"Full results: {RESULTS_PATH}")
-    print(f"Report: {REPORT_PATH}")
+    n_ans = len([r for r in answer_results if "error" not in r])
+    print(f"\n[{args.split}] Retrieval hit@1: {fmt_rate(summary['hit_at_1'], summary['total'])}")
+    print(f"[{args.split}] Retrieval hit@{args.top_k}: {fmt_rate(summary['hit_at_k'], summary['total'])}")
+    print(f"[{args.split}] Corpus-mode correctness:  {fmt_rate(summary['correct'], n_ans)}")
+    print(f"[{args.split}] Corpus-mode faithfulness: {fmt_rate(summary['faithful'], n_ans)}")
+    print(f"Full results: {out.name}")
+    print(f"Report: {rep_path.name}")
 
 
 if __name__ == "__main__":

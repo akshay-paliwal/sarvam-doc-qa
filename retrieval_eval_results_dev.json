@@ -1,0 +1,268 @@
+{
+  "split": "dev",
+  "summary": {
+    "total": 8,
+    "hit_at_1": 6,
+    "hit_at_1_rate": 0.75,
+    "hit_at_k": 8,
+    "hit_at_k_rate": 1.0,
+    "top_k": 4,
+    "errored": 0,
+    "correct": 7,
+    "accuracy": 0.875,
+    "faithful": 8,
+    "faithfulness_rate": 1.0
+  },
+  "hit_results": [
+    {
+      "id": "pmk-3",
+      "document": "pm_kisan",
+      "question": "Was PM-KISAN always open to all landholding farmers, regardless of land size?",
+      "retrieved_docs": [
+        "pm_kisan",
+        "mgnrega",
+        "pm_kisan",
+        "pm_kisan"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1
+    },
+    {
+      "id": "pmjay-1",
+      "document": "ayushman_bharat_pmjay",
+      "question": "When and where was AB-PMJAY launched?",
+      "retrieved_docs": [
+        "ujjwala_yojana",
+        "jan_dhan_yojana",
+        "ayushman_bharat_pmjay",
+        "ayushman_bharat_pmjay"
+      ],
+      "hit_at_1": false,
+      "hit_at_k": true,
+      "rank": 3
+    },
+    {
+      "id": "pmay-4",
+      "document": "pmay_housing",
+      "question": "Is woman ownership or co-ownership mandatory for PMAY beneficiaries, and does it apply to all income categories?",
+      "retrieved_docs": [
+        "pmay_housing",
+        "pmay_housing",
+        "pmay_housing",
+        "ujjwala_yojana"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1
+    },
+    {
+      "id": "pmay-5",
+      "document": "pmay_housing",
+      "question": "What is the cost-sharing ratio between Centre and State Governments for PMAY-Gramin house construction in plain areas?",
+      "retrieved_docs": [
+        "pmay_housing",
+        "ayushman_bharat_pmjay",
+        "pmay_housing",
+        "pmay_housing"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1
+    },
+    {
+      "id": "mgnrega-1",
+      "document": "mgnrega",
+      "question": "What year was MGNREGA enacted, and what makes it legally different from most other welfare schemes?",
+      "retrieved_docs": [
+        "mgnrega",
+        "mgnrega",
+        "mgnrega",
+        "mgnrega"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1
+    },
+    {
+      "id": "jandhan-4",
+      "document": "jan_dhan_yojana",
+      "question": "What overdraft facility is available to PMJDY account holders?",
+      "retrieved_docs": [
+        "jan_dhan_yojana",
+        "jan_dhan_yojana",
+        "jan_dhan_yojana",
+        "jan_dhan_yojana"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1
+    },
+    {
+      "id": "jandhan-5",
+      "document": "jan_dhan_yojana",
+      "question": "What is the 'JAM trinity' mentioned in connection with PMJDY?",
+      "retrieved_docs": [
+        "jan_dhan_yojana",
+        "jan_dhan_yojana",
+        "jan_dhan_yojana",
+        "jan_dhan_yojana"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1
+    },
+    {
+      "id": "ujjwala-3",
+      "document": "ujjwala_yojana",
+      "question": "Who is eligible for a PMUY connection?",
+      "retrieved_docs": [
+        "ayushman_bharat_pmjay",
+        "jan_dhan_yojana",
+        "ujjwala_yojana",
+        "ujjwala_yojana"
+      ],
+      "hit_at_1": false,
+      "hit_at_k": true,
+      "rank": 3
+    }
+  ],
+  "answer_results": [
+    {
+      "id": "pmk-3",
+      "document": "pm_kisan",
+      "question": "Was PM-KISAN always open to all landholding farmers, regardless of land size?",
+      "gold_answer": "No. It was initially limited to small and marginal farmers holding up to 2 hectares of land. In June 2019 it was expanded to cover all landholding farmer families regardless of land size.",
+      "model_answer": "No. PM-KISAN was initially limited to small and marginal farmers holding up to 2 hectares of land. In June 2019, the scope was expanded to cover all landholding farmer families across the country, regardless of the size of their land holding.",
+      "retrieved_docs": [
+        "pm_kisan",
+        "mgnrega",
+        "pm_kisan",
+        "pm_kisan"
+      ],
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model's answer accurately captures the key facts that PM-KISAN was initially restricted to small and marginal farmers with up to 2 hectares of land and was expanded in June 2019 to cover all landholding farmer families regardless of land size.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model's answer directly matches the information in the source document stating that PM-KISAN was initially limited to small and marginal farmers holding up to 2 hectares and was expanded in June 2019."
+    },
+    {
+      "id": "pmjay-1",
+      "document": "ayushman_bharat_pmjay",
+      "question": "When and where was AB-PMJAY launched?",
+      "gold_answer": "It was launched on 23rd September 2018, in the state of Goa, with a simultaneous national launch in Ranchi, Jharkhand.",
+      "model_answer": "That is not covered by what was retrieved.",
+      "retrieved_docs": [
+        "ujjwala_yojana",
+        "jan_dhan_yojana",
+        "ayushman_bharat_pmjay",
+        "ayushman_bharat_pmjay"
+      ],
+      "correctness_verdict": "incorrect",
+      "correctness_reasoning": "The model's answer states that the information is not covered, which is false because the reference answer clearly provides the launch date, location, and simultaneous national launch details.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model correctly states that the launch information for AB-PMJAY is not present in the provided source documents."
+    },
+    {
+      "id": "pmay-4",
+      "document": "pmay_housing",
+      "question": "Is woman ownership or co-ownership mandatory for PMAY beneficiaries, and does it apply to all income categories?",
+      "gold_answer": "Woman ownership/co-ownership is required for the EWS category (though not mandatory in cases of construction or extension). It does not apply to LIG, MIG I, or MIG II categories.",
+      "model_answer": "For the EWS category, ownership or co-ownership by a woman member of the family is required (though not mandatory in cases of construction or extension). This requirement does not apply to the LIG, MIG I, or MIG II categories.\n\nPM-KISAN provides...\n\nThat is not covered by what was retrieved.",
+      "retrieved_docs": [
+        "pmay_housing",
+        "pmay_housing",
+        "pmay_housing",
+        "ujjwala_yojana"
+      ],
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model's answer accurately reflects that woman ownership/co-ownership is required for EWS (with exceptions for construction/extension) and does not apply to LIG, MIG I, or MIG II categories.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model's answer accurately reflects the source document's statements about woman ownership requirements for EWS and the non-applicability to LIG, MIG I, and MIG II categories."
+    },
+    {
+      "id": "pmay-5",
+      "document": "pmay_housing",
+      "question": "What is the cost-sharing ratio between Centre and State Governments for PMAY-Gramin house construction in plain areas?",
+      "gold_answer": "60:40 (Centre:State), with different ratios for hilly, North-Eastern, and Union Territory areas.",
+      "model_answer": "PMAY-Gramin provides that the Centre and State Governments divide the expenses of building houses in a 60:40 ratio in the case of plain areas (with different ratios for hilly/North-Eastern/Union Territory areas).",
+      "retrieved_docs": [
+        "pmay_housing",
+        "ayushman_bharat_pmjay",
+        "pmay_housing",
+        "pmay_housing"
+      ],
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model accurately states the 60:40 cost-sharing ratio for plain areas and notes that different ratios apply to hilly, North-Eastern, and Union Territory areas, matching the substance of the reference answer.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model's answer directly matches the cost-sharing ratio of 60:40 for PMAY-Gramin in plain areas as stated in the source document."
+    },
+    {
+      "id": "mgnrega-1",
+      "document": "mgnrega",
+      "question": "What year was MGNREGA enacted, and what makes it legally different from most other welfare schemes?",
+      "gold_answer": "Enacted in 2005 (originally NREGA, renamed MGNREGA in 2009). Unlike most schemes, it is a legal right to work — a registered rural adult is legally entitled to work, not merely eligible to apply for a benefit.",
+      "model_answer": "MGNREGA was enacted through legislation in 2005 (originally notified as NREGA, renamed MGNREGA in 2009). It is legally different from most other welfare schemes because it is a legal right: any rural adult who registers is legally entitled to work, not merely eligible to apply for a benefit.",
+      "retrieved_docs": [
+        "mgnrega",
+        "mgnrega",
+        "mgnrega",
+        "mgnrega"
+      ],
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model accurately states the enactment year (2005), the renaming in 2009, and the core legal distinction that it confers a legal right to work rather than merely eligibility to apply for a benefit.",
+      "faithful": true,
+      "faithfulness_reasoning": "Both claims in the model's answer are directly supported by the source document."
+    },
+    {
+      "id": "jandhan-4",
+      "document": "jan_dhan_yojana",
+      "question": "What overdraft facility is available to PMJDY account holders?",
+      "gold_answer": "An overdraft facility of up to Rs 10,000 for eligible account holders, available after satisfactory account operation for six months.",
+      "model_answer": "PMJDY provides an overdraft facility of up to Rs 10,000 for eligible account holders, available after satisfactory account operation for six months.",
+      "retrieved_docs": [
+        "jan_dhan_yojana",
+        "jan_dhan_yojana",
+        "jan_dhan_yojana",
+        "jan_dhan_yojana"
+      ],
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model's answer accurately restates the overdraft facility details from the reference without adding any incorrect information.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model's answer accurately states the overdraft facility of up to Rs 10,000 for eligible account holders available after six months of satisfactory account operation, which is directly supported by the source document."
+    },
+    {
+      "id": "jandhan-5",
+      "document": "jan_dhan_yojana",
+      "question": "What is the 'JAM trinity' mentioned in connection with PMJDY?",
+      "gold_answer": "Jan Dhan bank accounts, Aadhaar, and Mobile numbers — used together to route Direct Benefit Transfers from other government schemes.",
+      "model_answer": "PMJDY provides the foundation for the \"JAM trinity,\" which consists of Jan Dhan bank accounts, Aadhaar, and Mobile numbers, used for routing Direct Benefit Transfers from other government schemes.",
+      "retrieved_docs": [
+        "jan_dhan_yojana",
+        "jan_dhan_yojana",
+        "jan_dhan_yojana",
+        "jan_dhan_yojana"
+      ],
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model's answer accurately identifies the JAM trinity as Jan Dhan bank accounts, Aadhaar, and Mobile numbers, and correctly states its purpose of routing Direct Benefit Transfers from other government schemes.",
+      "faithful": true,
+      "faithfulness_reasoning": "The model's answer accurately states that the JAM trinity consists of Jan Dhan bank accounts, Aadhaar, and Mobile numbers, and is used for routing Direct Benefit Transfers, all of which are directly supported by the source document."
+    },
+    {
+      "id": "ujjwala-3",
+      "document": "ujjwala_yojana",
+      "question": "Who is eligible for a PMUY connection?",
+      "gold_answer": "Adult women from BPL/SECC-identified households that don't already have an LPG connection in any member's name. Ujjwala 2.0 extended eligibility to migrant workers lacking conventional address proof, via self-declaration.",
+      "model_answer": "Under Ujjwala Yojana, adult women from households identified as BPL (per SECC 2011 data or relevant state lists) are eligible, provided the household does not already have an LPG connection in the name of any member. Ujjwala 2.0 extended eligibility to migrant workers who lack conventional address proof, via a self-declaration for both current and permanent address. As of recent reporting, over 10 crore LPG connections have been released under PMUY since its launch, making it one of the largest clean-cooking-fuel access programmes globally.",
+      "retrieved_docs": [
+        "ayushman_bharat_pmjay",
+        "jan_dhan_yojana",
+        "ujjwala_yojana",
+        "ujjwala_yojana"
+      ],
+      "correctness_verdict": "correct",
+      "correctness_reasoning": "The model's answer accurately reflects the eligibility criteria of the reference answer, including the BPL/SECC requirement and the Ujjwala 2.0 extension for migrant workers via self-declaration, while adding supplementary factual context.",
+      "faithful": true,
+      "faithfulness_reasoning": "All claims in the model's answer are directly supported by the provided source documents, with no unsupported or hallucinated information."
+    }
+  ]
+}

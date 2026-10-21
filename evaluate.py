@@ -6,11 +6,17 @@ Runs three checks over the gold-standard Q&A set (gold_qa.json):
   2. LLM-as-judge          — is the model's answer faithful to the source document
                               (i.e. no hallucinated claims)?
   3. Manual spot-check     — anything not judged correct+faithful is written to
-                              eval_report.md for a human to review.
+                              eval_report_<split>.md for a human to review.
+
+Every rate is reported with a 95% Wilson interval, broken down by question type. The default
+split is `dev` (the one you are allowed to tune prompts/chunking against). Use `--split test`
+only to produce reportable numbers — each test run is appended to test_runs.log.
 
 Usage:
     export SARVAM_API_KEY=<your key>
-    python evaluate.py
+    python evaluate.py                    # dev split
+    python evaluate.py --split test       # held-out split, for reporting
+    python evaluate.py --verified-only    # only human-verified reference answers
 """
 
 import argparse
@@ -20,11 +26,19 @@ import re
 import sys
 from pathlib import Path
 
+import gold
 from qa_script import DEFAULT_MODEL, ask, chat_completion, load_document
+from stats import fmt_rate
 
-GOLD_SET_PATH = Path(__file__).parent / "gold_qa.json"
-RESULTS_PATH = Path(__file__).parent / "eval_results.json"
-REPORT_PATH = Path(__file__).parent / "eval_report.md"
+ROOT = Path(__file__).parent
+
+
+def results_path(split: str) -> Path:
+    return ROOT / f"eval_results_{split}.json"
+
+
+def report_path(split: str) -> Path:
+    return ROOT / f"eval_report_{split}.md"
 
 CORRECTNESS_JUDGE_PROMPT = (
     "You are grading a model's answer against a known-correct reference answer.\n\n"
@@ -91,6 +105,8 @@ def run_eval(gold_set: list, model: str, judge_model: str, api_key: str) -> list
         entry = {
             "id": item["id"],
             "document": item["document"],
+            "type": item.get("type"),
+            "verified": bool(item.get("verified")),
             "question": item["question"],
             "gold_answer": item["answer"],
         }
@@ -122,8 +138,17 @@ def summarize(results: list) -> dict:
     incorrect = sum(1 for r in scored if r["correctness_verdict"] == "incorrect")
     faithful = sum(1 for r in scored if r["faithful"] is True)
     unfaithful = sum(1 for r in scored if r["faithful"] is False)
+
+    by_type = {}
+    for r in scored:
+        t = by_type.setdefault(r.get("type") or "unlabelled", {"n": 0, "correct": 0, "faithful": 0})
+        t["n"] += 1
+        t["correct"] += r["correctness_verdict"] == "correct"
+        t["faithful"] += r["faithful"] is True
+
     return {
         "total": total,
+        "scored": len(scored),
         "errored": len(errored),
         "correct": correct,
         "partial": partial,
@@ -132,20 +157,29 @@ def summarize(results: list) -> dict:
         "faithful": faithful,
         "unfaithful": unfaithful,
         "faithfulness_rate": faithful / len(scored) if scored else 0,
+        "verified": sum(1 for r in results if r.get("verified")),
+        "by_type": by_type,
     }
 
 
-def write_report(results: list, summary: dict, path: Path) -> None:
-    lines = ["# Evaluation Report", ""]
-    lines.append(f"- Total questions: {summary['total']} (errored: {summary['errored']})")
-    lines.append(
-        f"- Correctness: {summary['correct']} correct / {summary['partial']} partial / "
-        f"{summary['incorrect']} incorrect  (accuracy: {summary['accuracy']:.0%})"
-    )
-    lines.append(
-        f"- Faithfulness: {summary['faithful']} faithful / {summary['unfaithful']} unfaithful "
-        f"(possible hallucination)  (faithfulness rate: {summary['faithfulness_rate']:.0%})"
-    )
+def write_report(results: list, summary: dict, path: Path, split: str) -> None:
+    n = summary["scored"]
+    lines = [f"# Evaluation Report ({split} split)", ""]
+    lines.append(f"- Questions: {summary['total']} (errored: {summary['errored']}); "
+                 f"human-verified reference answers: {summary['verified']}/{summary['total']}")
+    if summary["verified"] < summary["total"]:
+        lines.append("- **Warning:** some reference answers are not human-verified, so a wrong reference "
+                     "answer could be lowering (or flattering) these scores.")
+    lines.append(f"- Correctness: {fmt_rate(summary['correct'], n)} "
+                 f"[{summary['partial']} partial, {summary['incorrect']} incorrect]")
+    lines.append(f"- Faithfulness: {fmt_rate(summary['faithful'], n)} "
+                 f"[{summary['unfaithful']} unfaithful = possible hallucination]")
+    lines.append("")
+    lines.append("## By question type")
+    lines.append("| Type | n | Correct | Faithful |")
+    lines.append("|---|---|---|---|")
+    for t, v in sorted(summary["by_type"].items()):
+        lines.append(f"| {t} | {v['n']} | {fmt_rate(v['correct'], v['n'])} | {fmt_rate(v['faithful'], v['n'])} |")
     lines.append("")
     lines.append("## Flagged for manual spot-check")
     lines.append(
@@ -160,7 +194,7 @@ def write_report(results: list, summary: dict, path: Path) -> None:
     if not flagged:
         lines.append("None — every answer was judged correct and faithful.")
     for r in flagged:
-        lines.append(f"### {r['id']} ({r['document']})")
+        lines.append(f"### {r['id']} ({r['document']}, {r.get('type')})")
         lines.append(f"**Q:** {r['question']}")
         if "error" in r:
             lines.append(f"**Error:** {r['error']}")
@@ -178,24 +212,39 @@ def main():
     parser = argparse.ArgumentParser(description="Run the gold-set + LLM-judge evaluation over qa_script.py.")
     parser.add_argument("--model", default=DEFAULT_MODEL, help="Model under test (default: %(default)s)")
     parser.add_argument("--judge-model", default=DEFAULT_MODEL, help="Model used as judge (default: %(default)s)")
+    parser.add_argument("--split", choices=["dev", "test", "all"], default="dev",
+                        help="Which gold split to run (default: dev; 'test' is logged to test_runs.log)")
+    parser.add_argument("--types", help="comma-separated question types to include")
+    parser.add_argument("--verified-only", action="store_true", help="only human-verified reference answers")
     args = parser.parse_args()
 
     api_key = os.environ.get("SARVAM_API_KEY")
     if not api_key:
         sys.exit("Set SARVAM_API_KEY in your environment.")
 
-    gold_set = json.loads(GOLD_SET_PATH.read_text())
+    gold_set = gold.load_gold(
+        split=args.split,
+        types=args.types.split(",") if args.types else None,
+        verified_only=args.verified_only,
+    )
+    if not gold_set:
+        sys.exit("No gold questions match those filters.")
+    print(gold.verification_banner(gold_set), file=sys.stderr)
+    if args.split in ("test", "all"):
+        gold.log_test_run("evaluate.py", args.split, len(gold_set))
 
     results = run_eval(gold_set, args.model, args.judge_model, api_key)
     summary = summarize(results)
 
-    RESULTS_PATH.write_text(json.dumps({"summary": summary, "results": results}, indent=2))
-    write_report(results, summary, REPORT_PATH)
+    out, rep = results_path(args.split), report_path(args.split)
+    out.write_text(json.dumps({"split": args.split, "summary": summary, "results": results}, indent=2, ensure_ascii=False))
+    write_report(results, summary, rep, args.split)
 
-    print(f"\nAccuracy: {summary['correct']}/{len(results)} correct ({summary['accuracy']:.0%})")
-    print(f"Faithfulness: {summary['faithful']}/{len(results)} faithful ({summary['faithfulness_rate']:.0%})")
-    print(f"Full results: {RESULTS_PATH}")
-    print(f"Report (flagged items for manual spot-check): {REPORT_PATH}")
+    n = summary["scored"]
+    print(f"\n[{args.split}] Correctness:  {fmt_rate(summary['correct'], n)}")
+    print(f"[{args.split}] Faithfulness: {fmt_rate(summary['faithful'], n)}")
+    print(f"Full results: {out.name}")
+    print(f"Report (flagged items for manual spot-check): {rep.name}")
 
 
 if __name__ == "__main__":

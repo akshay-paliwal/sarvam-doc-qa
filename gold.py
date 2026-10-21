@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+"""Gold-set loading, validation, dev/test splitting, and human-verification workflow.
+
+Why this exists: a wrong reference answer silently corrupts every score computed against it,
+and tuning prompts/chunking on the same questions you report on inflates the numbers. So:
+
+  * Every question carries `evidence` — verbatim quote(s) from the source document. `validate`
+    checks mechanically that each quote really appears in the document, which catches a large
+    share of wrong or hallucinated reference answers (especially if an LLM drafted them).
+    It does NOT replace human review: a quote can exist and still not support the answer.
+  * `verified` stays false until a human has checked question + answer + evidence together
+    (`review` writes a sheet to make that fast; `verify` records who and when).
+  * `split` is dev or test, stratified by (document, type) and frozen once assigned, so adding
+    questions later never moves an existing one. Tune on dev; report numbers from test.
+  * Running on the test split is appended to test_runs.log, so repeated peeking is visible.
+
+Usage:
+    python gold.py validate              # schema + evidence-quote checks + split coverage
+    python gold.py split                 # assign dev/test to any question without a split
+    python gold.py review [--split test] # write gold_review.md for hand verification
+    python gold.py verify --ids a,b --by NAME
+    python gold.py stats
+"""
+
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+import sys
+import unicodedata
+from collections import Counter
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+GOLD_PATH = ROOT / "gold_qa.json"
+DOCS_DIR = ROOT / "documents"
+REVIEW_PATH = ROOT / "gold_review.md"
+TEST_LOG = ROOT / "test_runs.log"
+
+TYPES = ("single_fact", "numeric", "multi_hop", "absent", "false_premise")
+SPLITS = ("dev", "test")
+DEV_PERCENT = 35  # share of questions assigned to dev; the rest are held-out test
+
+
+def _normalize(text: str) -> str:
+    """Collapse whitespace and unify quote/dash variants so hard-wrapped lines and curly
+    quotes don't cause false 'quote not found' errors. Content is otherwise unchanged."""
+    text = unicodedata.normalize("NFKC", text)
+    text = text.replace("‘", "'").replace("’", "'").replace("“", '"').replace("”", '"')
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def load_all(path: Path = GOLD_PATH) -> list:
+    return json.loads(Path(path).read_text())
+
+
+def load_gold(split=None, types=None, verified_only=False, lang="en", path: Path = GOLD_PATH) -> list:
+    """Load gold questions, optionally filtered. split='all' or None means no split filter."""
+    items = load_all(path)
+    if lang:
+        items = [q for q in items if q.get("lang", "en") == lang]
+    if split and split != "all":
+        items = [q for q in items if q.get("split") == split]
+    if types:
+        items = [q for q in items if q.get("type") in set(types)]
+    if verified_only:
+        items = [q for q in items if q.get("verified")]
+    return items
+
+
+def _hash_key(question_id: str) -> int:
+    return int(hashlib.sha256(question_id.encode()).hexdigest()[:8], 16)
+
+
+def validate(items: list, docs_dir: Path = DOCS_DIR) -> list:
+    problems = []
+    seen = set()
+    doc_cache = {}
+
+    def doc_text(name):
+        if name not in doc_cache:
+            p = docs_dir / f"{name}.txt"
+            doc_cache[name] = _normalize(p.read_text()) if p.exists() else None
+        return doc_cache[name]
+
+    for q in items:
+        qid = q.get("id", "<missing id>")
+        if qid in seen:
+            problems.append(f"{qid}: duplicate id")
+        seen.add(qid)
+        for field in ("id", "document", "question", "answer", "type"):
+            if not q.get(field):
+                problems.append(f"{qid}: missing '{field}'")
+        if q.get("type") not in TYPES:
+            problems.append(f"{qid}: type {q.get('type')!r} not in {TYPES}")
+        if q.get("split") not in SPLITS:
+            problems.append(f"{qid}: split {q.get('split')!r} not in {SPLITS} (run `gold.py split`)")
+        if doc_text(q.get("document", "")) is None:
+            problems.append(f"{qid}: document {q.get('document')!r} not found in {docs_dir}")
+
+        evidence = q.get("evidence", [])
+        if q.get("type") == "absent":
+            if evidence:
+                problems.append(f"{qid}: type 'absent' should have no evidence (nothing supports an answer)")
+        elif not evidence:
+            problems.append(f"{qid}: needs at least one evidence quote")
+        for ev in evidence:
+            text = doc_text(ev.get("document", ""))
+            if text is None:
+                problems.append(f"{qid}: evidence document {ev.get('document')!r} not found")
+            elif _normalize(ev.get("quote", "")) not in text:
+                problems.append(f"{qid}: evidence quote not found verbatim in {ev['document']}: {ev.get('quote', '')[:70]!r}")
+        if q.get("verified") and not (q.get("verified_by") and q.get("verified_on")):
+            problems.append(f"{qid}: verified=true needs verified_by and verified_on")
+    return problems
+
+
+def assign_splits(items: list) -> int:
+    """Give every question without a split a dev/test label, stratified by (document, type)
+    so neither split is missing a document or question type. Existing assignments are never
+    changed, so adding questions later cannot silently move one from test into dev. New items
+    within a stratum are visited in hash order (not id order) so which question lands in dev
+    is arbitrary rather than 'always the first one listed'."""
+    strata = {}
+    for q in items:
+        strata.setdefault((q.get("document"), q.get("type")), []).append(q)
+    changed = 0
+    for group in strata.values():
+        assigned = [q for q in group if q.get("split") in SPLITS]
+        dev_count = sum(1 for q in assigned if q["split"] == "dev")
+        total = len(assigned)
+        for q in sorted((q for q in group if q.get("split") not in SPLITS), key=lambda q: _hash_key(q["id"])):
+            target_dev = round(DEV_PERCENT / 100 * (total + 1))
+            q["split"] = "dev" if dev_count < target_dev else "test"
+            dev_count += q["split"] == "dev"
+            total += 1
+            changed += 1
+    return changed
+
+
+def log_test_run(script: str, split: str, n: int) -> None:
+    """Append an auditable line whenever the held-out test split is used."""
+    try:
+        commit = subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=ROOT, timeout=5
+        ).stdout.strip() or "unknown"
+    except Exception:
+        commit = "unknown"
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with open(TEST_LOG, "a") as f:
+        f.write(f"{stamp}\t{script}\tsplit={split}\tn={n}\tcommit={commit}\n")
+
+
+def verification_banner(items: list) -> str:
+    n_ver = sum(1 for q in items if q.get("verified"))
+    note = "" if n_ver == len(items) else "  <-- unverified reference answers can silently corrupt scores"
+    return f"human-verified gold answers: {n_ver}/{len(items)}{note}"
+
+
+def _write_review(items: list, path: Path) -> None:
+    lines = ["# Gold-set review sheet", "",
+             "For each item check three things together: (1) the question is clear and answerable from the",
+             "document, (2) the reference answer is correct **and complete**, (3) the evidence quote",
+             "actually supports the answer. Then record it with `python gold.py verify --ids ... --by YOU`.", ""]
+    for q in items:
+        mark = "x" if q.get("verified") else " "
+        lines.append(f"## [{mark}] `{q['id']}` — {q['document']} · {q['type']} · {q.get('split', '?')}")
+        lines.append(f"**Q:** {q['question']}")
+        lines.append(f"**Reference answer:** {q['answer']}")
+        if q.get("evidence"):
+            for ev in q["evidence"]:
+                lines.append(f"> {ev['quote']}  \n> *({ev['document']})*")
+        else:
+            lines.append("*(no evidence — absent-answer question: confirm the document really does not say this)*")
+        lines.append("")
+    path.write_text("\n".join(lines))
+
+
+def _print_stats(items: list) -> None:
+    print(f"{len(items)} questions")
+    for label, key in (("by type", "type"), ("by split", "split"), ("by document", "document")):
+        print(f"  {label}: {dict(sorted(Counter(q.get(key) for q in items).items()))}")
+    cells = Counter((q.get("split"), q.get("type")) for q in items)
+    print("  split x type:", {f"{s}/{t}": n for (s, t), n in sorted(cells.items(), key=str)})
+    print("  " + verification_banner(items))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("validate")
+    sub.add_parser("split")
+    sub.add_parser("stats")
+    rv = sub.add_parser("review")
+    rv.add_argument("--split", choices=["dev", "test", "all"], default="all")
+    rv.add_argument("--unverified-only", action="store_true")
+    vf = sub.add_parser("verify")
+    vf.add_argument("--ids", required=True, help="comma-separated question ids")
+    vf.add_argument("--by", required=True)
+    args = parser.parse_args()
+
+    items = load_all()
+
+    if args.cmd == "validate":
+        problems = validate(items)
+        _print_stats(items)
+        for p in problems:
+            print("  PROBLEM:", p)
+        sys.exit(1 if problems else 0)
+    elif args.cmd == "split":
+        n = assign_splits(items)
+        GOLD_PATH.write_text(json.dumps(items, indent=2, ensure_ascii=False) + "\n")
+        print(f"assigned split to {n} question(s)")
+        _print_stats(items)
+    elif args.cmd == "stats":
+        _print_stats(items)
+    elif args.cmd == "review":
+        chosen = [q for q in items if args.split == "all" or q.get("split") == args.split]
+        if args.unverified_only:
+            chosen = [q for q in chosen if not q.get("verified")]
+        _write_review(chosen, REVIEW_PATH)
+        print(f"wrote {REVIEW_PATH.name} with {len(chosen)} item(s)")
+    elif args.cmd == "verify":
+        wanted = {i.strip() for i in args.ids.split(",") if i.strip()}
+        known = {q["id"] for q in items}
+        if wanted - known:
+            sys.exit(f"unknown ids: {sorted(wanted - known)}")
+        for q in items:
+            if q["id"] in wanted:
+                q.update(verified=True, verified_by=args.by, verified_on=date.today().isoformat())
+        GOLD_PATH.write_text(json.dumps(items, indent=2, ensure_ascii=False) + "\n")
+        print(f"marked {len(wanted)} question(s) verified by {args.by}")
+
+
+if __name__ == "__main__":
+    main()

@@ -27,18 +27,23 @@ import sys
 from pathlib import Path
 
 import gold
+import qa_script
 from qa_script import DEFAULT_MODEL, ask, chat_completion, load_document
 from stats import fmt_rate
 
 ROOT = Path(__file__).parent
 
 
-def results_path(split: str) -> Path:
-    return ROOT / f"eval_results_{split}.json"
+def _suffix(lang: str) -> str:
+    return "" if lang == "en" else f"_{lang}"
 
 
-def report_path(split: str) -> Path:
-    return ROOT / f"eval_report_{split}.md"
+def results_path(split: str, lang: str = "en") -> Path:
+    return ROOT / f"eval_results_{split}{_suffix(lang)}.json"
+
+
+def report_path(split: str, lang: str = "en") -> Path:
+    return ROOT / f"eval_report_{split}{_suffix(lang)}.md"
 
 CORRECTNESS_JUDGE_PROMPT = (
     "You are grading a model's answer against a known-correct reference answer.\n\n"
@@ -47,7 +52,12 @@ CORRECTNESS_JUDGE_PROMPT = (
     "Model's answer: {model_answer}\n\n"
     "Judge whether the model's answer is factually consistent with the reference "
     "answer. It does not need to match wording, just the substance/facts, and it "
-    "may include extra correct detail.\n\n"
+    "may include extra correct detail. The answer may be written in a different language "
+    "than the reference (for example Hindi vs English); judge meaning only. Treat equivalent "
+    "ways of writing the same number or amount as identical — e.g. Rs 6,000, \u20b96,000, "
+    "6000 rupees, 6,000 \u0930\u0941\u092a\u092f\u0947, \u091b\u0939 \u0939\u095b\u093e\u0930, and Devanagari digits "
+    "\u096c,\u0966\u0966\u0966 are all the same amount, and likewise lakh/crore vs their digit "
+    "forms — and do not mark an answer down for formatting.\n\n"
     "Respond with ONLY a JSON object, no other text, in this exact form:\n"
     '{{"verdict": "correct" | "partial" | "incorrect", "reasoning": "<one sentence>"}}\n'
 )
@@ -58,6 +68,9 @@ FAITHFULNESS_JUDGE_PROMPT = (
     "Source document:\n{document}\n\n"
     "Question: {question}\n"
     "Model's answer: {model_answer}\n\n"
+    "The model's answer may be in a different language than the source (for example Hindi "
+    "answering from an English document); judge meaning, and treat equivalent number "
+    "formats (6,000 / \u20b96000 / \u091b\u0939 \u0939\u095b\u093e\u0930) as the same.\n"
     "The question may itself contain false or unsupported claims. Those are NOT claims made "
     "by the model, so ignore them; if the model correctly rejects or corrects a false premise "
     "using the document, that is faithful. Judge only what the model's answer itself asserts.\n\n"
@@ -230,6 +243,10 @@ def main():
     parser.add_argument("--judge-model", default=DEFAULT_MODEL, help="Model used as judge (default: %(default)s)")
     parser.add_argument("--split", choices=["dev", "test", "all"], default="dev",
                         help="Which gold split to run (default: dev; 'test' is logged to test_runs.log)")
+    parser.add_argument("--lang", choices=["en", "hi"], default="en",
+                        help="question language; hi = Hindi translations of the same gold questions over the English documents")
+    parser.add_argument("--paired-hi", action="store_true",
+                        help="(with --lang en) only questions that also have a Hindi translation, for a paired comparison")
     parser.add_argument("--types", help="comma-separated question types to include")
     parser.add_argument("--verified-only", action="store_true", help="only human-verified reference answers")
     args = parser.parse_args()
@@ -242,7 +259,11 @@ def main():
         split=args.split,
         types=args.types.split(",") if args.types else None,
         verified_only=args.verified_only,
+        lang=args.lang,
     )
+    if args.paired_hi:
+        hindi_ids = {q["id"] for q in gold.load_gold(split=args.split, lang="hi")}
+        gold_set = [q for q in gold_set if q["id"] in hindi_ids]
     if not gold_set:
         sys.exit("No gold questions match those filters.")
     print(gold.verification_banner(gold_set), file=sys.stderr)
@@ -252,13 +273,14 @@ def main():
     results = run_eval(gold_set, args.model, args.judge_model, api_key)
     summary = summarize(results)
 
-    out, rep = results_path(args.split), report_path(args.split)
-    out.write_text(json.dumps({"split": args.split, "summary": summary, "results": results}, indent=2, ensure_ascii=False))
-    write_report(results, summary, rep, args.split)
+    out, rep = results_path(args.split, args.lang), report_path(args.split, args.lang)
+    out.write_text(json.dumps({"split": args.split, "lang": args.lang, "usage": dict(qa_script.USAGE), "summary": summary, "results": results}, indent=2, ensure_ascii=False))
+    write_report(results, summary, rep, f"{args.split}, {args.lang}")
 
     n = summary["scored"]
     print(f"\n[{args.split}] Correctness:  {fmt_rate(summary['correct'], n)}")
     print(f"[{args.split}] Faithfulness: {fmt_rate(summary['faithful'], n)}")
+    print(f"API usage: {qa_script.USAGE['calls']} calls, {qa_script.USAGE['prompt_tokens']:,} prompt + {qa_script.USAGE['completion_tokens']:,} completion tokens")
     print(f"Full results: {out.name}")
     print(f"Report (flagged items for manual spot-check): {rep.name}")
 

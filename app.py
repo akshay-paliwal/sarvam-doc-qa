@@ -70,7 +70,7 @@ def _get_chunks_and_embeddings(document: str):
 
     chunk_texts = retrieval.chunk_document(document)
     chunks = [retrieval.Chunk(doc="uploaded", text=t) for t in chunk_texts]
-    embeddings = retrieval.get_model().encode([c.text for c in chunks], normalize_embeddings=True)
+    embeddings = retrieval.embed_passages([c.text for c in chunks])
 
     _chunk_cache[key] = (chunks, embeddings)
     _chunk_cache.move_to_end(key)

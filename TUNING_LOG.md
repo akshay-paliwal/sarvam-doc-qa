@@ -49,6 +49,68 @@ multi-hop is the weakest type in both modes; no faithfulness failures in either 
 Retrieval is ~15 points below full-context on this slice, which is the headline question for
 the held-out test run. Still untouched: chunker (fixed windows on PDFs), top-k, reranking.
 
+## 2026-10-21 — Embedder: all-MiniLM-L6-v2 → multilingual-e5-small
+
+**Trigger:** step 2 (Hindi). The original embedder is English-only, so Hindi questions were
+expected to retrieve badly, and the LLM would then be wrongly blamed. Measured directly rather
+than assumed. Hindi questions are Sarvam-translated versions of the English gold questions,
+asked over the *English* documents (condition 1). Dev split, paired set n=15 (answer-absent
+questions excluded; only dev questions translated so far), top-4:
+
+| Model (fp32 size, max tokens) | lang | doc hit@1 | doc hit@4 | evidence hit@4 |
+|---|---|---|---|---|
+| all-MiniLM-L6-v2 (91 MB, 256) | en | 10/15 | 15/15 | 9/15 |
+| | hi | 2/15 | 7/15 | **0/15** |
+| paraphrase-multilingual-MiniLM-L12-v2 (471 MB, 128) | en | 12/15 | 14/15 | 8/15 |
+| | hi | 9/15 | 14/15 | 7/15 |
+| multilingual-e5-small (471 MB, 512) | en | 14/15 | 15/15 | 9/15 |
+| | hi | 13/15 | 15/15 | 6/15 |
+
+("evidence hit@4" = the retrieved chunks contain *every* verbatim evidence quote.) 95% CIs are
+wide at n=15 — see embedder_comparison_dev.md.
+
+**What it shows**
+- The English-only model's Hindi retrieval collapses: no Hindi question retrieved a chunk
+  containing its answer text. Whatever Hindi score we later report with that model would have
+  measured the retriever, not the LLM.
+- multilingual-e5-small is near parity across languages (13/15 vs 14/15 hit@1) and no worse in
+  English.
+- **Document hit@k hides the real weakness.** Every model finds the right document almost
+  always, but all retrieve the *right chunk* for only ~40–60% of questions, in English too.
+  The bottleneck is chunk-level retrieval (granularity, ranking, k), not the language.
+- **Silent truncation is real.** Models ignore text past `max_seq_length`. 310/746 chunks
+  exceed MiniLM-L6's 256 tokens; 360/746 exceed the multilingual MiniLM's 128, and 6 of 21
+  evidence quotes sit in the part it never reads. e5-small (512) truncates nothing.
+
+**Decision:** default embedder = `intfloat/multilingual-e5-small` (uses its `query:`/`passage:`
+prefixes). **Cost:** 471 MB fp32 vs 91 MB, which is a problem for a 512 MB free host (step 3:
+int8/ONNX quantisation, a bigger host, or precomputed corpus embeddings).
+
+**Also fixed:** the embedding cache was keyed on the corpus files only, so switching models
+would have silently reused the old model's vectors. The model name is now part of the key.
+
+**Not comparable:** every retrieval number earlier in this log used MiniLM-L6. The English
+dev baseline must be re-run with the new embedder before comparing.
+
+## 2026-10-21 — Hindi translation set (partial) and a credits blocker
+
+`build_hindi_gold.py` translates each question with both `mayura:v1` and `sarvam-translate:v1`,
+runs automatic checks (acronyms, numbers, back-translation similarity), picks the best and keeps
+the alternative. Machine translation errors would otherwise look like model errors — the first
+probe showed `sarvam-translate` writing "DPDP" as "डीपीपीडी" (letters transposed).
+
+Done: 52/87 gold questions (the scheme documents, PMAY-G, and the first DPDP items; 16 of the
+26 dev questions), median back-translation similarity 0.96, 2 flagged. Back-translation is only
+a screen: it scored a *correct* translation of pmayg-11 at 0.87 while rendering "plains" as
+"urban area", and would not catch a subtly wrong Hindi question. A native speaker must review
+a sample (`python gold.py review-hi`).
+
+Not done: the other 35 gold questions and all 12 edge cases, and every Hindi LLM run. The Sarvam
+key returned `402 No credits available` on Translate and then on chat mid-run, so no further
+API work was possible. Runs are resumable (translations are cached in
+data/translations_cache.json). `evaluate*.py` now print and save token usage, since full-document
+runs (up to ~60k tokens per call, repeated in the faithfulness judge) are the likely credit sink.
+
 ## 2026-10-21 — Remove the "PM-KISAN provides..." example from the corpus prompt
 
 **Trigger:** a dev answer to a PMAY-G question began "PM-KISAN provides... no, wait, that's a

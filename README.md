@@ -76,7 +76,11 @@ documents/             The corpus: 6 authored scheme summaries + 4 fetched real-
 sources.json           Manifest (URL, size, SHA-256) of the real-world documents
 fetch_corpus.py        Download + verify + ingest the manifest documents (they are not redistributed)
 ingest_pdf.py          PDF -> corpus text with [Page N] markers (refuses scanned PDFs)
-TUNING_LOG.md          Every prompt/chunking change with its dev-split evidence
+TUNING_LOG.md          Every prompt/chunking/embedder change with its dev-split evidence
+translate.py           Sarvam Translate client: cache + acronym/number sanity checks
+build_hindi_gold.py    Translate gold questions to Hindi (two models, checks, flags)
+gold_qa_hi.json        Hindi versions of the gold questions (answers/evidence stay English)
+compare_embedders.py   Embedder comparison in English and Hindi, incl. silent-truncation diagnostic
 gold_qa.json           Gold Q&A with type, evidence quote, dev/test split, verified flag
 gold.py                Gold-set loading, validation, splitting, human-review workflow
 stats.py               Wilson confidence intervals, exact McNemar test
@@ -178,6 +182,18 @@ python gold.py stats                         # counts by type / split / document
 The quote check catches many wrong or invented reference answers mechanically, but it does
 not replace a human reading question, answer and evidence together — which is what `verified`
 records. Reports state how many reference answers in a run were human-verified.
+
+## Hindi evaluation (in progress)
+
+Three conditions, each compared with the English baseline: (1) Hindi question over English
+documents, (2) Hindi question over a Hindi document, (3) the 12 edge cases in Hindi. So far:
+the embedder was switched to multilingual-e5-small after measuring that the English-only one
+retrieves *nothing* useful for Hindi questions (see TUNING_LOG.md); 52 of 87 gold questions are
+translated, with automatic checks and a review sheet for a native speaker. The Hindi LLM runs
+are pending (the API key ran out of credits), so there are no Hindi scores yet — do not infer any.
+`evaluate.py` and `evaluate_retrieval.py` take `--lang hi` and `--paired-hi` (English restricted
+to the same questions, for a paired comparison); the judges accept equivalent number formats
+(₹6,000 / 6000 रुपये / छह हज़ार / Devanagari digits).
 
 ## Evaluation results
 

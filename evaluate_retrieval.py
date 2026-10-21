@@ -40,12 +40,16 @@ from stats import fmt_rate
 ROOT = Path(__file__).parent
 
 
-def results_path(split: str) -> Path:
-    return ROOT / f"retrieval_eval_results_{split}.json"
+def _suffix(lang: str) -> str:
+    return "" if lang == "en" else f"_{lang}"
 
 
-def report_path(split: str) -> Path:
-    return ROOT / f"retrieval_eval_report_{split}.md"
+def results_path(split: str, lang: str = "en") -> Path:
+    return ROOT / f"retrieval_eval_results_{split}{_suffix(lang)}.json"
+
+
+def report_path(split: str, lang: str = "en") -> Path:
+    return ROOT / f"retrieval_eval_report_{split}{_suffix(lang)}.md"
 
 
 TOP_K = 4
@@ -63,10 +67,12 @@ def evaluate_hit_rate(gold_set: list, chunks: list, embeddings, top_k: int = TOP
         gold_docs = {ev["document"] for ev in item.get("evidence", [])} or {item["document"]}
         ranks = [i + 1 for i, d in enumerate(retrieved_docs) if d in gold_docs]
         rank = ranks[0] if ranks else None
+        covered, total_ev = gold.evidence_covered(item.get("evidence", []), [c.text for c, _ in retrieved])
         results.append({
             "id": item["id"],
             "document": item["document"],
             "gold_docs": sorted(gold_docs),
+            "evidence_all_covered": covered == total_ev if total_ev else None,
             "question": item["question"],
             "retrieved_docs": retrieved_docs,
             "hit_at_1": rank == 1,
@@ -126,6 +132,7 @@ def summarize(hit_results: list, answer_results: list) -> dict:
         "hit_at_1_rate": hit_at_1 / n if n else 0,
         "hit_at_k": hit_at_k,
         "hit_at_k_rate": hit_at_k / n if n else 0,
+        "evidence_hit_at_k": sum(1 for r in hit_results if r.get("evidence_all_covered")),
         "top_k": TOP_K,
         "errored": len(answer_results) - len(scored),
         "correct": correct,
@@ -141,6 +148,7 @@ def write_report(hit_results: list, answer_results: list, summary: dict, path: P
     lines = [f"# Retrieval Evaluation Report ({split} split)", ""]
     lines.append(f"- Retrieval hit@1: {fmt_rate(summary['hit_at_1'], n_hit)} — top retrieved chunk was from the correct document")
     lines.append(f"- Retrieval hit@{summary['top_k']}: {fmt_rate(summary['hit_at_k'], n_hit)} — correct document anywhere in top-{summary['top_k']}")
+    lines.append(f"- Evidence hit@{summary['top_k']}: {fmt_rate(summary['evidence_hit_at_k'], n_hit)} — retrieved chunks contain *every* verbatim evidence quote (the strict test; document hit@k can look perfect while this is not)")
     lines.append(f"- Corpus-mode (retrieval + generation) correctness: {fmt_rate(summary['correct'], n_ans)} — compare to evaluate.py's oracle mode")
     lines.append(f"- Corpus-mode faithfulness: {fmt_rate(summary['faithful'], n_ans)} — grounded in what was actually retrieved")
     lines.append("")
@@ -184,13 +192,18 @@ def main():
     parser.add_argument("--split", choices=["dev", "test", "all"], default="dev",
                         help="Gold split to run (default: dev; 'test' is logged to test_runs.log)")
     parser.add_argument("--verified-only", action="store_true", help="only human-verified reference answers")
+    parser.add_argument("--lang", choices=["en", "hi"], default="en", help="question language (hi = condition 1: Hindi question, English documents)")
+    parser.add_argument("--paired-hi", action="store_true", help="(with --lang en) only questions that also have a Hindi translation")
     args = parser.parse_args()
 
     api_key = os.environ.get("SARVAM_API_KEY")
     if not api_key:
         sys.exit("Set SARVAM_API_KEY in your environment.")
 
-    gold_set = gold.load_gold(split=args.split, verified_only=args.verified_only)
+    gold_set = gold.load_gold(split=args.split, verified_only=args.verified_only, lang=args.lang)
+    if args.paired_hi:
+        hindi_ids = {q["id"] for q in gold.load_gold(split=args.split, lang="hi")}
+        gold_set = [q for q in gold_set if q["id"] in hindi_ids]
     if not gold_set:
         sys.exit("No gold questions match those filters.")
     print(gold.verification_banner(gold_set), file=sys.stderr)
@@ -202,18 +215,20 @@ def main():
     answer_results = evaluate_corpus_answers(gold_set, args.model, args.judge_model, api_key, top_k=args.top_k)
     summary = summarize(hit_results, answer_results)
 
-    out, rep_path = results_path(args.split), report_path(args.split)
+    out, rep_path = results_path(args.split, args.lang), report_path(args.split, args.lang)
     out.write_text(json.dumps(
-        {"split": args.split, "summary": summary, "hit_results": hit_results, "answer_results": answer_results},
+        {"split": args.split, "lang": args.lang, "usage": dict(qa_script.USAGE), "summary": summary, "hit_results": hit_results, "answer_results": answer_results},
         indent=2, ensure_ascii=False,
     ))
-    write_report(hit_results, answer_results, summary, rep_path, args.split)
+    write_report(hit_results, answer_results, summary, rep_path, f"{args.split}, {args.lang}")
 
     n_ans = len([r for r in answer_results if "error" not in r])
     print(f"\n[{args.split}] Retrieval hit@1: {fmt_rate(summary['hit_at_1'], summary['total'])}")
     print(f"[{args.split}] Retrieval hit@{args.top_k}: {fmt_rate(summary['hit_at_k'], summary['total'])}")
+    print(f"[{args.split}] Evidence  hit@{args.top_k}: {fmt_rate(summary['evidence_hit_at_k'], summary['total'])}")
     print(f"[{args.split}] Corpus-mode correctness:  {fmt_rate(summary['correct'], n_ans)}")
     print(f"[{args.split}] Corpus-mode faithfulness: {fmt_rate(summary['faithful'], n_ans)}")
+    print(f"API usage: {qa_script.USAGE['calls']} calls, {qa_script.USAGE['prompt_tokens']:,} prompt + {qa_script.USAGE['completion_tokens']:,} completion tokens")
     print(f"Full results: {out.name}")
     print(f"Report: {rep_path.name}")
 

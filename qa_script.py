@@ -23,6 +23,10 @@ import requests
 
 API_URL = "https://api.sarvam.ai/v1/chat/completions"
 DEFAULT_MODEL = "sarvam-105b"
+
+# Running tally of API usage in this process; eval scripts print and save it, because long-document
+# runs (full document in the prompt, and again in the faithfulness judge) burn credits fast.
+USAGE = {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0}
 DOCS_DIR = Path(__file__).parent / "documents"
 
 SYSTEM_PROMPT = (
@@ -30,7 +34,7 @@ SYSTEM_PROMPT = (
     "Read the whole document carefully before answering, and answer naturally and directly — "
     "the way you would if you had simply read and understood the material yourself. Do not "
     "preface answers with filler phrases like \"Based on the document\" or \"According to the "
-    "document\". Never use outside knowledge, and never guess. If the document does not contain "
+    "document\". Reply in the language the question is written in. Never use outside knowledge, and never guess. If the document does not contain "
     "the answer, say so plainly (for example: \"That's not covered in this document.\") — and if "
     "the question assumes something the document contradicts, briefly correct it using what the "
     "document actually says.\n\n"
@@ -44,7 +48,7 @@ CORPUS_SYSTEM_PROMPT = (
     "itself — even when listing multiple schemes — never with a preamble sentence like \"Based "
     "on the excerpts...\" or \"According to the provided information...\". When you reference "
     "where something comes from, name the specific scheme "
-    "rather than referring to \"the excerpts\" or \"the document\". Never use outside knowledge, "
+    "rather than referring to \"the excerpts\" or \"the document\". Reply in the language the question is written in. Never use outside knowledge, "
     "and never guess. If the excerpts do not contain the answer, say so plainly (for example: "
     "\"That is not covered by what was retrieved.\") — and if the question assumes something the "
     "excerpts contradict, briefly correct it using what they actually say.\n\n"
@@ -55,7 +59,7 @@ EXCERPT_SYSTEM_PROMPT = (
     "You are a knowledgeable assistant answering questions using only the excerpts below, "
     "retrieved from a longer document. Read all excerpts carefully before answering. Begin "
     "your answer directly with the content itself — never with a preamble sentence like "
-    "\"Based on the excerpts...\" or \"According to the provided information...\". Never use "
+    "\"Based on the excerpts...\" or \"According to the provided information...\". Reply in the language the question is written in. Never use "
     "outside knowledge, and never guess. If the excerpts do not contain the answer, say so "
     "plainly (for example: \"That is not covered by what was retrieved.\") — and if the "
     "question assumes something the excerpts contradict, briefly correct it using what they "
@@ -93,7 +97,12 @@ def chat_completion(
     }
     resp = requests.post(API_URL, headers=headers, json=payload, timeout=30)
     resp.raise_for_status()
-    return resp.json()
+    data = resp.json()
+    u = data.get("usage") or {}
+    USAGE["calls"] += 1
+    USAGE["prompt_tokens"] += u.get("prompt_tokens") or 0
+    USAGE["completion_tokens"] += u.get("completion_tokens") or 0
+    return data
 
 
 def ask(question: str, document: str, model: str, api_key: str) -> dict:

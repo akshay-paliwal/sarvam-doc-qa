@@ -1,7 +1,7 @@
 __pycache__/
 *.pyc
 .env
-.embeddings_cache.pkl
+.embeddings_cache*.pkl
 venv/
 .venv/
 *.egg-info/
@@ -13,3 +13,4 @@ documents/pmay_g_framework_2022.txt
 documents/dpdp_act_2023.txt
 documents/dpdp_rules_2025_pib_explainer.txt
 documents/rbi_kyc_master_direction.txt
+gold_review_hi.md

@@ -35,6 +35,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 GOLD_PATH = ROOT / "gold_qa.json"
+GOLD_HI_PATH = ROOT / "gold_qa_hi.json"
 DOCS_DIR = ROOT / "documents"
 REVIEW_PATH = ROOT / "gold_review.md"
 TEST_LOG = ROOT / "test_runs.log"
@@ -59,7 +60,16 @@ def load_all(path: Path = GOLD_PATH) -> list:
 def load_gold(split=None, types=None, verified_only=False, lang="en", path: Path = GOLD_PATH) -> list:
     """Load gold questions, optionally filtered. split='all' or None means no split filter."""
     items = load_all(path)
-    if lang:
+    if lang == "hi":
+        # Hindi questions reuse the English item's answer, evidence, type and split, so every
+        # Hindi/English pair is the same question in the same split (needed for paired tests).
+        hindi = {r["id"]: r for r in json.loads(GOLD_HI_PATH.read_text())} if GOLD_HI_PATH.exists() else {}
+        items = [
+            {**q, "lang": "hi", "question": hindi[q["id"]]["question"], "source_question": q["question"],
+             "translation": hindi[q["id"]]["translation"]}
+            for q in items if q.get("lang", "en") == "en" and q["id"] in hindi
+        ]
+    elif lang:
         items = [q for q in items if q.get("lang", "en") == lang]
     if split and split != "all":
         items = [q for q in items if q.get("split") == split]
@@ -116,6 +126,14 @@ def validate(items: list, docs_dir: Path = DOCS_DIR) -> list:
         if q.get("verified") and not (q.get("verified_by") and q.get("verified_on")):
             problems.append(f"{qid}: verified=true needs verified_by and verified_on")
     return problems
+
+
+def evidence_covered(evidence: list, chunk_texts: list) -> tuple:
+    """How many of a question's verbatim evidence quotes appear whole inside some chunk?
+    A quote split across two chunks counts as not covered — the model would see only half."""
+    haystack = [_normalize(t) for t in chunk_texts]
+    covered = sum(1 for ev in evidence if any(_normalize(ev["quote"]) in h for h in haystack))
+    return covered, len(evidence)
 
 
 def assign_splits(items: list) -> int:
@@ -197,6 +215,8 @@ def main():
     rv = sub.add_parser("review")
     rv.add_argument("--split", choices=["dev", "test", "all"], default="all")
     rv.add_argument("--unverified-only", action="store_true")
+    rh = sub.add_parser("review-hi", help="sheet for a native Hindi speaker: flagged translations + a random sample of the rest")
+    rh.add_argument("--sample", type=int, default=12)
     vf = sub.add_parser("verify")
     vf.add_argument("--ids", required=True, help="comma-separated question ids")
     vf.add_argument("--by", required=True)
@@ -223,6 +243,31 @@ def main():
             chosen = [q for q in chosen if not q.get("verified")]
         _write_review(chosen, REVIEW_PATH)
         print(f"wrote {REVIEW_PATH.name} with {len(chosen)} item(s)")
+    elif args.cmd == "review-hi":
+        import random
+        hindi = json.loads(GOLD_HI_PATH.read_text())
+        flagged = [r for r in hindi if r["translation"]["needs_review"]]
+        rest = [r for r in hindi if not r["translation"]["needs_review"]]
+        sample = random.Random(0).sample(rest, min(args.sample, len(rest)))
+        lines = ["# Hindi translation review sheet", "",
+                 "Please read each Hindi question and say whether it asks *the same thing* as the English one",
+                 "(same numbers, same named scheme/Act, same scope) and reads as natural Hindi. The back-translation",
+                 "is machine-made and can itself be wrong, so trust your own reading. If an alternative is better,",
+                 "say which. The first section is flagged by automatic checks; the second is a random sample of",
+                 "unflagged ones, because the checks miss things.", ""]
+        for title, rows in (("Flagged by automatic checks", flagged), ("Random sample of unflagged", sample)):
+            lines.append(f"## {title} ({len(rows)})")
+            for r in rows:
+                t = r["translation"]
+                lines += ["", f"### `{r['id']}`  (model: {t['model']}, back-translation similarity {t['bt_similarity']})",
+                          f"- EN: {r['source_question']}", f"- HI: {r['question']}", f"- back-translation: {t['back_translation']}"]
+                for m, alt in t.get("alternatives", {}).items():
+                    lines.append(f"- alternative ({m}): {alt}")
+                if t["acronyms_lost"] or t["numbers_missing"]:
+                    lines.append(f"- check failed: acronyms {t['acronyms_lost']}, numbers {t['numbers_missing']}")
+            lines.append("")
+        (ROOT / "gold_review_hi.md").write_text("\n".join(lines))
+        print(f"wrote gold_review_hi.md: {len(flagged)} flagged + {len(sample)} sampled of {len(hindi)} translated")
     elif args.cmd == "verify":
         wanted = {i.strip() for i in args.ids.split(",") if i.strip()}
         known = {q["id"] for q in items}

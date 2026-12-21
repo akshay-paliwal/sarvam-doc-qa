@@ -8,6 +8,7 @@ McNemar test on the discordant pairs, which is the correct paired test for binar
 
 import math
 
+import numpy as np
 from scipy.stats import binomtest
 
 
@@ -44,3 +45,22 @@ def mcnemar_exact(a_correct: list, b_correct: list) -> dict:
     discordant = a_only + b_only
     p = binomtest(a_only, discordant, 0.5).pvalue if discordant else 1.0
     return {"a_only": a_only, "b_only": b_only, "discordant": discordant, "p_value": p}
+
+
+def mean_ci(values: list, n_boot: int = 2000, seed: int = 0) -> tuple:
+    """Mean of per-question scores with a 95% percentile-bootstrap interval: (mean, low, high).
+    Used for rank metrics (MRR, nDCG, ...), which are averages of per-question numbers rather than
+    pass/fail counts. Resampling questions with replacement shows how much the mean could move
+    with a different draw of questions; the seed makes the interval reproducible."""
+    if not values:
+        return (0.0, 0.0, 0.0)
+    arr = np.asarray(values, dtype=float)
+    rng = np.random.default_rng(seed)
+    means = rng.choice(arr, size=(n_boot, len(arr)), replace=True).mean(axis=1)
+    return (float(arr.mean()), float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5)))
+
+
+def fmt_mean(entry) -> str:
+    """'0.62 (95% CI 0.45-0.78)' from a (mean, low, high) triple."""
+    mean, low, high = entry
+    return f"{mean:.2f} (95% CI {low:.2f}-{high:.2f})"

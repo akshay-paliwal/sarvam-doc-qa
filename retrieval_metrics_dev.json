@@ -1,0 +1,1010 @@
+{
+  "split": "dev",
+  "lang": "en",
+  "usage": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "summary": {
+    "total": 24,
+    "hit_at_1": 20,
+    "hit_at_1_rate": 0.8333333333333334,
+    "hit_at_k": 24,
+    "hit_at_k_rate": 1.0,
+    "evidence_hit_at_k": 17,
+    "top_k": 4,
+    "answers_run": false,
+    "ranking": {
+      "ks": [
+        1,
+        4,
+        10
+      ],
+      "n_scored": 24,
+      "unretrievable_ids": [],
+      "precision": {
+        "1": [
+          0.375,
+          0.20833333333333334,
+          0.5833333333333334
+        ],
+        "4": [
+          0.22916666666666666,
+          0.16666666666666666,
+          0.2916666666666667
+        ],
+        "10": [
+          0.11666666666666668,
+          0.09166666666666667,
+          0.14583333333333334
+        ]
+      },
+      "recall": {
+        "1": [
+          0.3333333333333333,
+          0.16666666666666666,
+          0.5005208333333305
+        ],
+        "4": [
+          0.7291666666666666,
+          0.5416666666666666,
+          0.875
+        ],
+        "10": [
+          0.875,
+          0.75,
+          1.0
+        ]
+      },
+      "ndcg": {
+        "1": [
+          0.375,
+          0.20833333333333334,
+          0.5833333333333334
+        ],
+        "4": [
+          0.5715775670977413,
+          0.40696391364787987,
+          0.7108016739853875
+        ],
+        "10": [
+          0.6262678906916989,
+          0.49072979597358235,
+          0.7448875330853091
+        ]
+      },
+      "mrr": [
+        0.5392857142857143,
+        0.3837202380952381,
+        0.6855307539682538
+      ],
+      "precision_ceiling": {
+        "1": 1.0,
+        "4": 0.3229166666666667,
+        "10": 0.12916666666666668
+      }
+    },
+    "errored": 0,
+    "correct": 0,
+    "accuracy": 0,
+    "faithful": 0,
+    "faithfulness_rate": 0
+  },
+  "hit_results": [
+    {
+      "id": "pmk-3",
+      "document": "pm_kisan",
+      "gold_docs": [
+        "pm_kisan"
+      ],
+      "evidence_all_covered": true,
+      "question": "Was PM-KISAN always open to all landholding farmers, regardless of land size?",
+      "retrieved_docs": [
+        "pm_kisan",
+        "pm_kisan",
+        "mgnrega",
+        "pm_kisan"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1,
+      "n_relevant_chunks": 1,
+      "first_relevant_chunk_rank": 2,
+      "ranking": {
+        "precision": {
+          "1": 0.0,
+          "4": 0.25,
+          "10": 0.1
+        },
+        "recall": {
+          "1": 0.0,
+          "4": 1.0,
+          "10": 1.0
+        },
+        "ndcg": {
+          "1": 0.0,
+          "4": 0.6309297535714575,
+          "10": 0.6309297535714575
+        },
+        "rr": 0.5
+      }
+    },
+    {
+      "id": "pmjay-1",
+      "document": "ayushman_bharat_pmjay",
+      "gold_docs": [
+        "ayushman_bharat_pmjay"
+      ],
+      "evidence_all_covered": false,
+      "question": "When and where was AB-PMJAY launched?",
+      "retrieved_docs": [
+        "ayushman_bharat_pmjay",
+        "ayushman_bharat_pmjay",
+        "pmay_housing",
+        "ujjwala_yojana"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1,
+      "n_relevant_chunks": 1,
+      "first_relevant_chunk_rank": 7,
+      "ranking": {
+        "precision": {
+          "1": 0.0,
+          "4": 0.0,
+          "10": 0.1
+        },
+        "recall": {
+          "1": 0.0,
+          "4": 0.0,
+          "10": 1.0
+        },
+        "ndcg": {
+          "1": 0.0,
+          "4": 0.0,
+          "10": 0.3333333333333333
+        },
+        "rr": 0.14285714285714285
+      }
+    },
+    {
+      "id": "pmay-4",
+      "document": "pmay_housing",
+      "gold_docs": [
+        "pmay_housing"
+      ],
+      "evidence_all_covered": true,
+      "question": "Is woman ownership or co-ownership mandatory for PMAY beneficiaries, and does it apply to all income categories?",
+      "retrieved_docs": [
+        "pmay_housing",
+        "pmay_housing",
+        "pmay_g_framework_2022",
+        "pmay_housing"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1,
+      "n_relevant_chunks": 1,
+      "first_relevant_chunk_rank": 1,
+      "ranking": {
+        "precision": {
+          "1": 1.0,
+          "4": 0.25,
+          "10": 0.1
+        },
+        "recall": {
+          "1": 1.0,
+          "4": 1.0,
+          "10": 1.0
+        },
+        "ndcg": {
+          "1": 1.0,
+          "4": 1.0,
+          "10": 1.0
+        },
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "pmay-5",
+      "document": "pmay_housing",
+      "gold_docs": [
+        "pmay_housing"
+      ],
+      "evidence_all_covered": true,
+      "question": "What is the cost-sharing ratio between Centre and State Governments for PMAY-Gramin house construction in plain areas?",
+      "retrieved_docs": [
+        "pmay_housing",
+        "pmay_g_framework_2022",
+        "pmay_g_framework_2022",
+        "pmay_g_framework_2022"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1,
+      "n_relevant_chunks": 1,
+      "first_relevant_chunk_rank": 1,
+      "ranking": {
+        "precision": {
+          "1": 1.0,
+          "4": 0.25,
+          "10": 0.1
+        },
+        "recall": {
+          "1": 1.0,
+          "4": 1.0,
+          "10": 1.0
+        },
+        "ndcg": {
+          "1": 1.0,
+          "4": 1.0,
+          "10": 1.0
+        },
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "mgnrega-1",
+      "document": "mgnrega",
+      "gold_docs": [
+        "mgnrega"
+      ],
+      "evidence_all_covered": true,
+      "question": "What year was MGNREGA enacted, and what makes it legally different from most other welfare schemes?",
+      "retrieved_docs": [
+        "mgnrega",
+        "mgnrega",
+        "mgnrega",
+        "mgnrega"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1,
+      "n_relevant_chunks": 1,
+      "first_relevant_chunk_rank": 1,
+      "ranking": {
+        "precision": {
+          "1": 1.0,
+          "4": 0.25,
+          "10": 0.1
+        },
+        "recall": {
+          "1": 1.0,
+          "4": 1.0,
+          "10": 1.0
+        },
+        "ndcg": {
+          "1": 1.0,
+          "4": 1.0,
+          "10": 1.0
+        },
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "jandhan-4",
+      "document": "jan_dhan_yojana",
+      "gold_docs": [
+        "jan_dhan_yojana"
+      ],
+      "evidence_all_covered": true,
+      "question": "What overdraft facility is available to PMJDY account holders?",
+      "retrieved_docs": [
+        "jan_dhan_yojana",
+        "jan_dhan_yojana",
+        "jan_dhan_yojana",
+        "jan_dhan_yojana"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1,
+      "n_relevant_chunks": 1,
+      "first_relevant_chunk_rank": 1,
+      "ranking": {
+        "precision": {
+          "1": 1.0,
+          "4": 0.25,
+          "10": 0.1
+        },
+        "recall": {
+          "1": 1.0,
+          "4": 1.0,
+          "10": 1.0
+        },
+        "ndcg": {
+          "1": 1.0,
+          "4": 1.0,
+          "10": 1.0
+        },
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "jandhan-5",
+      "document": "jan_dhan_yojana",
+      "gold_docs": [
+        "jan_dhan_yojana"
+      ],
+      "evidence_all_covered": true,
+      "question": "What is the 'JAM trinity' mentioned in connection with PMJDY?",
+      "retrieved_docs": [
+        "jan_dhan_yojana",
+        "jan_dhan_yojana",
+        "jan_dhan_yojana",
+        "jan_dhan_yojana"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1,
+      "n_relevant_chunks": 1,
+      "first_relevant_chunk_rank": 3,
+      "ranking": {
+        "precision": {
+          "1": 0.0,
+          "4": 0.25,
+          "10": 0.1
+        },
+        "recall": {
+          "1": 0.0,
+          "4": 1.0,
+          "10": 1.0
+        },
+        "ndcg": {
+          "1": 0.0,
+          "4": 0.5,
+          "10": 0.5
+        },
+        "rr": 0.3333333333333333
+      }
+    },
+    {
+      "id": "ujjwala-3",
+      "document": "ujjwala_yojana",
+      "gold_docs": [
+        "ujjwala_yojana"
+      ],
+      "evidence_all_covered": false,
+      "question": "Who is eligible for a PMUY connection?",
+      "retrieved_docs": [
+        "ujjwala_yojana",
+        "ujjwala_yojana",
+        "pmay_housing",
+        "pmay_g_framework_2022"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1,
+      "n_relevant_chunks": 1,
+      "first_relevant_chunk_rank": null,
+      "ranking": {
+        "precision": {
+          "1": 0.0,
+          "4": 0.0,
+          "10": 0.0
+        },
+        "recall": {
+          "1": 0.0,
+          "4": 0.0,
+          "10": 0.0
+        },
+        "ndcg": {
+          "1": 0.0,
+          "4": 0.0,
+          "10": 0.0
+        },
+        "rr": 0.0
+      }
+    },
+    {
+      "id": "pmayg-2",
+      "document": "pmay_g_framework_2022",
+      "gold_docs": [
+        "pmay_g_framework_2022"
+      ],
+      "evidence_all_covered": false,
+      "question": "What is the minimum size of a house built under PMAY-G?",
+      "retrieved_docs": [
+        "pmay_g_framework_2022",
+        "pmay_housing",
+        "pmay_g_framework_2022",
+        "pmay_g_framework_2022"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1,
+      "n_relevant_chunks": 1,
+      "first_relevant_chunk_rank": null,
+      "ranking": {
+        "precision": {
+          "1": 0.0,
+          "4": 0.0,
+          "10": 0.0
+        },
+        "recall": {
+          "1": 0.0,
+          "4": 0.0,
+          "10": 0.0
+        },
+        "ndcg": {
+          "1": 0.0,
+          "4": 0.0,
+          "10": 0.0
+        },
+        "rr": 0.0
+      }
+    },
+    {
+      "id": "pmayg-3",
+      "document": "pmay_g_framework_2022",
+      "gold_docs": [
+        "pmay_g_framework_2022"
+      ],
+      "evidence_all_covered": true,
+      "question": "In what ratio do the Centre and the States share the cost under PMAY-G, and which areas follow a different ratio?",
+      "retrieved_docs": [
+        "pmay_housing",
+        "pmay_g_framework_2022",
+        "pmay_g_framework_2022",
+        "pmay_g_framework_2022"
+      ],
+      "hit_at_1": false,
+      "hit_at_k": true,
+      "rank": 2,
+      "n_relevant_chunks": 2,
+      "first_relevant_chunk_rank": 3,
+      "ranking": {
+        "precision": {
+          "1": 0.0,
+          "4": 0.5,
+          "10": 0.2
+        },
+        "recall": {
+          "1": 0.0,
+          "4": 1.0,
+          "10": 1.0
+        },
+        "ndcg": {
+          "1": 0.0,
+          "4": 0.5706417189553201,
+          "10": 0.5706417189553201
+        },
+        "rr": 0.3333333333333333
+      }
+    },
+    {
+      "id": "pmayg-9",
+      "document": "pmay_g_framework_2022",
+      "gold_docs": [
+        "pmay_g_framework_2022"
+      ],
+      "evidence_all_covered": true,
+      "question": "How are PMAY-G beneficiaries identified?",
+      "retrieved_docs": [
+        "pmay_g_framework_2022",
+        "pmay_g_framework_2022",
+        "pmay_g_framework_2022",
+        "pmay_g_framework_2022"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1,
+      "n_relevant_chunks": 1,
+      "first_relevant_chunk_rank": 1,
+      "ranking": {
+        "precision": {
+          "1": 1.0,
+          "4": 0.25,
+          "10": 0.1
+        },
+        "recall": {
+          "1": 1.0,
+          "4": 1.0,
+          "10": 1.0
+        },
+        "ndcg": {
+          "1": 1.0,
+          "4": 1.0,
+          "10": 1.0
+        },
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "pmayg-12",
+      "document": "pmay_g_framework_2022",
+      "gold_docs": [
+        "pmay_g_framework_2022"
+      ],
+      "evidence_all_covered": false,
+      "question": "For a house in Himachal Pradesh under PMAY-G, how much of the unit assistance does the Centre bear?",
+      "retrieved_docs": [
+        "pmay_g_framework_2022",
+        "pmay_g_framework_2022",
+        "pmay_g_framework_2022",
+        "pmay_g_framework_2022"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1,
+      "n_relevant_chunks": 3,
+      "first_relevant_chunk_rank": 5,
+      "ranking": {
+        "precision": {
+          "1": 0.0,
+          "4": 0.0,
+          "10": 0.3
+        },
+        "recall": {
+          "1": 0.0,
+          "4": 0.0,
+          "10": 1.0
+        },
+        "ndcg": {
+          "1": 0.0,
+          "4": 0.0,
+          "10": 0.4967432029864876
+        },
+        "rr": 0.2
+      }
+    },
+    {
+      "id": "pmayg-17",
+      "document": "pmay_g_framework_2022",
+      "gold_docs": [
+        "pmay_g_framework_2022"
+      ],
+      "evidence_all_covered": false,
+      "question": "Since contractors build most PMAY-G houses, how are the contractors paid their instalments?",
+      "retrieved_docs": [
+        "pmay_g_framework_2022",
+        "pmay_g_framework_2022",
+        "pmay_g_framework_2022",
+        "pmay_g_framework_2022"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1,
+      "n_relevant_chunks": 2,
+      "first_relevant_chunk_rank": 1,
+      "ranking": {
+        "precision": {
+          "1": 1.0,
+          "4": 0.25,
+          "10": 0.2
+        },
+        "recall": {
+          "1": 0.5,
+          "4": 0.5,
+          "10": 1.0
+        },
+        "ndcg": {
+          "1": 1.0,
+          "4": 0.6131471927654584,
+          "10": 0.8065735963827293
+        },
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "pmayg-18",
+      "document": "pmay_g_framework_2022",
+      "gold_docs": [
+        "pmay_g_framework_2022"
+      ],
+      "evidence_all_covered": false,
+      "question": "What are the stages of house construction that PMAY-G instalments can be linked to?",
+      "retrieved_docs": [
+        "pmay_g_framework_2022",
+        "pmay_g_framework_2022",
+        "pmay_g_framework_2022",
+        "pmay_g_framework_2022"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1,
+      "n_relevant_chunks": 1,
+      "first_relevant_chunk_rank": null,
+      "ranking": {
+        "precision": {
+          "1": 0.0,
+          "4": 0.0,
+          "10": 0.0
+        },
+        "recall": {
+          "1": 0.0,
+          "4": 0.0,
+          "10": 0.0
+        },
+        "ndcg": {
+          "1": 0.0,
+          "4": 0.0,
+          "10": 0.0
+        },
+        "rr": 0.0
+      }
+    },
+    {
+      "id": "dpdp-3",
+      "document": "dpdp_act_2023",
+      "gold_docs": [
+        "dpdp_act_2023"
+      ],
+      "evidence_all_covered": true,
+      "question": "Within how many days must an appeal to the Appellate Tribunal be filed, and within what period should the Tribunal try to dispose of it?",
+      "retrieved_docs": [
+        "dpdp_act_2023",
+        "dpdp_act_2023",
+        "dpdp_act_2023",
+        "dpdp_act_2023"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1,
+      "n_relevant_chunks": 2,
+      "first_relevant_chunk_rank": 1,
+      "ranking": {
+        "precision": {
+          "1": 1.0,
+          "4": 0.5,
+          "10": 0.2
+        },
+        "recall": {
+          "1": 0.5,
+          "4": 1.0,
+          "10": 1.0
+        },
+        "ndcg": {
+          "1": 1.0,
+          "4": 1.0,
+          "10": 1.0
+        },
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "dpdp-5",
+      "document": "dpdp_act_2023",
+      "gold_docs": [
+        "dpdp_act_2023"
+      ],
+      "evidence_all_covered": true,
+      "question": "What is the maximum penalty under the DPDP Act for breaching the additional obligations in relation to children (section 9)?",
+      "retrieved_docs": [
+        "dpdp_rules_2025_pib_explainer",
+        "dpdp_rules_2025_pib_explainer",
+        "dpdp_act_2023",
+        "dpdp_act_2023"
+      ],
+      "hit_at_1": false,
+      "hit_at_k": true,
+      "rank": 3,
+      "n_relevant_chunks": 2,
+      "first_relevant_chunk_rank": 3,
+      "ranking": {
+        "precision": {
+          "1": 0.0,
+          "4": 0.5,
+          "10": 0.2
+        },
+        "recall": {
+          "1": 0.0,
+          "4": 1.0,
+          "10": 1.0
+        },
+        "ndcg": {
+          "1": 0.0,
+          "4": 0.5706417189553201,
+          "10": 0.5706417189553201
+        },
+        "rr": 0.3333333333333333
+      }
+    },
+    {
+      "id": "dpdp-10",
+      "document": "dpdp_act_2023",
+      "gold_docs": [
+        "dpdp_act_2023"
+      ],
+      "evidence_all_covered": true,
+      "question": "What must a Significant Data Fiduciary appoint under section 10, and where must its Data Protection Officer be based?",
+      "retrieved_docs": [
+        "dpdp_act_2023",
+        "dpdp_act_2023",
+        "dpdp_act_2023",
+        "dpdp_rules_2025_pib_explainer"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1,
+      "n_relevant_chunks": 1,
+      "first_relevant_chunk_rank": 2,
+      "ranking": {
+        "precision": {
+          "1": 0.0,
+          "4": 0.25,
+          "10": 0.1
+        },
+        "recall": {
+          "1": 0.0,
+          "4": 1.0,
+          "10": 1.0
+        },
+        "ndcg": {
+          "1": 0.0,
+          "4": 0.6309297535714575,
+          "10": 0.6309297535714575
+        },
+        "rr": 0.5
+      }
+    },
+    {
+      "id": "dpdp-12",
+      "document": "dpdp_act_2023",
+      "gold_docs": [
+        "dpdp_act_2023"
+      ],
+      "evidence_all_covered": false,
+      "question": "Which body is the 'Appellate Tribunal' under the DPDP Act?",
+      "retrieved_docs": [
+        "dpdp_rules_2025_pib_explainer",
+        "dpdp_rules_2025_pib_explainer",
+        "dpdp_act_2023",
+        "dpdp_act_2023"
+      ],
+      "hit_at_1": false,
+      "hit_at_k": true,
+      "rank": 3,
+      "n_relevant_chunks": 1,
+      "first_relevant_chunk_rank": 10,
+      "ranking": {
+        "precision": {
+          "1": 0.0,
+          "4": 0.0,
+          "10": 0.1
+        },
+        "recall": {
+          "1": 0.0,
+          "4": 0.0,
+          "10": 1.0
+        },
+        "ndcg": {
+          "1": 0.0,
+          "4": 0.0,
+          "10": 0.2890648263178879
+        },
+        "rr": 0.1
+      }
+    },
+    {
+      "id": "pibdp-1",
+      "document": "dpdp_rules_2025_pib_explainer",
+      "gold_docs": [
+        "dpdp_rules_2025_pib_explainer"
+      ],
+      "evidence_all_covered": true,
+      "question": "How long is the phased-compliance period introduced by the DPDP Rules?",
+      "retrieved_docs": [
+        "dpdp_rules_2025_pib_explainer",
+        "dpdp_rules_2025_pib_explainer",
+        "dpdp_rules_2025_pib_explainer",
+        "dpdp_rules_2025_pib_explainer"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1,
+      "n_relevant_chunks": 1,
+      "first_relevant_chunk_rank": 2,
+      "ranking": {
+        "precision": {
+          "1": 0.0,
+          "4": 0.25,
+          "10": 0.1
+        },
+        "recall": {
+          "1": 0.0,
+          "4": 1.0,
+          "10": 1.0
+        },
+        "ndcg": {
+          "1": 0.0,
+          "4": 0.6309297535714575,
+          "10": 0.6309297535714575
+        },
+        "rr": 0.5
+      }
+    },
+    {
+      "id": "pibdp-4",
+      "document": "dpdp_rules_2025_pib_explainer",
+      "gold_docs": [
+        "dpdp_rules_2025_pib_explainer"
+      ],
+      "evidence_all_covered": true,
+      "question": "What kind of entity must a Consent Manager be under the Rules?",
+      "retrieved_docs": [
+        "dpdp_act_2023",
+        "dpdp_act_2023",
+        "dpdp_rules_2025_pib_explainer",
+        "dpdp_act_2023"
+      ],
+      "hit_at_1": false,
+      "hit_at_k": true,
+      "rank": 3,
+      "n_relevant_chunks": 1,
+      "first_relevant_chunk_rank": 3,
+      "ranking": {
+        "precision": {
+          "1": 0.0,
+          "4": 0.25,
+          "10": 0.1
+        },
+        "recall": {
+          "1": 0.0,
+          "4": 1.0,
+          "10": 1.0
+        },
+        "ndcg": {
+          "1": 0.0,
+          "4": 0.5,
+          "10": 0.5
+        },
+        "rr": 0.3333333333333333
+      }
+    },
+    {
+      "id": "rbikyc-3",
+      "document": "rbi_kyc_master_direction",
+      "gold_docs": [
+        "rbi_kyc_master_direction"
+      ],
+      "evidence_all_covered": true,
+      "question": "For how long must Regulated Entities keep transaction records and customer identification records?",
+      "retrieved_docs": [
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1,
+      "n_relevant_chunks": 1,
+      "first_relevant_chunk_rank": 3,
+      "ranking": {
+        "precision": {
+          "1": 0.0,
+          "4": 0.25,
+          "10": 0.1
+        },
+        "recall": {
+          "1": 0.0,
+          "4": 1.0,
+          "10": 1.0
+        },
+        "ndcg": {
+          "1": 0.0,
+          "4": 0.5,
+          "10": 0.5
+        },
+        "rr": 0.3333333333333333
+      }
+    },
+    {
+      "id": "rbikyc-4",
+      "document": "rbi_kyc_master_direction",
+      "gold_docs": [
+        "rbi_kyc_master_direction"
+      ],
+      "evidence_all_covered": true,
+      "question": "Within how many days of starting an account-based relationship must a Regulated Entity upload the customer's KYC records to the CKYCR?",
+      "retrieved_docs": [
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1,
+      "n_relevant_chunks": 1,
+      "first_relevant_chunk_rank": 1,
+      "ranking": {
+        "precision": {
+          "1": 1.0,
+          "4": 0.25,
+          "10": 0.1
+        },
+        "recall": {
+          "1": 1.0,
+          "4": 1.0,
+          "10": 1.0
+        },
+        "ndcg": {
+          "1": 1.0,
+          "4": 1.0,
+          "10": 1.0
+        },
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "rbikyc-7",
+      "document": "rbi_kyc_master_direction",
+      "gold_docs": [
+        "rbi_kyc_master_direction"
+      ],
+      "evidence_all_covered": true,
+      "question": "What limit applies to the aggregate balance of all deposit accounts of a customer whose account was opened by Aadhaar OTP-based e-KYC in non-face-to-face mode, and what happens if it is exceeded?",
+      "retrieved_docs": [
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction",
+        "rbi_kyc_master_direction"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1,
+      "n_relevant_chunks": 1,
+      "first_relevant_chunk_rank": 1,
+      "ranking": {
+        "precision": {
+          "1": 1.0,
+          "4": 0.25,
+          "10": 0.1
+        },
+        "recall": {
+          "1": 1.0,
+          "4": 1.0,
+          "10": 1.0
+        },
+        "ndcg": {
+          "1": 1.0,
+          "4": 1.0,
+          "10": 1.0
+        },
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "xdoc-2",
+      "document": "dpdp_act_2023",
+      "gold_docs": [
+        "dpdp_act_2023",
+        "dpdp_rules_2025_pib_explainer"
+      ],
+      "evidence_all_covered": true,
+      "question": "How many members will the Data Protection Board have, and what does the Act itself say about the Board's size?",
+      "retrieved_docs": [
+        "dpdp_act_2023",
+        "dpdp_rules_2025_pib_explainer",
+        "dpdp_rules_2025_pib_explainer",
+        "dpdp_act_2023"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "rank": 1,
+      "n_relevant_chunks": 2,
+      "first_relevant_chunk_rank": 3,
+      "ranking": {
+        "precision": {
+          "1": 0.0,
+          "4": 0.5,
+          "10": 0.2
+        },
+        "recall": {
+          "1": 0.0,
+          "4": 1.0,
+          "10": 1.0
+        },
+        "ndcg": {
+          "1": 0.0,
+          "4": 0.5706417189553201,
+          "10": 0.5706417189553201
+        },
+        "rr": 0.3333333333333333
+      }
+    }
+  ],
+  "answer_results": []
+}

@@ -20,9 +20,15 @@ measured:
 Comparing this against evaluate.py's oracle-mode numbers shows how much quality is lost,
 if any, by not being told which document holds the answer.
 
+Ranking metrics (precision@k, recall@k, MRR, nDCG@k): a chunk is *relevant* to a question if it
+contains one of the question's verbatim evidence quotes whole (see gold.relevant_chunk_indices),
+and every question is ranked to depth max(KS). `--retrieval-only` runs just the retrieval half —
+no LLM calls, no API key, no credits — which is the fast loop for tuning the retriever.
+
 Usage:
     export SARVAM_API_KEY=<your key>
-    python evaluate_retrieval.py
+    python evaluate_retrieval.py                     # retrieval + end-to-end answers (uses credits)
+    python evaluate_retrieval.py --retrieval-only    # retrieval metrics only (free)
 """
 
 import argparse
@@ -32,10 +38,11 @@ import sys
 from pathlib import Path
 
 import gold
+import ir_metrics
 import qa_script
 import retrieval
 from evaluate import judge_correctness, judge_faithfulness
-from stats import fmt_rate
+from stats import fmt_mean, fmt_rate, mean_ci
 
 ROOT = Path(__file__).parent
 
@@ -44,23 +51,31 @@ def _suffix(lang: str) -> str:
     return "" if lang == "en" else f"_{lang}"
 
 
-def results_path(split: str, lang: str = "en") -> Path:
-    return ROOT / f"retrieval_eval_results_{split}{_suffix(lang)}.json"
+def results_path(split: str, lang: str = "en", retrieval_only: bool = False) -> Path:
+    name = "retrieval_metrics" if retrieval_only else "retrieval_eval_results"
+    return ROOT / f"{name}_{split}{_suffix(lang)}.json"
 
 
-def report_path(split: str, lang: str = "en") -> Path:
-    return ROOT / f"retrieval_eval_report_{split}{_suffix(lang)}.md"
+def report_path(split: str, lang: str = "en", retrieval_only: bool = False) -> Path:
+    name = "retrieval_metrics" if retrieval_only else "retrieval_eval_report"
+    return ROOT / f"{name}_{split}{_suffix(lang)}.md"
 
 
 TOP_K = 4
+KS = (1, 4, 10)   # cutoffs for precision/recall/nDCG; the ranking is retrieved to depth max(KS)
 
 
-def evaluate_hit_rate(gold_set: list, chunks: list, embeddings, top_k: int = TOP_K) -> list:
+def evaluate_hit_rate(gold_set: list, chunks: list, embeddings, top_k: int = TOP_K, ks: tuple = KS) -> list:
+    depth = max(max(ks), top_k)
+    chunk_docs = [c.doc for c in chunks]
+    normalized = [gold._normalize(c.text) for c in chunks]      # once per run, not once per question
+    position = {id(c): i for i, c in enumerate(chunks)}
     results = []
     for item in gold_set:
         if item.get("type") == "absent":
             continue  # no document holds the answer, so "did it retrieve the source" is undefined
-        retrieved = retrieval.retrieve(item["question"], chunks, embeddings, top_k=top_k)
+        ranked = retrieval.retrieve(item["question"], chunks, embeddings, top_k=depth)
+        retrieved = ranked[:top_k]
         retrieved_docs = [chunk.doc for chunk, _score in retrieved]
         # A cross-document question has several source documents; hit@k then requires ALL of
         # them to be retrieved, while hit@1 only asks that the top result is one of them.
@@ -68,6 +83,8 @@ def evaluate_hit_rate(gold_set: list, chunks: list, embeddings, top_k: int = TOP
         ranks = [i + 1 for i, d in enumerate(retrieved_docs) if d in gold_docs]
         rank = ranks[0] if ranks else None
         covered, total_ev = gold.evidence_covered(item.get("evidence", []), [c.text for c, _ in retrieved])
+        relevant = gold.relevant_chunk_indices(item.get("evidence", []), chunk_docs, normalized)
+        rels = [int(position[id(c)] in relevant) for c, _ in ranked]
         results.append({
             "id": item["id"],
             "document": item["document"],
@@ -78,6 +95,9 @@ def evaluate_hit_rate(gold_set: list, chunks: list, embeddings, top_k: int = TOP
             "hit_at_1": rank == 1,
             "hit_at_k": gold_docs.issubset(set(retrieved_docs)),
             "rank": rank,
+            "n_relevant_chunks": len(relevant),
+            "first_relevant_chunk_rank": rels.index(1) + 1 if 1 in rels else None,
+            "ranking": ir_metrics.rank_metrics(rels, len(relevant), ks),
         })
     return results
 
@@ -117,7 +137,26 @@ def evaluate_corpus_answers(gold_set: list, model: str, judge_model: str, api_ke
     return results
 
 
-def summarize(hit_results: list, answer_results: list) -> dict:
+def summarize_ranking(hit_results: list, ks: tuple) -> dict:
+    """Average the per-question ranking metrics (with bootstrap CIs). Questions with no relevant chunk
+    (their evidence quote is not contained whole in any chunk) have no defined recall/nDCG: they are
+    left out of these averages and listed, so the denominator is never hidden."""
+    scored = [r for r in hit_results if r.get("ranking")]
+    pick = lambda name, k=None: [r["ranking"][name][k] if k else r["ranking"][name] for r in scored]
+    return {
+        "ks": list(ks),
+        "n_scored": len(scored),
+        "unretrievable_ids": [r["id"] for r in hit_results if not r.get("ranking")],
+        "precision": {str(k): mean_ci(pick("precision", str(k))) for k in ks},
+        "recall": {str(k): mean_ci(pick("recall", str(k))) for k in ks},
+        "ndcg": {str(k): mean_ci(pick("ndcg", str(k))) for k in ks},
+        "mrr": mean_ci(pick("rr")),
+        # the best precision@k any retriever could reach, given how few chunks hold each answer
+        "precision_ceiling": {str(k): sum(min(r["n_relevant_chunks"], k) / k for r in scored) / len(scored) if scored else 0 for k in ks},
+    }
+
+
+def summarize(hit_results: list, answer_results: list, top_k: int = TOP_K, ks: tuple = KS) -> dict:
     n = len(hit_results)
     hit_at_1 = sum(1 for r in hit_results if r["hit_at_1"])
     hit_at_k = sum(1 for r in hit_results if r["hit_at_k"])
@@ -133,7 +172,9 @@ def summarize(hit_results: list, answer_results: list) -> dict:
         "hit_at_k": hit_at_k,
         "hit_at_k_rate": hit_at_k / n if n else 0,
         "evidence_hit_at_k": sum(1 for r in hit_results if r.get("evidence_all_covered")),
-        "top_k": TOP_K,
+        "top_k": top_k,
+        "answers_run": bool(answer_results),
+        "ranking": summarize_ranking(hit_results, ks),
         "errored": len(answer_results) - len(scored),
         "correct": correct,
         "accuracy": correct / len(scored) if scored else 0,
@@ -149,8 +190,30 @@ def write_report(hit_results: list, answer_results: list, summary: dict, path: P
     lines.append(f"- Retrieval hit@1: {fmt_rate(summary['hit_at_1'], n_hit)} — top retrieved chunk was from the correct document")
     lines.append(f"- Retrieval hit@{summary['top_k']}: {fmt_rate(summary['hit_at_k'], n_hit)} — correct document anywhere in top-{summary['top_k']}")
     lines.append(f"- Evidence hit@{summary['top_k']}: {fmt_rate(summary['evidence_hit_at_k'], n_hit)} — retrieved chunks contain *every* verbatim evidence quote (the strict test; document hit@k can look perfect while this is not)")
-    lines.append(f"- Corpus-mode (retrieval + generation) correctness: {fmt_rate(summary['correct'], n_ans)} — compare to evaluate.py's oracle mode")
-    lines.append(f"- Corpus-mode faithfulness: {fmt_rate(summary['faithful'], n_ans)} — grounded in what was actually retrieved")
+    if summary["answers_run"]:
+        lines.append(f"- Corpus-mode (retrieval + generation) correctness: {fmt_rate(summary['correct'], n_ans)} — compare to evaluate.py's oracle mode")
+        lines.append(f"- Corpus-mode faithfulness: {fmt_rate(summary['faithful'], n_ans)} — grounded in what was actually retrieved")
+    else:
+        lines.append("- Retrieval only: no answers were generated or judged.")
+    lines.append("")
+
+    rk = summary["ranking"]
+    ks = rk["ks"]
+    lines.append("## Ranking metrics")
+    lines.append(f"Chunk-level, binary relevance: a chunk is relevant if it contains one of the question's verbatim evidence quotes whole. "
+                 f"Averaged over {rk['n_scored']} of {n_hit} questions with evidence; 95% CIs are bootstrap intervals over questions.")
+    if rk["unretrievable_ids"]:
+        lines.append(f"{len(rk['unretrievable_ids'])} question(s) are left out because their evidence quote is not contained whole in any chunk "
+                     f"(split by a chunk boundary, so no retriever could surface it): {', '.join(f'`{i}`' for i in rk['unretrievable_ids'])}.")
+    lines.append("")
+    lines.append("| Metric | " + " | ".join(f"@{k}" for k in ks) + " |")
+    lines.append("|---|" + "---|" * len(ks))
+    for label, key in (("Precision", "precision"), ("Recall", "recall"), ("nDCG", "ndcg")):
+        lines.append(f"| {label} | " + " | ".join(fmt_mean(rk[key][str(k)]) for k in ks) + " |")
+    lines.append("")
+    lines.append(f"- **MRR@{max(ks)}:** {fmt_mean(rk['mrr'])} — mean of 1/rank of the first relevant chunk (0 if it is not in the top {max(ks)}).")
+    lines.append("- Precision ceiling given how many chunks hold each answer: " + ", ".join(f"@{k} {rk['precision_ceiling'][str(k)]:.2f}" for k in ks)
+                 + ". Most questions have one or two relevant chunks, so precision at larger k is low by construction, not a retrieval failure.")
     lines.append("")
 
     misses = [r for r in hit_results if not r["hit_at_k"]]
@@ -161,13 +224,14 @@ def write_report(hit_results: list, answer_results: list, summary: dict, path: P
         lines.append(f"- `{r['id']}` ({r['document']}): retrieved {r['retrieved_docs']} instead")
     lines.append("")
 
-    lines.append("## Corpus-mode answers not judged both correct and faithful")
     flagged = [
         r for r in answer_results
         if "error" in r or r.get("correctness_verdict") != "correct" or r.get("faithful") is not True
     ]
-    if not flagged:
-        lines.append("None.")
+    if summary["answers_run"]:
+        lines.append("## Corpus-mode answers not judged both correct and faithful")
+        if not flagged:
+            lines.append("None.")
     for r in flagged:
         lines.append(f"### {r['id']} ({r['document']})")
         lines.append(f"**Q:** {r['question']}")
@@ -194,11 +258,13 @@ def main():
     parser.add_argument("--verified-only", action="store_true", help="only human-verified reference answers")
     parser.add_argument("--lang", choices=["en", "hi"], default="en", help="question language (hi = condition 1: Hindi question, English documents)")
     parser.add_argument("--paired-hi", action="store_true", help="(with --lang en) only questions that also have a Hindi translation")
+    parser.add_argument("--retrieval-only", action="store_true",
+                        help="only the retrieval metrics: no LLM calls, no API key needed, writes retrieval_metrics_*.json/.md")
     args = parser.parse_args()
 
     api_key = os.environ.get("SARVAM_API_KEY")
-    if not api_key:
-        sys.exit("Set SARVAM_API_KEY in your environment.")
+    if not api_key and not args.retrieval_only:
+        sys.exit("Set SARVAM_API_KEY in your environment (or pass --retrieval-only).")
 
     gold_set = gold.load_gold(split=args.split, verified_only=args.verified_only, lang=args.lang)
     if args.paired_hi:
@@ -212,10 +278,11 @@ def main():
 
     chunks, embeddings = retrieval.build_index()
     hit_results = evaluate_hit_rate(gold_set, chunks, embeddings, top_k=args.top_k)
-    answer_results = evaluate_corpus_answers(gold_set, args.model, args.judge_model, api_key, top_k=args.top_k)
-    summary = summarize(hit_results, answer_results)
+    answer_results = [] if args.retrieval_only else evaluate_corpus_answers(gold_set, args.model, args.judge_model, api_key, top_k=args.top_k)
+    summary = summarize(hit_results, answer_results, top_k=args.top_k)
 
-    out, rep_path = results_path(args.split, args.lang), report_path(args.split, args.lang)
+    out = results_path(args.split, args.lang, args.retrieval_only)
+    rep_path = report_path(args.split, args.lang, args.retrieval_only)
     out.write_text(json.dumps(
         {"split": args.split, "lang": args.lang, "usage": dict(qa_script.USAGE), "summary": summary, "hit_results": hit_results, "answer_results": answer_results},
         indent=2, ensure_ascii=False,
@@ -226,8 +293,14 @@ def main():
     print(f"\n[{args.split}] Retrieval hit@1: {fmt_rate(summary['hit_at_1'], summary['total'])}")
     print(f"[{args.split}] Retrieval hit@{args.top_k}: {fmt_rate(summary['hit_at_k'], summary['total'])}")
     print(f"[{args.split}] Evidence  hit@{args.top_k}: {fmt_rate(summary['evidence_hit_at_k'], summary['total'])}")
-    print(f"[{args.split}] Corpus-mode correctness:  {fmt_rate(summary['correct'], n_ans)}")
-    print(f"[{args.split}] Corpus-mode faithfulness: {fmt_rate(summary['faithful'], n_ans)}")
+    rk = summary["ranking"]
+    print(f"[{args.split}] Ranking metrics over {rk['n_scored']} questions ({len(rk['unretrievable_ids'])} unretrievable by chunking):")
+    for label, key in (("Precision", "precision"), ("Recall", "recall"), ("nDCG", "ndcg")):
+        print(f"    {label:<9}" + "   ".join(f"@{k}: {rk[key][str(k)][0]:.3f}" for k in rk["ks"]))
+    print(f"    MRR@{max(rk['ks'])}:  {rk['mrr'][0]:.3f}")
+    if summary["answers_run"]:
+        print(f"[{args.split}] Corpus-mode correctness:  {fmt_rate(summary['correct'], n_ans)}")
+        print(f"[{args.split}] Corpus-mode faithfulness: {fmt_rate(summary['faithful'], n_ans)}")
     print(f"API usage: {qa_script.USAGE['calls']} calls, {qa_script.USAGE['prompt_tokens']:,} prompt + {qa_script.USAGE['completion_tokens']:,} completion tokens")
     print(f"Full results: {out.name}")
     print(f"Report: {rep_path.name}")

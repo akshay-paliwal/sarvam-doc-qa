@@ -136,6 +136,19 @@ def evidence_covered(evidence: list, chunk_texts: list) -> tuple:
     return covered, len(evidence)
 
 
+def relevant_chunk_indices(evidence: list, chunk_docs: list, normalized_chunks: list) -> set:
+    """Indices of the chunks that are relevant to a question: those that contain at least one of its
+    evidence quotes whole, and come from that quote's document. `normalized_chunks` are chunk texts
+    already passed through _normalize (do that once per run, not once per question). Relevance is
+    defined by the quote text, not by chunk ids, so it stays comparable when the chunker changes.
+    A quote split across two chunks is contained whole in neither, so it makes no chunk relevant."""
+    quotes = [(ev.get("document"), _normalize(ev["quote"])) for ev in evidence]
+    return {
+        i for i, (doc, text) in enumerate(zip(chunk_docs, normalized_chunks))
+        if any(doc == d and q in text for d, q in quotes)
+    }
+
+
 def assign_splits(items: list) -> int:
     """Give every question without a split a dev/test label, stratified by (document, type)
     so neither split is missing a document or question type. Existing assignments are never

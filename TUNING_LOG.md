@@ -151,3 +151,30 @@ verdict (pmayg-12, -17, -18). Generation (temperature 0.2) and the LLM judge are
 stochastic, so a single run on ~15 questions cannot resolve differences smaller than about ±3
 questions. Before drawing conclusions from a before/after comparison, repeat runs and compare
 per-question flip rates; do not rely on the headline percentage.
+
+## 2026-12-21 — Retrieval baseline with standard ranking metrics (dense, e5-small, dev)
+
+**Trigger:** document-level hit@k is ~100% and hides weak chunk-level retrieval, and it can't show
+*ranking* quality, which hybrid search and reranking are meant to improve. Added precision@k,
+recall@k, MRR and nDCG@k (chunk-level; a chunk is relevant if it contains an evidence quote whole)
+and `evaluate_retrieval.py --retrieval-only` (no LLM, no credits, deterministic).
+
+**Baseline** — `multilingual-e5-small`, dense cosine only, 24 dev questions with evidence,
+current chunker, `python evaluate_retrieval.py --retrieval-only`:
+
+| | @1 | @4 | @10 |
+|---|---|---|---|
+| Precision | 0.375 | 0.229 (ceiling 0.32) | 0.117 (ceiling 0.13) |
+| Recall | 0.333 | 0.729 | 0.875 |
+| nDCG | 0.375 | 0.572 | 0.626 |
+
+MRR@10 = 0.539 (95% CI 0.38–0.69). Document hit@1 83%, document hit@4 100%, evidence hit@4 71%
+(17/24). The first relevant chunk is ranked 1st for 9 questions, 2nd–3rd for 9, 5th–10th for 3,
+and outside the top 10 for 3. Document hit@4 = 100% while chunk-level P@1 = 0.375: the right
+*document* is always found, the right *chunk* is often not first.
+
+**Notes:** n = 24, so CIs are wide; compare configurations on the same questions. Retrieval is
+deterministic, so differences between runs are exact — the uncertainty is which questions were
+drawn, not run-to-run noise. Correction to an earlier note: "40–60% chunk-level" came from the
+15-question Hindi-paired subset (English 9/15, Hindi 6/15); on all 24 dev questions English is
+71%. The test split was not used.

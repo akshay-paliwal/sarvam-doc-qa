@@ -98,7 +98,8 @@ edge_cases.json        12 adversarial questions (off-topic, wrong-doc, absent-de
 
 evaluate.py            Gold-set scoring: correctness + faithfulness, LLM-as-judge
 test_hallucination.py  Adversarial edge-case testing: hallucination + refusal behavior
-evaluate_retrieval.py  Retrieval hit-rate + end-to-end corpus-mode quality
+evaluate_retrieval.py  Retrieval metrics (hit@k, precision/recall/MRR/nDCG) + end-to-end corpus-mode quality
+ir_metrics.py          Precision@k, recall@k, MRR, nDCG@k for binary relevance
 judge_reliability.py   Cross-model judge agreement check
 
 SUMMARY.md             Full write-up: baseline, approach, metrics, findings, next steps
@@ -177,6 +178,7 @@ python evaluate.py                   # gold-set correctness + faithfulness (dev 
 python evaluate.py --split test      # held-out split, for reportable numbers
 python test_hallucination.py         # adversarial hallucination + refusal testing
 python evaluate_retrieval.py         # retrieval hit-rate + corpus-mode end-to-end quality
+python evaluate_retrieval.py --retrieval-only   # just the retrieval metrics (precision/recall/MRR/nDCG@k, hit@k): no API key, no credits
 python judge_reliability.py          # cross-model judge agreement (reads eval_results_dev.json)
 python -m pytest tests               # offline tests for the gold-set tooling and statistics
 ```

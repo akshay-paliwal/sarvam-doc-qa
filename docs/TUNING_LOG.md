@@ -200,3 +200,39 @@ Commands now run from the repo root as modules, e.g. `python -m evals.evaluate_r
 --retrieval-only`; `python app.py` is unchanged. Removed as superseded (still in git history): the
 original unsplit 30-question reports (`eval_*`, `retrieval_eval_*`) and the September
 judge-reliability report.
+
+## 2026-12-21 — Remove the example refusal sentence from the corpus prompt (second prompt leak)
+
+**Trigger:** in the web UI, a correct answer to "Which scheme provides free LPG connections, and to
+whom?" ended with "That is not covered by what was retrieved." Re-asked 8 times with identical
+retrieval (3 Ujjwala chunks, 2 irrelevant PMAY-G chunks): 3/8 answers ended with that exact
+sentence after a complete, correct answer. The sentence is the example refusal that
+`CORPUS_SYSTEM_PROMPT` gave in parentheses — the same mechanism as the "PM-KISAN provides..." leak.
+Corroboration in stored results: every one of the 12 edge-case answers opens with the oracle
+prompt's example ("That's not covered in this document."), word for word.
+
+**Experiment** (dev split, corpus mode, top-4, 26 questions x 3 samples per variant, correctness
+judged by the same judge as the evals; ~470 calls, about Rs 4.5):
+
+| Variant | Correct (answerable, n=69) | Exact sentence among correct answers | Absent questions refused (6) |
+|---|---|---|---|
+| A: current prompt | 52 (75%) | 3/52 (6%) | 6/6 |
+| B: example sentence removed | 53 (77%) | 0/53 | 6/6 |
+| C: B + "answer every part; never add a general missing-information statement" | 50 (72%) | 0/50 | 6/6 |
+
+**Decision:** B. The instruction in C added nothing over B and was slightly worse on correctness
+(questions with at least 2 of 3 samples correct: A 18/23, B 18/23, C 16/23, within noise). After the
+change the screenshot question gave 0/8 stray sentences (was 3/8), and an off-topic question
+("capital of France") is still refused ("The excerpts do not contain the answer.").
+
+**Caveats:** the effect on dev is suggestive, not conclusive (3/52 vs 0/53, Fisher p = 0.12, and all
+three hits come from two questions, pmay-4 and xdoc-2, so the three samples per question are not
+independent). The 3/8 -> 0/8 check is on the case that prompted the change. Some appended sentences were
+arguably useful hedges (xdoc-2: the Act's text does not fix the number of Board members); without the
+template the model words such hedges itself ("The Act does not specify a fixed number of members...").
+Corpus-mode scores from before this entry are not strictly comparable.
+
+**Not changed (same pattern, untested):** `SYSTEM_PROMPT` (oracle mode) and `EXCERPT_SYSTEM_PROMPT`
+(web UI, long uploaded documents) still carry their example refusal sentences. In oracle mode the three
+dev answers containing it were all correct refusals, so there is no evidence of stray use there yet.
+Test the same way before changing them.

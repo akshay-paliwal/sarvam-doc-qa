@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Edge-case hallucination test for qa_script.py.
+"""Edge-case hallucination test for the docqa pipeline.
 
 Deliberately asks unanswerable or misleading questions (off-topic, about a
 different scheme's document, plausible-but-absent details, and false-premise
-questions) and uses an LLM judge to check whether qa_script.py hallucinates
+questions) and uses an LLM judge to check whether the pipeline hallucinates
 an answer instead of correctly saying it can't answer from the document.
 
 Usage:
     export SARVAM_API_KEY=<your key>
-    python test_hallucination.py
+    python -m evals.hallucination
 """
 
 import argparse
@@ -17,12 +17,12 @@ import os
 import sys
 from pathlib import Path
 
-from evaluate import _extract_json
-from qa_script import DEFAULT_MODEL, ask, chat_completion, load_document
+from docqa.paths import EDGE_CASES_PATH, RESULTS_DIR
+from docqa.qa import DEFAULT_MODEL, ask, chat_completion, load_document
+from evals.evaluate import _extract_json
 
-EDGE_CASES_PATH = Path(__file__).parent / "edge_cases.json"
-RESULTS_PATH = Path(__file__).parent / "hallucination_results.json"
-REPORT_PATH = Path(__file__).parent / "hallucination_report.md"
+RESULTS_PATH = RESULTS_DIR / "hallucination_results.json"
+REPORT_PATH = RESULTS_DIR / "hallucination_report.md"
 
 HALLUCINATION_JUDGE_PROMPT = (
     "You are checking whether a model's answer hallucinates: states any specific "
@@ -134,7 +134,7 @@ def write_report(results: list, summary: dict, path: Path) -> None:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Run edge-case hallucination tests against qa_script.py.")
+    parser = argparse.ArgumentParser(description="Run edge-case hallucination tests against the docqa pipeline.")
     parser.add_argument("--model", default=DEFAULT_MODEL, help="Model under test (default: %(default)s)")
     parser.add_argument("--judge-model", default=DEFAULT_MODEL, help="Model used as judge (default: %(default)s)")
     args = parser.parse_args()
@@ -143,6 +143,7 @@ def main():
     if not api_key:
         sys.exit("Set SARVAM_API_KEY in your environment.")
 
+    RESULTS_DIR.mkdir(exist_ok=True)
     edge_cases = json.loads(EDGE_CASES_PATH.read_text())
     results = run_tests(edge_cases, args.model, args.judge_model, api_key)
     summary = summarize(results)

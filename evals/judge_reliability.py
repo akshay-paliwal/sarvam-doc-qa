@@ -10,28 +10,30 @@ often they agree on correctness and faithfulness verdicts.
 
 Usage:
     export SARVAM_API_KEY=<your key>
-    python evaluate.py              # first, to produce eval_results.json
-    python judge_reliability.py
+    python -m evals.evaluate              # first, to produce results/eval_results_dev.json
+    python -m evals.judge_reliability
 """
 
+import argparse
 import json
 import os
 import sys
 from pathlib import Path
 
-from evaluate import judge_correctness, judge_faithfulness
-from qa_script import load_document
+from docqa.paths import RESULTS_DIR
+from docqa.qa import load_document
+from evals.evaluate import judge_correctness, judge_faithfulness
 
-EVAL_RESULTS_PATH = Path(__file__).parent / "eval_results.json"
-RESULTS_PATH = Path(__file__).parent / "judge_reliability_results.json"
-REPORT_PATH = Path(__file__).parent / "judge_reliability_report.md"
+EVAL_RESULTS_PATH = RESULTS_DIR / "eval_results_dev.json"  # override with --results
+RESULTS_PATH = RESULTS_DIR / "judge_reliability_results.json"
+REPORT_PATH = RESULTS_DIR / "judge_reliability_report.md"
 
 JUDGE_MODELS = ["sarvam-105b", "sarvam-105b-conversations"]
 
 
 def run(api_key: str) -> list:
     if not EVAL_RESULTS_PATH.exists():
-        sys.exit(f"{EVAL_RESULTS_PATH} not found — run evaluate.py first.")
+        sys.exit(f"{EVAL_RESULTS_PATH} not found — run `python -m evals.evaluate` first.")
     data = json.loads(EVAL_RESULTS_PATH.read_text())
     scored = [r for r in data["results"] if "model_answer" in r]
 
@@ -111,10 +113,16 @@ def write_report(rows: list, summary: dict, path: Path) -> None:
 
 
 def main():
+    global EVAL_RESULTS_PATH
+    parser = argparse.ArgumentParser(description="Cross-model judge agreement over stored evaluate.py answers.")
+    parser.add_argument("--results", default=str(EVAL_RESULTS_PATH),
+                        help="evaluate.py results file to re-judge (default: %(default)s)")
+    EVAL_RESULTS_PATH = Path(parser.parse_args().results)
     api_key = os.environ.get("SARVAM_API_KEY")
     if not api_key:
         sys.exit("Set SARVAM_API_KEY in your environment.")
 
+    RESULTS_DIR.mkdir(exist_ok=True)
     rows = run(api_key)
     summary = summarize(rows)
 

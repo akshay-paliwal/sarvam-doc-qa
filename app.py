@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Minimal Flask web UI for qa_script.py — upload any text and ask questions about it.
+"""Minimal Flask web UI for the docqa pipeline — ask questions about the built-in corpus, or about
+a document you upload or paste.
+
+Two modes, chosen per question by whether the request carries a document:
+  * no document  -> corpus mode: retrieve across every document in documents/ (the same index
+                    and retrieval as `python -m docqa.qa --corpus`) and answer from the top-k chunks,
+                    each labelled with its source document.
+  * document     -> answer from that document only; the built-in corpus is not consulted.
 
 There's no server-side *conversation* state: the client resends the full document, and the
 running conversation history, with every question, so the backend stays a stateless /ask
@@ -10,9 +17,9 @@ restart, so it never changes what the endpoint returns, only how fast.
 
 Documents at or under RETRIEVAL_THRESHOLD_CHARS are still handled the original way (the
 whole document as context, single system_prompt). Longer documents automatically switch to
-retrieval mode: chunked (by qa_script/retrieval.py's structure-aware chunker), embedded
+retrieval mode: chunked (by docqa/retrieval.py's structure-aware chunker), embedded
 locally, and only the top-k most relevant chunks for each specific question are sent as
-context — the same real retrieval qa_script.py's --corpus mode uses, but scoped to one
+context — the same real retrieval `docqa.qa --corpus` uses, but scoped to one
 ad-hoc uploaded document instead of the fixed documents/ corpus. The retrieved chunks (and
 their similarity scores) are returned alongside the answer so the UI can show exactly what
 the model was given.
@@ -26,14 +33,16 @@ Then open http://127.0.0.1:5000
 import hashlib
 import os
 import sys
+import threading
 from collections import OrderedDict
 from pathlib import Path
 
 from flask import Flask, jsonify, render_template, request
 from pypdf import PdfReader
 
-import retrieval
-from qa_script import DEFAULT_MODEL, EXCERPT_SYSTEM_PROMPT, SYSTEM_PROMPT, chat_completion
+from docqa import retrieval
+from docqa.qa import (CORPUS_SYSTEM_PROMPT, DEFAULT_MODEL, EXCERPT_SYSTEM_PROMPT, SYSTEM_PROMPT,
+                       chat_completion, corpus_excerpts)
 
 
 def _load_dotenv(path: Path) -> None:
@@ -70,7 +79,7 @@ def _get_chunks_and_embeddings(document: str):
 
     chunk_texts = retrieval.chunk_document(document)
     chunks = [retrieval.Chunk(doc="uploaded", text=t) for t in chunk_texts]
-    embeddings = retrieval.get_model().encode([c.text for c in chunks], normalize_embeddings=True)
+    embeddings = retrieval.embed_passages([c.text for c in chunks])
 
     _chunk_cache[key] = (chunks, embeddings)
     _chunk_cache.move_to_end(key)
@@ -79,9 +88,30 @@ def _get_chunks_and_embeddings(document: str):
     return chunks, embeddings
 
 
+def warm_corpus_index() -> None:
+    """Load (or build) the corpus index so the first question doesn't pay for it."""
+    chunks, _ = retrieval.build_index()
+    print(f"Corpus index ready: {len(chunks)} chunks.", file=sys.stderr)
+
+
+def _retrieval_info(retrieved: list, total_chunks: int, top_k: int) -> dict:
+    return {
+        "total_chunks": total_chunks,
+        "top_k": top_k,
+        "chunks": [{"doc": chunk.doc, "text": chunk.text, "score": round(float(score), 3)} for chunk, score in retrieved],
+    }
+
+
 @app.get("/")
 def index():
     return render_template("index.html")
+
+
+@app.get("/corpus")
+def corpus_info():
+    """The documents corpus-mode questions are answered from (read from disk; builds no index)."""
+    docs = [{"name": p.stem, "chars": len(p.read_text())} for p in sorted(retrieval.DOCS_DIR.glob("*.txt"))]
+    return jsonify(documents=docs)
 
 
 @app.post("/extract")
@@ -114,8 +144,6 @@ def ask_endpoint():
     question = (data.get("question") or "").strip()
     history = data.get("history") or []
 
-    if not document:
-        return jsonify(error="No document text provided."), 400
     if not question:
         return jsonify(error="No question provided."), 400
     if len(document) > MAX_DOCUMENT_CHARS:
@@ -134,17 +162,22 @@ def ask_endpoint():
     ][-MAX_HISTORY_MESSAGES:]
 
     retrieval_info = None
-    if len(document) > RETRIEVAL_THRESHOLD_CHARS:
+    if not document:
+        # corpus mode: search every document in documents/
+        chunks, embeddings = retrieval.build_index()
+        if not len(chunks):
+            return jsonify(error="No document was provided and the built-in corpus is empty."), 400
+        top_k = min(RETRIEVAL_TOP_K, len(chunks))
+        retrieved = retrieval.retrieve(question, chunks, embeddings, top_k=top_k)
+        system_content = CORPUS_SYSTEM_PROMPT.format(excerpts=corpus_excerpts(retrieved))
+        retrieval_info = _retrieval_info(retrieved, len(chunks), top_k)
+    elif len(document) > RETRIEVAL_THRESHOLD_CHARS:
         chunks, embeddings = _get_chunks_and_embeddings(document)
         top_k = min(RETRIEVAL_TOP_K, len(chunks))
         retrieved = retrieval.retrieve(question, chunks, embeddings, top_k=top_k)
         excerpts = "\n\n".join(f"[Excerpt {i + 1}]\n{chunk.text}" for i, (chunk, _score) in enumerate(retrieved))
         system_content = EXCERPT_SYSTEM_PROMPT.format(excerpts=excerpts)
-        retrieval_info = {
-            "total_chunks": len(chunks),
-            "top_k": top_k,
-            "chunks": [{"text": chunk.text, "score": round(float(score), 3)} for chunk, score in retrieved],
-        }
+        retrieval_info = _retrieval_info(retrieved, len(chunks), top_k)
     else:
         system_content = SYSTEM_PROMPT.format(document=document)
 
@@ -162,7 +195,7 @@ def ask_endpoint():
     if answer is None:
         return jsonify(error="Empty response from model (truncated) — try rephrasing the question."), 502
 
-    response = {"answer": answer.strip()}
+    response = {"answer": answer.strip(), "source": "document" if document else "corpus"}
     if retrieval_info is not None:
         response["retrieval"] = retrieval_info
     return jsonify(**response)
@@ -171,4 +204,9 @@ def ask_endpoint():
 if __name__ == "__main__":
     if not os.environ.get("SARVAM_API_KEY"):
         sys.exit("Set SARVAM_API_KEY in your environment before starting the server.")
-    app.run(debug=True, port=5000)
+    DEBUG = True
+    # With the debug reloader the script runs twice (a watcher and the real server); only warm the
+    # index in the real server, or the embedding model would be loaded twice.
+    if not DEBUG or os.environ.get("WERKZEUG_RUN_MAIN") == "true":
+        threading.Thread(target=warm_corpus_index, daemon=True).start()
+    app.run(debug=DEBUG, port=5000)

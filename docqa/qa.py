@@ -2,7 +2,7 @@
 """RAG-style Q&A over the documents/ corpus using Sarvam AI's chat completion API.
 
 Two modes:
-  1. Single-document mode (the original, still used by evaluate.py/test_hallucination.py):
+  1. Single-document mode (the original, still used by evals/evaluate.py and evals/hallucination.py):
      the whole named document is passed as context — no retrieval needed at this scale.
   2. Corpus mode (--corpus): retrieval.py embeds and chunks every document in documents/,
      and only the top-k most relevant chunks (across all documents) are passed as context.
@@ -10,27 +10,31 @@ Two modes:
 
 Usage:
     export SARVAM_API_KEY=<your key>
-    python qa_script.py pm_kisan "How much money do farmers get per year?"
-    python qa_script.py --corpus "Which scheme provides free LPG connections?"
+    python -m docqa.qa pm_kisan "How much money do farmers get per year?"
+    python -m docqa.qa --corpus "Which scheme provides free LPG connections?"
 """
 
 import argparse
 import os
 import sys
-from pathlib import Path
 
 import requests
 
+from docqa.paths import DOCS_DIR
+
 API_URL = "https://api.sarvam.ai/v1/chat/completions"
 DEFAULT_MODEL = "sarvam-105b"
-DOCS_DIR = Path(__file__).parent / "documents"
+
+# Running tally of API usage in this process; eval scripts print and save it, because long-document
+# runs (full document in the prompt, and again in the faithfulness judge) burn credits fast.
+USAGE = {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0}
 
 SYSTEM_PROMPT = (
     "You are a knowledgeable assistant answering questions using only the document below. "
     "Read the whole document carefully before answering, and answer naturally and directly — "
     "the way you would if you had simply read and understood the material yourself. Do not "
     "preface answers with filler phrases like \"Based on the document\" or \"According to the "
-    "document\". Never use outside knowledge, and never guess. If the document does not contain "
+    "document\". Reply in the language the question is written in. Never use outside knowledge, and never guess. If the document does not contain "
     "the answer, say so plainly (for example: \"That's not covered in this document.\") — and if "
     "the question assumes something the document contradicts, briefly correct it using what the "
     "document actually says.\n\n"
@@ -43,8 +47,8 @@ CORPUS_SYSTEM_PROMPT = (
     "Read all excerpts carefully before answering. Begin your answer directly with the content "
     "itself — even when listing multiple schemes — never with a preamble sentence like \"Based "
     "on the excerpts...\" or \"According to the provided information...\". When you reference "
-    "where something comes from, name the specific scheme (for example \"PM-KISAN provides...\") "
-    "rather than referring to \"the excerpts\" or \"the document\". Never use outside knowledge, "
+    "where something comes from, name the specific scheme "
+    "rather than referring to \"the excerpts\" or \"the document\". Reply in the language the question is written in. Never use outside knowledge, "
     "and never guess. If the excerpts do not contain the answer, say so plainly (for example: "
     "\"That is not covered by what was retrieved.\") — and if the question assumes something the "
     "excerpts contradict, briefly correct it using what they actually say.\n\n"
@@ -55,7 +59,7 @@ EXCERPT_SYSTEM_PROMPT = (
     "You are a knowledgeable assistant answering questions using only the excerpts below, "
     "retrieved from a longer document. Read all excerpts carefully before answering. Begin "
     "your answer directly with the content itself — never with a preamble sentence like "
-    "\"Based on the excerpts...\" or \"According to the provided information...\". Never use "
+    "\"Based on the excerpts...\" or \"According to the provided information...\". Reply in the language the question is written in. Never use "
     "outside knowledge, and never guess. If the excerpts do not contain the answer, say so "
     "plainly (for example: \"That is not covered by what was retrieved.\") — and if the "
     "question assumes something the excerpts contradict, briefly correct it using what they "
@@ -93,7 +97,12 @@ def chat_completion(
     }
     resp = requests.post(API_URL, headers=headers, json=payload, timeout=30)
     resp.raise_for_status()
-    return resp.json()
+    data = resp.json()
+    u = data.get("usage") or {}
+    USAGE["calls"] += 1
+    USAGE["prompt_tokens"] += u.get("prompt_tokens") or 0
+    USAGE["completion_tokens"] += u.get("completion_tokens") or 0
+    return data
 
 
 def ask(question: str, document: str, model: str, api_key: str) -> dict:
@@ -115,17 +124,21 @@ def ask(question: str, document: str, model: str, api_key: str) -> dict:
     return result
 
 
+def corpus_excerpts(retrieved: list) -> str:
+    """Format retrieved (Chunk, score) pairs as source-labelled excerpts for CORPUS_SYSTEM_PROMPT."""
+    return "\n\n".join(f"[Source: {chunk.doc}]\n{chunk.text}" for chunk, _score in retrieved)
+
+
 def ask_corpus(question: str, model: str, api_key: str, top_k: int = 4) -> dict:
     """Answer a question via retrieval across every document in documents/, rather than one
     named document. Returns (api_result, retrieved) so callers can inspect what was retrieved."""
-    import retrieval  # lazy: avoids loading the embedding model for single-document mode
+    from docqa import retrieval  # lazy: avoids loading the embedding model for single-document mode
 
     chunks, embeddings = retrieval.build_index()
     retrieved = retrieval.retrieve(question, chunks, embeddings, top_k=top_k)
 
-    excerpts = "\n\n".join(f"[Source: {chunk.doc}]\n{chunk.text}" for chunk, _score in retrieved)
     messages = [
-        {"role": "system", "content": CORPUS_SYSTEM_PROMPT.format(excerpts=excerpts)},
+        {"role": "system", "content": CORPUS_SYSTEM_PROMPT.format(excerpts=corpus_excerpts(retrieved))},
         {"role": "user", "content": question},
     ]
     result = chat_completion(messages, model, api_key, reasoning_effort=None)

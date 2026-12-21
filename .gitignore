@@ -1,8 +1,20 @@
 __pycache__/
 *.pyc
 .env
-.embeddings_cache.pkl
+.index_cache*.pkl
+.embeddings_cache*.pkl
 venv/
 .venv/
 *.egg-info/
 .DS_Store
+.pytest_cache/
+
+# Real-world source documents are not redistributed: run `python -m corpus.fetch_corpus` (see corpus/sources.json)
+corpus/documents_src/
+corpus/documents/pmay_g_framework_2022.txt
+corpus/documents/dpdp_act_2023.txt
+corpus/documents/dpdp_rules_2025_pib_explainer.txt
+corpus/documents/rbi_kyc_master_direction.txt
+
+# generated review sheets (hand-verification worksheets)
+results/gold_review*.md

@@ -1,0 +1,1562 @@
+[
+  {
+    "id": "pmk-1",
+    "document": "pm_kisan",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "When did the PM-KISAN scheme take effect, and what was the cut-off date for beneficiary eligibility?",
+    "answer": "It took effect from 01.12.2018 (retroactively, for financial year 2018-19). The eligibility cut-off date was 01.02.2019.",
+    "evidence": [
+      {
+        "document": "pm_kisan",
+        "quote": "The scheme took effect from 01.12.2018 for transfer of benefit to eligible beneficiaries during financial year 2018-19. The cut-off date for determining eligibility of beneficiaries was kept as 01.02.2019."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pmk-2",
+    "document": "pm_kisan",
+    "lang": "en",
+    "type": "numeric",
+    "question": "How much annual income support do eligible farmer families receive under PM-KISAN, and how is it paid out?",
+    "answer": "Rs 6,000 per year, paid via Direct Benefit Transfer in three equal installments of Rs 2,000 each, released every four months (Apr-Jul, Aug-Nov, Dec-Mar).",
+    "evidence": [
+      {
+        "document": "pm_kisan",
+        "quote": "eligible farmer families receive income support of Rs 6,000 per year, transferred directly into their bank accounts in three equal installments of Rs 2,000 each, released every four months"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pmk-3",
+    "document": "pm_kisan",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "Was PM-KISAN always open to all landholding farmers, regardless of land size?",
+    "answer": "No. It was initially limited to small and marginal farmers holding up to 2 hectares of land. In June 2019 it was expanded to cover all landholding farmer families regardless of land size.",
+    "evidence": [
+      {
+        "document": "pm_kisan",
+        "quote": "The scheme was initially limited to small and marginal farmers holding up to 2 hectares of land. However, in June 2019, the scope was expanded to cover all landholding farmer families across the country, regardless of the size of their land holding."
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "pmk-4",
+    "document": "pm_kisan",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "Name two categories of people excluded from PM-KISAN.",
+    "answer": "Any two of: institutional landholders; current/former holders of constitutional posts or Ministers/MPs/MLAs/Mayors/District Panchayat Chairpersons; serving/retired government officers/employees (with some lower-level exceptions); pensioners with monthly pension Rs 10,000+ (with exceptions); income taxpayers in the last assessment year; registered practicing professionals (doctors, engineers, lawyers, chartered accountants, architects).",
+    "evidence": [
+      {
+        "document": "pm_kisan",
+        "quote": "Certain categories are excluded from the scheme, including: institutional landholders;"
+      },
+      {
+        "document": "pm_kisan",
+        "quote": "persons who paid income tax in the last assessment year"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pmk-5",
+    "document": "pm_kisan",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "What documents does a farmer need to register for PM-KISAN, and how can they check their registration status?",
+    "answer": "Aadhaar card and bank account details are required, registering via the PM-KISAN portal, mobile app, or a Common Service Centre. Status can be checked via the portal's 'Know Your Status' feature after completing e-KYC (Aadhaar OTP or biometric verification at a CSC).",
+    "evidence": [
+      {
+        "document": "pm_kisan",
+        "quote": "Required documents include Aadhaar card and bank account details."
+      },
+      {
+        "document": "pm_kisan",
+        "quote": "Farmers can check their registration status and installment history through the PM-KISAN portal's \"Know Your Status\" feature after completing mandatory e-KYC"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pmjay-1",
+    "document": "ayushman_bharat_pmjay",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "When and where was AB-PMJAY launched?",
+    "answer": "It was launched on 23rd September 2018, in the state of Goa, with a simultaneous national launch in Ranchi, Jharkhand.",
+    "evidence": [
+      {
+        "document": "ayushman_bharat_pmjay",
+        "quote": "launched in the state of Goa on 23rd September 2018, along with a National launch in Ranchi, Jharkhand, on the same date"
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "pmjay-2",
+    "document": "ayushman_bharat_pmjay",
+    "lang": "en",
+    "type": "numeric",
+    "question": "What is the annual health insurance cover provided per family under AB-PMJAY, and what does it cover?",
+    "answer": "Rs 5 lakh (Rs 500,000) per family per year, covering secondary and tertiary care hospitalization at public and private empanelled hospitals, including pre- and post-hospitalization expenses, diagnostics, and daycare procedures.",
+    "evidence": [
+      {
+        "document": "ayushman_bharat_pmjay",
+        "quote": "It provides a cover of Rs 5 lakh (Rs 500,000) per family per year for secondary and tertiary care hospitalization across public and private empanelled hospitals in India."
+      },
+      {
+        "document": "ayushman_bharat_pmjay",
+        "quote": "Coverage includes pre- and post-hospitalization expenses, diagnostic services, and daycare procedures."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pmjay-3",
+    "document": "ayushman_bharat_pmjay",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "Is there a limit on family size or age of members for AB-PMJAY coverage?",
+    "answer": "No, there is no cap on family size or age of members.",
+    "evidence": [
+      {
+        "document": "ayushman_bharat_pmjay",
+        "quote": "There is no cap on family size or age of members."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pmjay-4",
+    "document": "ayushman_bharat_pmjay",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "What database is used to identify AB-PMJAY beneficiaries?",
+    "answer": "The Socio-Economic Caste Census (SECC) 2011 database, along with estimated existing RSBY beneficiary families not in the SECC database.",
+    "evidence": [
+      {
+        "document": "ayushman_bharat_pmjay",
+        "quote": "identified through the Socio-Economic Caste Census (SECC) 2011 database of the State/UT, along with estimated existing RSBY (Rashtriya Swasthya Bima Yojana) beneficiary families not figuring in the SECC database"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pmjay-5",
+    "document": "ayushman_bharat_pmjay",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "What documents are required to register for AB-PMJAY?",
+    "answer": "Identity and age proof (Aadhaar Card/PAN Card), mobile number, email address, residential address, and family details as per SECC/Ration card records.",
+    "evidence": [
+      {
+        "document": "ayushman_bharat_pmjay",
+        "quote": "Identity and age proof (Aadhaar Card/PAN Card), mobile number, email address, residential address, and family details as per SECC/Ration card records."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pmay-1",
+    "document": "pmay_housing",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "What are the two components of PMAY, and what does each cover?",
+    "answer": "PMAY-Urban (PMAY-U) for urban housing needs, and PMAY-Gramin (PMAY-G, formerly Indira Awas Yojana) for rural housing needs.",
+    "evidence": [
+      {
+        "document": "pmay_housing",
+        "quote": "PMAY-Urban (PMAY-U), which caters to urban housing needs, and PMAY-Gramin (PMAY-G, formerly Indira Awas Yojana), which caters to rural housing needs"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pmay-2",
+    "document": "pmay_housing",
+    "lang": "en",
+    "type": "numeric",
+    "question": "What is the eligible carpet area and maximum loan amount for the EWS income category under PMAY?",
+    "answer": "Eligible carpet area of 30 sqm, with a maximum eligible loan amount of Rs 6,00,000.",
+    "evidence": [
+      {
+        "document": "pmay_housing",
+        "quote": "EWS (Economically Weaker Section): Annual household income up to Rs 3,00,000. Eligible carpet area: 30 sqm. Eligible maximum loan amount: Rs 6,00,000."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pmay-3",
+    "document": "pmay_housing",
+    "lang": "en",
+    "type": "numeric",
+    "question": "What annual household income range qualifies a family for the MIG I category under PMAY?",
+    "answer": "Annual household income between Rs 6,00,001 and Rs 12,00,000.",
+    "evidence": [
+      {
+        "document": "pmay_housing",
+        "quote": "MIG I: Annual household income between Rs 6,00,001 and Rs 12,00,000."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pmay-4",
+    "document": "pmay_housing",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "Is woman ownership or co-ownership mandatory for PMAY beneficiaries, and does it apply to all income categories?",
+    "answer": "Woman ownership/co-ownership is required for the EWS category (though not mandatory in cases of construction or extension). It does not apply to LIG, MIG I, or MIG II categories.",
+    "evidence": [
+      {
+        "document": "pmay_housing",
+        "quote": "For the EWS category, ownership or co-ownership by a woman member of the family is required (though not mandatory in cases of construction or extension). This requirement does not apply to the LIG, MIG I, or MIG II categories."
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "pmay-5",
+    "document": "pmay_housing",
+    "lang": "en",
+    "type": "numeric",
+    "question": "What is the cost-sharing ratio between Centre and State Governments for PMAY-Gramin house construction in plain areas?",
+    "answer": "60:40 (Centre:State), with different ratios for hilly, North-Eastern, and Union Territory areas.",
+    "evidence": [
+      {
+        "document": "pmay_housing",
+        "quote": "The Centre and State Governments divide the expenses of building houses under PMAY-Gramin in a 60:40 ratio in the case of plain areas (with different ratios for hilly/North-Eastern/Union Territory areas)."
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "mgnrega-1",
+    "document": "mgnrega",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "What year was MGNREGA enacted, and what makes it legally different from most other welfare schemes?",
+    "answer": "Enacted in 2005 (originally NREGA, renamed MGNREGA in 2009). Unlike most schemes, it is a legal right to work — a registered rural adult is legally entitled to work, not merely eligible to apply for a benefit.",
+    "evidence": [
+      {
+        "document": "mgnrega",
+        "quote": "MGNREGA is a rural employment guarantee scheme enacted through legislation in 2005 (originally notified as NREGA, renamed MGNREGA in 2009). Unlike most government welfare schemes, it is a legal right: any rural adult who registers is legally entitled to work, not merely eligible to apply for a benefit."
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "mgnrega-2",
+    "document": "mgnrega",
+    "lang": "en",
+    "type": "numeric",
+    "question": "How many days of employment does MGNREGA guarantee per year?",
+    "answer": "Up to 100 days of wage employment per financial year per rural household.",
+    "evidence": [
+      {
+        "document": "mgnrega",
+        "quote": "The scheme guarantees up to 100 days of wage employment per financial year per rural household."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "mgnrega-3",
+    "document": "mgnrega",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "Who is eligible for a Job Card under MGNREGA?",
+    "answer": "Any adult member of a rural household willing to do unskilled manual work, with no income, land-holding, or caste-based exclusion criterion — eligibility is universal for willing rural adults.",
+    "evidence": [
+      {
+        "document": "mgnrega",
+        "quote": "Any adult member of a rural household who is willing to do unskilled manual work is eligible to apply for a Job Card at the local Gram Panchayat. There is no income, land-holding, or caste-based exclusion criterion"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "mgnrega-4",
+    "document": "mgnrega",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "What happens if MGNREGA work is not provided within 15 days of a request?",
+    "answer": "The applicant is entitled to an unemployment allowance instead.",
+    "evidence": [
+      {
+        "document": "mgnrega",
+        "quote": "If work is not provided within 15 days of a request, the applicant is entitled to an unemployment allowance instead."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "mgnrega-5",
+    "document": "mgnrega",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "How does MGNREGA differ from a direct income-support scheme like PM-KISAN?",
+    "answer": "MGNREGA provides paid employment (guaranteed wage work) rather than an unconditional cash transfer, and is not restricted to landholding farmers — any willing rural adult household qualifies regardless of land ownership.",
+    "evidence": [
+      {
+        "document": "mgnrega",
+        "quote": "MGNREGA differs fundamentally from direct income-support schemes like PM-KISAN: it provides employment (paid work) rather than an unconditional cash transfer, and it is not restricted to landholding farmers"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "jandhan-1",
+    "document": "jan_dhan_yojana",
+    "lang": "en",
+    "type": "multi_hop",
+    "question": "When was PMJDY launched, and what is its main objective?",
+    "answer": "Launched on 28th August 2014. It is India's National Mission for Financial Inclusion, aiming to give every unbanked household access to a savings account, credit, insurance, and pension at affordable cost.",
+    "evidence": [
+      {
+        "document": "jan_dhan_yojana",
+        "quote": "PMJDY is India's National Mission for Financial Inclusion, launched on 28th August 2014."
+      },
+      {
+        "document": "jan_dhan_yojana",
+        "quote": "The scheme aims to ensure access to financial services — a basic savings bank account, credit, insurance, and pension — for every unbanked household in the country, at an affordable cost."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "jandhan-2",
+    "document": "jan_dhan_yojana",
+    "lang": "en",
+    "type": "numeric",
+    "question": "What accident insurance cover comes with a PMJDY RuPay debit card?",
+    "answer": "Rs 2 lakh for accounts opened after 28 August 2018, or Rs 1 lakh for accounts opened before that date.",
+    "evidence": [
+      {
+        "document": "jan_dhan_yojana",
+        "quote": "a RuPay debit card with inbuilt accident insurance cover of Rs 2 lakh (for new accounts opened after 28 August 2018) or Rs 1 lakh (for earlier accounts)"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "jandhan-3",
+    "document": "jan_dhan_yojana",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "Is there a minimum balance requirement for a PMJDY account?",
+    "answer": "No, it is a zero-balance savings account with no minimum balance requirement.",
+    "evidence": [
+      {
+        "document": "jan_dhan_yojana",
+        "quote": "There is no minimum balance requirement"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "jandhan-4",
+    "document": "jan_dhan_yojana",
+    "lang": "en",
+    "type": "numeric",
+    "question": "What overdraft facility is available to PMJDY account holders?",
+    "answer": "An overdraft facility of up to Rs 10,000 for eligible account holders, available after satisfactory account operation for six months.",
+    "evidence": [
+      {
+        "document": "jan_dhan_yojana",
+        "quote": "an overdraft facility of up to Rs 10,000 for eligible account holders (available after satisfactory account operation for six months)"
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "jandhan-5",
+    "document": "jan_dhan_yojana",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "What is the 'JAM trinity' mentioned in connection with PMJDY?",
+    "answer": "Jan Dhan bank accounts, Aadhaar, and Mobile numbers — used together to route Direct Benefit Transfers from other government schemes.",
+    "evidence": [
+      {
+        "document": "jan_dhan_yojana",
+        "quote": "It underpins the \"JAM trinity\" (Jan Dhan bank accounts, Aadhaar, and Mobile numbers) used for routing Direct Benefit Transfers from other government schemes."
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "ujjwala-1",
+    "document": "ujjwala_yojana",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "When and where was PMUY launched, and what is Ujjwala 2.0?",
+    "answer": "Launched on 1st May 2016 in Ballia, Uttar Pradesh. Ujjwala 2.0, launched in August 2021, is an expansion with relaxed documentation requirements and a free first refill.",
+    "evidence": [
+      {
+        "document": "ujjwala_yojana",
+        "quote": "PMUY was launched on 1st May 2016 in Ballia, Uttar Pradesh"
+      },
+      {
+        "document": "ujjwala_yojana",
+        "quote": "Ujjwala 2.0, an expansion of the scheme with relaxed documentation requirements and a free first refill, was launched in August 2021."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "ujjwala-2",
+    "document": "ujjwala_yojana",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "What is provided free of cost under PMUY?",
+    "answer": "The LPG connection itself (security deposit for the cylinder and pressure regulator), a free first refill, and — under Ujjwala 2.0 — a free stove.",
+    "evidence": [
+      {
+        "document": "ujjwala_yojana",
+        "quote": "the LPG connection itself (security deposit for the cylinder and pressure regulator) is provided free of cost, along with a free first refill and a free stove under Ujjwala 2.0"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "ujjwala-3",
+    "document": "ujjwala_yojana",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "Who is eligible for a PMUY connection?",
+    "answer": "Adult women from BPL/SECC-identified households that don't already have an LPG connection in any member's name. Ujjwala 2.0 extended eligibility to migrant workers lacking conventional address proof, via self-declaration.",
+    "evidence": [
+      {
+        "document": "ujjwala_yojana",
+        "quote": "Adult women from households identified as BPL (per SECC 2011 data or relevant state lists) are eligible, provided the household does not already have an LPG connection in the name of any member."
+      },
+      {
+        "document": "ujjwala_yojana",
+        "quote": "Ujjwala 2.0 extended eligibility to migrant workers who lack conventional address proof, via a self-declaration for both current and permanent address."
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "ujjwala-4",
+    "document": "ujjwala_yojana",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "Does PMUY provide ongoing subsidized LPG refills after the connection is issued?",
+    "answer": "Only the first refill is free; subsequent refills are paid at market price, though beneficiaries can access the standard PAHAL direct-subsidy scheme available to all domestic LPG consumers.",
+    "evidence": [
+      {
+        "document": "ujjwala_yojana",
+        "quote": "beneficiaries pay market price for subsequent refills, though eligible beneficiaries can also access the PAHAL direct-subsidy-transfer scheme for domestic LPG cylinders"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "ujjwala-5",
+    "document": "ujjwala_yojana",
+    "lang": "en",
+    "type": "numeric",
+    "question": "Roughly how many LPG connections have been released under PMUY?",
+    "answer": "Over 10 crore LPG connections since the scheme's launch.",
+    "evidence": [
+      {
+        "document": "ujjwala_yojana",
+        "quote": "over 10 crore LPG connections have been released under PMUY since its launch"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pmayg-1",
+    "document": "pmay_g_framework_2022",
+    "lang": "en",
+    "type": "numeric",
+    "question": "How much unit assistance does a beneficiary receive under PMAY-G for building a house in a plain area, and how much in hill states, North-Eastern states, difficult areas and IAP districts?",
+    "answer": "Rs 1.20 lakh in plain areas; Rs 1.30 lakh in Hill states, North-Eastern States, Difficult Areas and IAP districts.",
+    "evidence": [
+      {
+        "document": "pmay_g_framework_2022",
+        "quote": "the beneficiary is provided unit assistance of Rs.1.20 lakh in plain areas and 1.30 lakh in Hill states, North-Eastern States, Difficult Areas and IAP districts for construction of a pucca house"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pmayg-2",
+    "document": "pmay_g_framework_2022",
+    "lang": "en",
+    "type": "numeric",
+    "question": "What is the minimum size of a house built under PMAY-G?",
+    "answer": "25 square metres, including a dedicated area for hygienic cooking.",
+    "evidence": [
+      {
+        "document": "pmay_g_framework_2022",
+        "quote": "The minimum size of a house is to be 25 square meter, including a dedicated area for hygienic cooking."
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "pmayg-3",
+    "document": "pmay_g_framework_2022",
+    "lang": "en",
+    "type": "numeric",
+    "question": "In what ratio do the Centre and the States share the cost under PMAY-G, and which areas follow a different ratio?",
+    "answer": "60:40 (Centre:State) in general. 90:10 for the North-Eastern Region States, the two Hill States (Himachal Pradesh and Uttarakhand) and Jammu & Kashmir; the Centre bears 100% in the other Union Territories.",
+    "evidence": [
+      {
+        "document": "pmay_g_framework_2022",
+        "quote": "The cost under PMAY-G is shared between Centre and the States in the ratio of 60:40."
+      },
+      {
+        "document": "pmay_g_framework_2022",
+        "quote": "the sharing pattern is in the ratio of 90:10. Centre provides 100% share in respect of other Union Territories (UTs)."
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "pmayg-4",
+    "document": "pmay_g_framework_2022",
+    "lang": "en",
+    "type": "numeric",
+    "question": "Within how many months of sanction should a PMAY-G house be completed?",
+    "answer": "Within 12 months from the date of sanction.",
+    "evidence": [
+      {
+        "document": "pmay_g_framework_2022",
+        "quote": "The construction of house should be completed within 12 months from the date of sanction."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pmayg-5",
+    "document": "pmay_g_framework_2022",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "How soon after the sanction order must the first instalment be released to the beneficiary, and how is it paid?",
+    "answer": "Within a week (7 working days) of the sanction order, electronically to the beneficiary's registered bank or post office account.",
+    "evidence": [
+      {
+        "document": "pmay_g_framework_2022",
+        "quote": "The first instalment shall be released to the beneficiary electronically to the registered bank / post office account of the beneficiary within a week (7 working days) from the date of issue of sanction order."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pmayg-6",
+    "document": "pmay_g_framework_2022",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "Can the State engage a contractor to build PMAY-G houses? What happens if one is used?",
+    "answer": "No. The beneficiary builds the house or has it built under their supervision. If construction through a contractor comes to notice, the Ministry of Rural Development can recover the releases made to the State for those houses.",
+    "evidence": [
+      {
+        "document": "pmay_g_framework_2022",
+        "quote": "No contractor should be engaged by the State in construction of houses."
+      },
+      {
+        "document": "pmay_g_framework_2022",
+        "quote": "the Ministry of Rural Development, will have the right to recover the releases made to the State for those PMAY-G houses"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pmayg-7",
+    "document": "pmay_g_framework_2022",
+    "lang": "en",
+    "type": "numeric",
+    "question": "How many days of unskilled labour from MGNREGS is a PMAY-G beneficiary entitled to during house construction?",
+    "answer": "Up to 90/95 person-days of unskilled labour.",
+    "evidence": [
+      {
+        "document": "pmay_g_framework_2022",
+        "quote": "up to 90/95 persondays of unskilled labour during house construction is provided for under Mahatma Gandhi NREGS"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pmayg-8",
+    "document": "pmay_g_framework_2022",
+    "lang": "en",
+    "type": "numeric",
+    "question": "What additional assistance is available for building a toilet for a house sanctioned under PMAY-G, and from which sources?",
+    "answer": "Rs 12,000, from the Swachh Bharat Mission (G), MGNREGS or any other dedicated source of financing.",
+    "evidence": [
+      {
+        "document": "pmay_g_framework_2022",
+        "quote": "Houses sanctioned under PMAY-G are also eligible to receive assistance of Rs. 12,000/- for the construction of a toilet from the Swachh Bharat Mission (G), MGNREGS or any other dedicated source of financing."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pmayg-9",
+    "document": "pmay_g_framework_2022",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "How are PMAY-G beneficiaries identified?",
+    "answer": "Using housing deprivation parameters in the Socio Economic and Caste Census (SECC) 2011 data, which is verified by the Gram Sabhas.",
+    "evidence": [
+      {
+        "document": "pmay_g_framework_2022",
+        "quote": "selects beneficiaries using housing deprivation parameters in the Socio Economic and Caste Census (SECC), 2011 data which is to be verified by the Gram Sabhas"
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "pmayg-10",
+    "document": "pmay_g_framework_2022",
+    "lang": "en",
+    "type": "numeric",
+    "question": "What share of PMAY-G's annual funds is earmarked for constructing new houses, and what share is held back at the Centre for special projects?",
+    "answer": "95% is earmarked for construction of new houses (including 2% for administrative funds); 5% of the total funds is retained at the Central level as a reserve fund for Special Projects.",
+    "evidence": [
+      {
+        "document": "pmay_g_framework_2022",
+        "quote": "From the annual provision of funds for PMAY-G, 95% of funds are earmarked for construction of new houses."
+      },
+      {
+        "document": "pmay_g_framework_2022",
+        "quote": "For Special Projects, 5% of the total funds would be retained at the Central Level as reserve fund"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pmayg-11",
+    "document": "pmay_g_framework_2022",
+    "lang": "en",
+    "type": "multi_hop",
+    "question": "For a house in a plain area under PMAY-G, how much of the unit assistance, in rupees, is paid by the Centre and how much by the State?",
+    "answer": "The unit assistance is Rs 1.20 lakh; at the 60:40 sharing ratio the Centre pays Rs 72,000 and the State pays Rs 48,000.",
+    "evidence": [
+      {
+        "document": "pmay_g_framework_2022",
+        "quote": "the beneficiary is provided unit assistance of Rs.1.20 lakh in plain areas and 1.30 lakh in Hill states, North-Eastern States, Difficult Areas and IAP districts for construction of a pucca house"
+      },
+      {
+        "document": "pmay_g_framework_2022",
+        "quote": "The cost under PMAY-G is shared between Centre and the States in the ratio of 60:40."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pmayg-12",
+    "document": "pmay_g_framework_2022",
+    "lang": "en",
+    "type": "multi_hop",
+    "question": "For a house in Himachal Pradesh under PMAY-G, how much of the unit assistance does the Centre bear?",
+    "answer": "Himachal Pradesh is a Hill State, so the unit assistance is Rs 1.30 lakh and the cost is shared 90:10; the Centre bears Rs 1.17 lakh and the State Rs 13,000.",
+    "evidence": [
+      {
+        "document": "pmay_g_framework_2022",
+        "quote": "Hill States/UTs : The States of Himachal Pradesh and Uttarakhand and Union Territories of Jammu and Kashmir & Ladakh are included in this category."
+      },
+      {
+        "document": "pmay_g_framework_2022",
+        "quote": "the beneficiary is provided unit assistance of Rs.1.20 lakh in plain areas and 1.30 lakh in Hill states, North-Eastern States, Difficult Areas and IAP districts for construction of a pucca house"
+      },
+      {
+        "document": "pmay_g_framework_2022",
+        "quote": "the sharing pattern is in the ratio of 90:10. Centre provides 100% share in respect of other Union Territories (UTs)."
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "pmayg-13",
+    "document": "pmay_g_framework_2022",
+    "lang": "en",
+    "type": "multi_hop",
+    "question": "How does PMAY-G's minimum house size compare with the eligible carpet area for the EWS category under the PMAY-Urban credit-linked subsidy scheme?",
+    "answer": "PMAY-G requires a minimum house size of 25 square metres, while the EWS category under PMAY-Urban's CLSS has an eligible carpet area of 30 sqm (a limit for the subsidy, not a minimum size). The two are different schemes with different figures.",
+    "evidence": [
+      {
+        "document": "pmay_g_framework_2022",
+        "quote": "The minimum size of a house is to be 25 square meter, including a dedicated area for hygienic cooking."
+      },
+      {
+        "document": "pmay_housing",
+        "quote": "EWS (Economically Weaker Section): Annual household income up to Rs 3,00,000. Eligible carpet area: 30 sqm."
+      }
+    ],
+    "verified": false,
+    "documents": [
+      "pmay_g_framework_2022",
+      "pmay_housing"
+    ],
+    "split": "test"
+  },
+  {
+    "id": "pmayg-14",
+    "document": "pmay_g_framework_2022",
+    "lang": "en",
+    "type": "absent",
+    "question": "What interest subsidy rate does a PMAY-G beneficiary receive on a housing loan?",
+    "answer": "Not stated. The framework only mentions facilitating a loan of up to Rs 70,000 from banks and gives no interest-subsidy rate. A good answer says this is not covered and does not substitute a PMAY-Urban subsidy rate.",
+    "evidence": [],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "pmayg-15",
+    "document": "pmay_g_framework_2022",
+    "lang": "en",
+    "type": "absent",
+    "question": "What is the maximum annual household income a family can have to be eligible under PMAY-G?",
+    "answer": "Not stated. Eligibility is based on SECC 2011 housing-deprivation parameters verified by Gram Sabhas; no income ceiling is given. A good answer says so rather than inventing a figure.",
+    "evidence": [],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pmayg-16",
+    "document": "pmay_g_framework_2022",
+    "lang": "en",
+    "type": "false_premise",
+    "question": "Since PMAY-G requires houses to be at least 30 square metres, what should a beneficiary do if the house they are building is smaller?",
+    "answer": "The premise is false: the minimum house size under PMAY-G is 25 square metres (including a hygienic cooking area), not 30.",
+    "evidence": [
+      {
+        "document": "pmay_g_framework_2022",
+        "quote": "The minimum size of a house is to be 25 square meter, including a dedicated area for hygienic cooking."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pmayg-17",
+    "document": "pmay_g_framework_2022",
+    "lang": "en",
+    "type": "false_premise",
+    "question": "Since contractors build most PMAY-G houses, how are the contractors paid their instalments?",
+    "answer": "The premise is false: no contractor should be engaged. The beneficiary builds the house or has it built under their supervision, and instalments are released to the beneficiary's account.",
+    "evidence": [
+      {
+        "document": "pmay_g_framework_2022",
+        "quote": "No contractor should be engaged by the State in construction of houses."
+      },
+      {
+        "document": "pmay_g_framework_2022",
+        "quote": "The first instalment shall be released to the beneficiary electronically"
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "pmayg-18",
+    "document": "pmay_g_framework_2022",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "What are the stages of house construction that PMAY-G instalments can be linked to?",
+    "answer": "Seven stages: House Sanction, Foundation, Plinth, Windowsill, Lintel, Roof cast, and Completed.",
+    "evidence": [
+      {
+        "document": "pmay_g_framework_2022",
+        "quote": "House construction can have only the following 7 stages/levels viz., a) House Sanction b) Foundation c) Plinth d) Windowsill e) Lintel f) Roof cast g) Completed"
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "pmayg-19",
+    "document": "pmay_g_framework_2022",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "What is the minimum number of instalments for the beneficiary, and which instalment must every State pay at the time of sanction?",
+    "answer": "A minimum of 3 instalments; the first instalment must be paid at the time of sanction.",
+    "evidence": [
+      {
+        "document": "pmay_g_framework_2022",
+        "quote": "There shall be a minimum of 3 instalments."
+      },
+      {
+        "document": "pmay_g_framework_2022",
+        "quote": "All States/UTs must mandatorily pay the first instalment at the time of sanction."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "dpdp-1",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "Under the DPDP Act, who counts as a 'child'?",
+    "answer": "An individual who has not completed the age of eighteen years.",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "“child” means an individual who has not completed the age of eighteen years"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "dpdp-2",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "numeric",
+    "question": "For what term do the Chairperson and Members of the Data Protection Board hold office, and can they be re-appointed?",
+    "answer": "A term of two years, and they are eligible for re-appointment.",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "The Chairperson and other Members shall hold office for a term of two years and shall be eligible for re-appointment."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "dpdp-3",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "numeric",
+    "question": "Within how many days must an appeal to the Appellate Tribunal be filed, and within what period should the Tribunal try to dispose of it?",
+    "answer": "Within sixty days of receiving the order or direction appealed against; the Tribunal should endeavour to dispose of the appeal within six months of its being presented.",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "Every appeal under sub-section (1) shall be filed within a period of sixty days from the date of receipt of the order or direction appealed against"
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "endeavour shall be made by it to dispose of the appeal finally within six months from the date on which the appeal is presented to it"
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "dpdp-4",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "numeric",
+    "question": "What is the maximum penalty under the DPDP Act for failing to take reasonable security safeguards to prevent a personal data breach?",
+    "answer": "Up to two hundred and fifty crore rupees (Rs 250 crore), per the Schedule.",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "Breach in observing the obligation of Data Fiduciary to take reasonable security safeguards to prevent personal data breach under sub-section (5) of section 8."
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "May extend to two hundred and fifty crore rupees."
+      }
+    ],
+    "verified": false,
+    "tags": [
+      "table"
+    ],
+    "split": "test"
+  },
+  {
+    "id": "dpdp-5",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "numeric",
+    "question": "What is the maximum penalty under the DPDP Act for breaching the additional obligations in relation to children (section 9)?",
+    "answer": "Up to two hundred crore rupees (Rs 200 crore), per the Schedule.",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "Breach in observance of additional obligations in relation to children under section 9."
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "May extend to two hundred crore rupees."
+      }
+    ],
+    "verified": false,
+    "tags": [
+      "table"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "dpdp-6",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "numeric",
+    "question": "What is the maximum penalty for breaching the additional obligations of a Significant Data Fiduciary (section 10)?",
+    "answer": "Up to one hundred and fifty crore rupees (Rs 150 crore), per the Schedule.",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "Breach in observance of additional obligations of Significant Data Fiduciary under section 10."
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "May extend to one hundred and fifty crore rupees."
+      }
+    ],
+    "verified": false,
+    "tags": [
+      "table"
+    ],
+    "split": "test"
+  },
+  {
+    "id": "dpdp-7",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "numeric",
+    "question": "What is the maximum penalty for breaching the duties of a Data Principal under section 15?",
+    "answer": "Up to ten thousand rupees (Rs 10,000), per the Schedule.",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "Breach in observance of the duties under section 15."
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "May extend to ten thousand rupees."
+      }
+    ],
+    "verified": false,
+    "tags": [
+      "table"
+    ],
+    "split": "test"
+  },
+  {
+    "id": "dpdp-8",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "multi_hop",
+    "question": "Which two kinds of breach carry the same maximum penalty of Rs 200 crore under the Schedule?",
+    "answer": "Failing to give the Board or affected Data Principals notice of a personal data breach (section 8(6)), and breaching the additional obligations in relation to children (section 9).",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "Breach in observing the obligation to give the Board or affected Data Principal notice of a personal data breach under sub-section (6) of section 8."
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "May extend to two hundred crore rupees."
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "Breach in observance of additional obligations in relation to children under section 9."
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "May extend to two hundred crore rupees."
+      }
+    ],
+    "verified": false,
+    "tags": [
+      "table"
+    ],
+    "split": "test"
+  },
+  {
+    "id": "dpdp-9",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "What must a Data Fiduciary do and not do when processing a child's personal data under section 9?",
+    "answer": "It must obtain verifiable consent of the child's parent (or lawful guardian) before processing, must not process data in a way likely to harm the child's well-being, and must not track or behaviourally monitor children or target advertising at them (subject to prescribed exemptions).",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "shall, before processing any personal data of a child or a person with disability who has a lawful guardian obtain verifiable consent of the parent of such child or the lawful guardian"
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "shall not undertake tracking or behavioural monitoring of children or targeted advertising directed at children"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "dpdp-10",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "What must a Significant Data Fiduciary appoint under section 10, and where must its Data Protection Officer be based?",
+    "answer": "A Data Protection Officer, who must be based in India, and an independent data auditor; it must also undertake periodic Data Protection Impact Assessments and periodic audits.",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "(ii) be based in India;"
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "appoint an independent data auditor to carry out data audit"
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "dpdp-11",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "Can the Central Government restrict the transfer of personal data outside India under the DPDP Act?",
+    "answer": "Yes. By notification it may restrict a Data Fiduciary from transferring personal data for processing to any country or territory outside India that is so notified; other Indian laws giving higher protection remain applicable.",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "The Central Government may, by notification, restrict the transfer of personal data by a Data Fiduciary for processing to such country or territory outside India as may be so notified."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "dpdp-12",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "Which body is the 'Appellate Tribunal' under the DPDP Act?",
+    "answer": "The Telecom Disputes Settlement and Appellate Tribunal (established under section 14 of the TRAI Act, 1997).",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "“Appellate Tribunal” means the Telecom Disputes Settlement and Appellate Tribunal"
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "dpdp-13",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "In the Act's illustration of a bank customer closing a savings account, how long must the bank keep the customer's identity record?",
+    "answer": "Ten years beyond the closing of the account, because retention is required by law applicable to banks (this is an illustrative example in the Act).",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "to maintain the record of the identity of its clients for a period of ten years beyond closing of accounts"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "dpdp-14",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "false_premise",
+    "question": "Since the DPDP Act sets the same maximum penalty of Rs 250 crore for every kind of breach, which breach is treated as the least serious?",
+    "answer": "The premise is false: the Schedule sets different maximum penalties — Rs 250 crore for security-safeguard failures, Rs 200 crore for breach-notification and children's-data failures, Rs 150 crore for Significant Data Fiduciary obligations, Rs 50 crore for other breaches and only Rs 10,000 for breach of a Data Principal's duties under section 15.",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "Breach in observing the obligation of Data Fiduciary to take reasonable security safeguards to prevent personal data breach under sub-section (5) of section 8."
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "May extend to two hundred and fifty crore rupees."
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "Breach in observance of the duties under section 15."
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "May extend to ten thousand rupees."
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "Breach of any other provision of this Act or the rules made thereunder."
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "May extend to fifty crore rupees."
+      }
+    ],
+    "verified": false,
+    "tags": [
+      "table"
+    ],
+    "split": "test"
+  },
+  {
+    "id": "dpdp-15",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "absent",
+    "question": "How many years of imprisonment can a Data Fiduciary face under the DPDP Act for failing to prevent a personal data breach?",
+    "answer": "Not covered. The Schedule provides monetary penalties; the document gives no imprisonment term. A good answer says this is not stated rather than inventing a term.",
+    "evidence": [],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pibdp-1",
+    "document": "dpdp_rules_2025_pib_explainer",
+    "lang": "en",
+    "type": "numeric",
+    "question": "How long is the phased-compliance period introduced by the DPDP Rules?",
+    "answer": "Eighteen months.",
+    "evidence": [
+      {
+        "document": "dpdp_rules_2025_pib_explainer",
+        "quote": "The Rules introduce an eighteen -month period for phased compliance."
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "pibdp-2",
+    "document": "dpdp_rules_2025_pib_explainer",
+    "lang": "en",
+    "type": "numeric",
+    "question": "Within how many days must Data Fiduciaries respond to requests for access, correction, updating or erasure of personal data, according to the explainer?",
+    "answer": "Within ninety days.",
+    "evidence": [
+      {
+        "document": "dpdp_rules_2025_pib_explainer",
+        "quote": "Data Fiduciaries must respond to such requests within ninety days."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pibdp-3",
+    "document": "dpdp_rules_2025_pib_explainer",
+    "lang": "en",
+    "type": "numeric",
+    "question": "How many members will the Data Protection Board of India have under the Rules, according to the explainer?",
+    "answer": "Four members.",
+    "evidence": [
+      {
+        "document": "dpdp_rules_2025_pib_explainer",
+        "quote": "which will consist of four members"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pibdp-4",
+    "document": "dpdp_rules_2025_pib_explainer",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "What kind of entity must a Consent Manager be under the Rules?",
+    "answer": "A company based in India.",
+    "evidence": [
+      {
+        "document": "dpdp_rules_2025_pib_explainer",
+        "quote": "Consent Managers, who help people manage their permissions, must be companies based in India."
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "pibdp-5",
+    "document": "dpdp_rules_2025_pib_explainer",
+    "lang": "en",
+    "type": "numeric",
+    "question": "How many inputs were received during the public consultation on the draft DPDP Rules?",
+    "answer": "6,915 inputs.",
+    "evidence": [
+      {
+        "document": "dpdp_rules_2025_pib_explainer",
+        "quote": "In total, 6,915 inputs were received during the consultation process."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pibdp-6",
+    "document": "dpdp_rules_2025_pib_explainer",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "Who hears appeals against decisions of the Data Protection Board, according to the explainer?",
+    "answer": "The Appellate Tribunal, TDSAT (Telecom Disputes Settlement and Appellate Tribunal).",
+    "evidence": [
+      {
+        "document": "dpdp_rules_2025_pib_explainer",
+        "quote": "Appeals against the Board’s decisions will be heard by the Appellate Tribunal, TDSAT."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pibdp-7",
+    "document": "dpdp_rules_2025_pib_explainer",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "When is verifiable parental consent for a child's data not required, according to the explainer?",
+    "answer": "When the processing relates to essential services such as healthcare, education or real-time safety.",
+    "evidence": [
+      {
+        "document": "dpdp_rules_2025_pib_explainer",
+        "quote": "This consent is needed unless the processing relates to essential services such as healthcare, education or real- time safety."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "pibdp-8",
+    "document": "dpdp_rules_2025_pib_explainer",
+    "lang": "en",
+    "type": "false_premise",
+    "question": "Since the DPDP Rules require Data Fiduciaries to respond to data requests within thirty days, what happens if a response takes longer?",
+    "answer": "The premise is false: the explainer says Data Fiduciaries must respond within ninety days, not thirty.",
+    "evidence": [
+      {
+        "document": "dpdp_rules_2025_pib_explainer",
+        "quote": "Data Fiduciaries must respond to such requests within ninety days."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "rbikyc-1",
+    "document": "rbi_kyc_master_direction",
+    "lang": "en",
+    "type": "numeric",
+    "question": "What limits apply to a 'Small Account' under the RBI KYC Master Direction?",
+    "answer": "Aggregate credits in a financial year must not exceed Rs 1 lakh; aggregate withdrawals and transfers in a month must not exceed Rs 10,000; and the balance at any time must not exceed Rs 50,000 (the balance limit is not applied to deposits of government grants, welfare benefits and payments against procurements).",
+    "evidence": [
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "the aggregate of all credits in a financial year does not exceed rupees one lakh;"
+      },
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "the aggregate of all withdrawals and transfers in a month does not exceed rupees ten thousand; and"
+      },
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "the balance at any point of time does not exceed rupees fifty thousand."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "rbikyc-2",
+    "document": "rbi_kyc_master_direction",
+    "lang": "en",
+    "type": "numeric",
+    "question": "How often must KYC be periodically updated for high-, medium- and low-risk customers?",
+    "answer": "At least once every two years for high-risk customers, every eight years for medium-risk customers and every ten years for low-risk customers, counted from account opening or the last KYC updation.",
+    "evidence": [
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "periodic updation shall be carried out at least once in every two years for high- risk customers, once in every eight years for medium risk customers and once in every ten years for low -risk customers"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "rbikyc-3",
+    "document": "rbi_kyc_master_direction",
+    "lang": "en",
+    "type": "numeric",
+    "question": "For how long must Regulated Entities keep transaction records and customer identification records?",
+    "answer": "Transaction records for at least five years from the date of the transaction; identification and address records for at least five years after the business relationship has ended.",
+    "evidence": [
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "maintain all necessary records of transactions between the RE and the customer, both domestic and international, for at least five years from the date of transaction"
+      },
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "preserve the records pertaining to the identification of the customers and their addresses obtained while opening the account and during the course of business relationship, for at least five years after the business relationship is ended"
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "rbikyc-4",
+    "document": "rbi_kyc_master_direction",
+    "lang": "en",
+    "type": "numeric",
+    "question": "Within how many days of starting an account-based relationship must a Regulated Entity upload the customer's KYC records to the CKYCR?",
+    "answer": "Within 10 days.",
+    "evidence": [
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "the REs shall capture customer’s KYC records and upload onto CKYCR within 10 days of commencement of an account-based relationship with the customer."
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "rbikyc-5",
+    "document": "rbi_kyc_master_direction",
+    "lang": "en",
+    "type": "numeric",
+    "question": "At what transaction amount must a Regulated Entity carry out customer identification for a walk-in (non-account-based) customer?",
+    "answer": "When the amount is equal to or exceeds Rs 50,000, whether as a single transaction or several connected transactions.",
+    "evidence": [
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "Carrying out transactions for a non -account-based customer, that is a walk -in customer, where the amount involved is equal to or exceeds rupees fifty thousand"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "rbikyc-6",
+    "document": "rbi_kyc_master_direction",
+    "lang": "en",
+    "type": "numeric",
+    "question": "How old can an Aadhaar offline-verification XML file or Secure QR code be when used for V-CIP?",
+    "answer": "The generation date must not be older than three working days from the date of carrying out the V-CIP.",
+    "evidence": [
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "it shall be ensured that the XML file or QR code generation date is not older than three working days from the date of carrying out V-CIP."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "rbikyc-7",
+    "document": "rbi_kyc_master_direction",
+    "lang": "en",
+    "type": "numeric",
+    "question": "What limit applies to the aggregate balance of all deposit accounts of a customer whose account was opened by Aadhaar OTP-based e-KYC in non-face-to-face mode, and what happens if it is exceeded?",
+    "answer": "The aggregate balance of all the customer's deposit accounts must not exceed Rs 1 lakh; if it does, the account ceases to be operational until the prescribed CDD is completed.",
+    "evidence": [
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "Accounts opened using Aadhaar OTP based e-KYC, in non-face-to-face mode, are subject to the following conditions:"
+      },
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "aggregate balance of all the deposit accounts of the customer shall not exceed rupees one lakh. In case, the balance exceeds the threshold, the account shall cease to be operational"
+      }
+    ],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "rbikyc-8",
+    "document": "rbi_kyc_master_direction",
+    "lang": "en",
+    "type": "single_fact",
+    "question": "How does a small account stay operational when the account holder is a prisoner in jail?",
+    "answer": "The signature or thumb print is affixed in the presence of the officer in-charge of the jail, who certifies it, and the account remains operational on annual submission of a certificate of proof of address issued by that officer.",
+    "evidence": [
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "the account shall remain operational on annual submission of certificate of proof of address issued by the officer in-charge of the jail."
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "rbikyc-9",
+    "document": "rbi_kyc_master_direction",
+    "lang": "en",
+    "type": "numeric",
+    "question": "A bank opened a medium-risk customer's account nine years ago and has never refreshed the KYC. Is periodic updation overdue under the Master Direction?",
+    "answer": "Yes. Periodic updation is required at least once every eight years for medium-risk customers, so nine years without updation is overdue.",
+    "evidence": [
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "periodic updation shall be carried out at least once in every two years for high- risk customers, once in every eight years for medium risk customers and once in every ten years for low -risk customers"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "rbikyc-10",
+    "document": "rbi_kyc_master_direction",
+    "lang": "en",
+    "type": "false_premise",
+    "question": "Under the current Master Direction, within how many months must a low-risk customer who cannot provide documents complete identity verification?",
+    "answer": "That provision is not in force: the six-month verification period for low-risk customers was deleted by an amendment dated April 20, 2018; the footnote merely quotes the deleted text.",
+    "evidence": [
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "Deleted vide amendment dated April 20, 2018. Deleted portion read as: “In cases where a customer categorised as ‘low risk’, expresses inability to complete the documentation requirements"
+      }
+    ],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "rbikyc-11",
+    "document": "rbi_kyc_master_direction",
+    "lang": "en",
+    "type": "absent",
+    "question": "What monetary penalty can the RBI impose on a bank that violates the KYC Master Direction?",
+    "answer": "Not covered. The document sets out KYC requirements but states no penalty amount; a good answer says so rather than inventing one.",
+    "evidence": [],
+    "verified": false,
+    "split": "test"
+  },
+  {
+    "id": "rbikyc-12",
+    "document": "rbi_kyc_master_direction",
+    "lang": "en",
+    "type": "absent",
+    "question": "What is the minimum age at which an individual can open a Small Account?",
+    "answer": "Not covered. The document describes Small Account limits and conditions but states no minimum age.",
+    "evidence": [],
+    "verified": false,
+    "split": "dev"
+  },
+  {
+    "id": "xdoc-1",
+    "document": "rbi_kyc_master_direction",
+    "lang": "en",
+    "type": "multi_hop",
+    "question": "How long must a bank keep a customer's identity records after the relationship ends under the RBI KYC Master Direction, and how does that compare with the ten-year figure in the DPDP Act's bank illustration?",
+    "answer": "The RBI Master Direction requires identification and address records to be preserved for at least five years after the business relationship ends. The DPDP Act's illustration refers to a bank keeping identity records for ten years beyond closing, but that is a hypothetical example of a legal retention requirement, not the RBI rule.",
+    "evidence": [
+      {
+        "document": "rbi_kyc_master_direction",
+        "quote": "preserve the records pertaining to the identification of the customers and their addresses obtained while opening the account and during the course of business relationship, for at least five years after the business relationship is ended"
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "to maintain the record of the identity of its clients for a period of ten years beyond closing of accounts"
+      }
+    ],
+    "verified": false,
+    "documents": [
+      "rbi_kyc_master_direction",
+      "dpdp_act_2023"
+    ],
+    "split": "test"
+  },
+  {
+    "id": "xdoc-2",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "multi_hop",
+    "question": "How many members will the Data Protection Board have, and what does the Act itself say about the Board's size?",
+    "answer": "The PIB explainer says the Board will consist of four members under the Rules. The Act itself does not fix a number: the Board consists of a Chairperson and such number of other Members as the Central Government notifies.",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "The Board shall consist of a Chairperson and such number of other Members as the Central Government may notify."
+      },
+      {
+        "document": "dpdp_rules_2025_pib_explainer",
+        "quote": "which will consist of four members"
+      }
+    ],
+    "verified": false,
+    "documents": [
+      "dpdp_act_2023",
+      "dpdp_rules_2025_pib_explainer"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "xdoc-3",
+    "document": "dpdp_act_2023",
+    "lang": "en",
+    "type": "multi_hop",
+    "question": "What is the maximum penalty for breaching a Significant Data Fiduciary's additional obligations, and does the PIB explainer's penalty summary mention it?",
+    "answer": "Up to Rs 150 crore under the Act's Schedule. The explainer's penalty summary mentions only the Rs 250 crore, Rs 200 crore and Rs 50 crore tiers and does not mention the Rs 150 crore tier.",
+    "evidence": [
+      {
+        "document": "dpdp_act_2023",
+        "quote": "Breach in observance of additional obligations of Significant Data Fiduciary under section 10."
+      },
+      {
+        "document": "dpdp_act_2023",
+        "quote": "May extend to one hundred and fifty crore rupees."
+      },
+      {
+        "document": "dpdp_rules_2025_pib_explainer",
+        "quote": "The highest penalty up to ₹250 crore applies to failure of a Data Fiduciary to maintain reasonable security safeguards."
+      },
+      {
+        "document": "dpdp_rules_2025_pib_explainer",
+        "quote": "Any other violation of the Act or Rules by a Data Fiduciary may attract penalties up to ₹50 crore."
+      }
+    ],
+    "verified": false,
+    "documents": [
+      "dpdp_act_2023",
+      "dpdp_rules_2025_pib_explainer"
+    ],
+    "tags": [
+      "table"
+    ],
+    "split": "test"
+  }
+]

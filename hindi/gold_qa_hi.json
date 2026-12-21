@@ -1,0 +1,990 @@
+[
+  {
+    "id": "pmk-1",
+    "lang": "hi",
+    "source_question": "When did the PM-KISAN scheme take effect, and what was the cut-off date for beneficiary eligibility?",
+    "question": "पीएम-किसान योजना कब से लागू हुई, और लाभार्थी पात्रता की अंतिम तिथि क्या थी?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "Since when was the PM-KISAN scheme implemented, and what was the deadline for beneficiary eligibility?",
+      "bt_similarity": 0.961,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "प्रधानमंत्री-किसान योजना कब से लागू हुई और लाभार्थी पात्रता के लिए कट-ऑफ तिथि क्या थी?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmk-2",
+    "lang": "hi",
+    "source_question": "How much annual income support do eligible farmer families receive under PM-KISAN, and how is it paid out?",
+    "question": "पीएम-किसान के तहत पात्र किसान परिवारों को कितनी वार्षिक आय सहायता मिलती है, और इसका भुगतान कैसे किया जाता है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "How much annual income support is provided to eligible farmer families under PM-KISAN, and how is it paid?",
+      "bt_similarity": 0.993,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "पीएम-किसान के अंतर्गत पात्र किसान परिवारों को वार्षिक आय सहायता कितनी प्रदान की जाती है और यह कैसे प्रदान की जाती है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmk-3",
+    "lang": "hi",
+    "source_question": "Was PM-KISAN always open to all landholding farmers, regardless of land size?",
+    "question": "क्या पीएम-किसान हमेशा सभी भूमिधारक किसानों के लिए खुला था, चाहे भूमि का आकार कुछ भी हो?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "Was PM-KISAN always open to all landholding farmers, regardless of land size?",
+      "bt_similarity": 1.0,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "क्या पीएम-किसान योजना सभी भूखंडधारक किसानों के लिए, उनके भूखंड के आकार की परवाह किए बिना, हमेशा खुली थी?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmk-4",
+    "lang": "hi",
+    "source_question": "Name two categories of people excluded from PM-KISAN.",
+    "question": "पीएम-किसान से बाहर रखे गए लोगों की दो श्रेणियों के नाम बताइए।",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "Name the two categories of people excluded from PM-KISAN.",
+      "bt_similarity": 0.996,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "प्रधानमंत्री-किसान योजना से दो श्रेणियों के लोगों को बाहर रखा गया है।"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmk-5",
+    "lang": "hi",
+    "source_question": "What documents does a farmer need to register for PM-KISAN, and how can they check their registration status?",
+    "question": "पीएम-किसान के लिए पंजीकरण कराने के लिए एक किसान को किन दस्तावेजों की आवश्यकता होती है, और वह अपनी पंजीकरण स्थिति कैसे जांच सकती है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "What documents are required for a farmer to register for PM-KISAN, and how can they check their registration status?",
+      "bt_similarity": 0.994,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "पीएम-किसान के लिए पंजीकरण करने के लिए एक किसान को कौन से दस्तावेज़ चाहिए और वे अपनी पंजीकरण स्थिति कैसे देख सकते हैं?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmjay-1",
+    "lang": "hi",
+    "source_question": "When and where was AB-PMJAY launched?",
+    "question": "एबी-पीएमजेएवाई कब और कहाँ लॉन्च किया गया था?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "When and where was the AB-PMJAY launched?",
+      "bt_similarity": 0.975,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "ए.बी.-पी.एम.जे.ए.वाई. कब और कहाँ शुरू किया गया था?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmjay-2",
+    "lang": "hi",
+    "source_question": "What is the annual health insurance cover provided per family under AB-PMJAY, and what does it cover?",
+    "question": "एबी-पीएमजेएवाई के तहत प्रति परिवार वार्षिक स्वास्थ्य बीमा कवर क्या है, और इसमें क्या-क्या शामिल है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "What is the annual health insurance cover under AB-PMJAY per family, and what does it include?",
+      "bt_similarity": 0.99,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "ए.बी.-पी.एम.जे.ए.वाई. के अंतर्गत प्रति परिवार वार्षिक स्वास्थ्य बीमा कवर क्या है और इसमें क्या शामिल है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmjay-3",
+    "lang": "hi",
+    "source_question": "Is there a limit on family size or age of members for AB-PMJAY coverage?",
+    "question": "ए.बी.-पी.एम.जे.ए.वाई. कवरेज के लिए परिवार के आकार या सदस्यों की आयु पर कोई सीमा है क्या?",
+    "translation": {
+      "model": "mayura:v1",
+      "back_translation": "Is there any limit on the family size or the age of members for AB-PMJAY coverage?",
+      "bt_similarity": 0.994,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "sarvam-translate:v1": "क्या एबी-पीएमजेएवाई कवरेज के लिए परिवार के आकार या सदस्यों की उम्र पर कोई सीमा है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmjay-4",
+    "lang": "hi",
+    "source_question": "What database is used to identify AB-PMJAY beneficiaries?",
+    "question": "एबी-पीएमजेएवाई लाभार्थियों की पहचान करने के लिए किस डेटाबेस का उपयोग किया जाता है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "Which database is used to identify AB PMJAY beneficiaries?",
+      "bt_similarity": 0.989,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "ए.बी.-पी.एम.जे.ए.वाई. के लाभार्थियों की पहचान करने के लिए कौन सा डेटाबेस उपयोग किया जाता है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmjay-5",
+    "lang": "hi",
+    "source_question": "What documents are required to register for AB-PMJAY?",
+    "question": "एबी-पीएमजेएवाई के लिए पंजीकरण करने के लिए किन दस्तावेजों की आवश्यकता होती है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "What documents are required to register for AB-PMJAY?",
+      "bt_similarity": 1.0,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "ए.बी.-पी.एम.जे.ए.वाई. के लिए पंजीकरण के लिए कौन से दस्तावेज़ आवश्यक हैं?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmay-1",
+    "lang": "hi",
+    "source_question": "What are the two components of PMAY, and what does each cover?",
+    "question": "पीएमएवाई के दो घटक क्या हैं, और प्रत्येक में क्या शामिल है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "What are the two components of PMAY, and what does each include?",
+      "bt_similarity": 0.923,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "पी.एम.ए.वाई. के दो घटक कौन से हैं और प्रत्येक में क्या शामिल है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmay-2",
+    "lang": "hi",
+    "source_question": "What is the eligible carpet area and maximum loan amount for the EWS income category under PMAY?",
+    "question": "पी.एम.ए.वाई. के अंतर्गत ई.डब्ल्यू.एस. आय श्रेणी के लिए पात्र कालीन क्षेत्रफल और अधिकतम ऋण राशि क्या है?",
+    "translation": {
+      "model": "mayura:v1",
+      "back_translation": "What is the eligible carpet area and maximum loan amount for the EWS category under PMAY?",
+      "bt_similarity": 0.972,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "sarvam-translate:v1": "पीएमएवाई के तहत ईडब्ल्यूएस आय वर्ग के लिए योग्य कालीन क्षेत्र और अधिकतम ऋण राशि क्या है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmay-3",
+    "lang": "hi",
+    "source_question": "What annual household income range qualifies a family for the MIG I category under PMAY?",
+    "question": "पीएमएवाई के तहत एमआईजी I श्रेणी के लिए एक परिवार को योग्य बनाने के लिए वार्षिक घरेलू आय की क्या सीमा है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "What is the annual household income limit for a family to be eligible for the MIG I category under PMAY?",
+      "bt_similarity": 0.948,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "पी.एम.ए.वाई. के तहत परिवार को एम.आई.जी. प्रथम श्रेणी के लिए वार्षिक घरेलू आय किस सीमा में योग्य बनाती है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmay-4",
+    "lang": "hi",
+    "source_question": "Is woman ownership or co-ownership mandatory for PMAY beneficiaries, and does it apply to all income categories?",
+    "question": "क्या पीएमएवाई लाभार्थियों के लिए महिला स्वामित्व या सह-स्वामित्व अनिवार्य है, और क्या यह सभी आय श्रेणियों पर लागू होता है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "Is female ownership or co-ownership mandatory for PMAY beneficiaries, and does it apply to all income categories?",
+      "bt_similarity": 0.986,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "क्या पी.एम.ए.वाई. लाभार्थियों के लिए महिला स्वामित्व या सह-स्वामित्व अनिवार्य है, और क्या यह सभी आय श्रेणियों पर लागू होता है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmay-5",
+    "lang": "hi",
+    "source_question": "What is the cost-sharing ratio between Centre and State Governments for PMAY-Gramin house construction in plain areas?",
+    "question": "मैदानी क्षेत्रों में पीएमएवाई-ग्रामीण आवास निर्माण के लिए केंद्र और राज्य सरकारों के बीच लागत-साझाकरण अनुपात क्या है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "What is the cost-sharing ratio between the central and state governments for the construction of PMAY-rural housing in plain areas?",
+      "bt_similarity": 0.914,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "मैदानी क्षेत्रों में प्रधानमंत्री आवास निर्माण योजना-ग्रामीण आवास निर्माण के लिए केंद्र और राज्य सरकारों के बीच लागत-भागीदारी का अनुपात क्या है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "mgnrega-1",
+    "lang": "hi",
+    "source_question": "What year was MGNREGA enacted, and what makes it legally different from most other welfare schemes?",
+    "question": "मनरेगा किस वर्ष अधिनियमित किया गया था, और यह अन्य अधिकांश कल्याणकारी योजनाओं से कानूनी रूप से किस प्रकार भिन्न है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "In what year was MNREGA enacted, and how does it legally differ from most other welfare programs?",
+      "bt_similarity": 0.748,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": true,
+      "alternatives": {
+        "mayura:v1": "मनरेगा किस वर्ष अधिनियमित किया गया था और यह कानूनी रूप से अन्य अधिकांश कल्याणकारी योजनाओं से किस प्रकार भिन्न है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "mgnrega-2",
+    "lang": "hi",
+    "source_question": "How many days of employment does MGNREGA guarantee per year?",
+    "question": "मनरेगा प्रति वर्ष कितने दिनों के रोज़गार की गारंटी देता है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "How many days of employment does MNREGA guarantee per year?",
+      "bt_similarity": 0.866,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "मनरेगा प्रति वर्ष कितने दिनों का रोजगार सुनिश्चित करता है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "mgnrega-3",
+    "lang": "hi",
+    "source_question": "Who is eligible for a Job Card under MGNREGA?",
+    "question": "मनरेगा के तहत जॉब कार्ड के लिए कौन पात्र है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "Who is eligible for a job card under MNREGA?",
+      "bt_similarity": 0.822,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "मनरेगा के अंतर्गत नौकरी कार्ड के लिए कौन पात्र है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "mgnrega-4",
+    "lang": "hi",
+    "source_question": "What happens if MGNREGA work is not provided within 15 days of a request?",
+    "question": "अगर अनुरोध के 15 दिनों के भीतर मनरेगा का काम नहीं दिया जाता है तो क्या होता है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "What happens if MNREGA work is not provided within 15 days of the request?",
+      "bt_similarity": 0.786,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": true,
+      "alternatives": {
+        "mayura:v1": "यदि अनुरोध के पन्द्रह दिनों के भीतर मनरेगा कार्य प्रदान नहीं किया जाता है तो क्या होगा?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "mgnrega-5",
+    "lang": "hi",
+    "source_question": "How does MGNREGA differ from a direct income-support scheme like PM-KISAN?",
+    "question": "मनरेगा, पीएम-किसान जैसी प्रत्यक्ष आय-सहायता योजना से कैसे अलग है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "How is MGNREGA different from direct income support schemes like PM-KISAN?",
+      "bt_similarity": 0.988,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "मनरेगा, पीएम-किसान जैसी प्रत्यक्ष आय-समर्थन योजना से कैसे भिन्न है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "jandhan-1",
+    "lang": "hi",
+    "source_question": "When was PMJDY launched, and what is its main objective?",
+    "question": "पीएमजेडीवाई कब शुरू किया गया था, और इसका मुख्य उद्देश्य क्या है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "When was PMJDY launched, and what is its main objective?",
+      "bt_similarity": 1.0,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "पीएमजेडीवाई कब शुरू किया गया था और इसका मुख्य उद्देश्य क्या है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "jandhan-2",
+    "lang": "hi",
+    "source_question": "What accident insurance cover comes with a PMJDY RuPay debit card?",
+    "question": "पीएमजेडीवाई RuPay डेबिट कार्ड के साथ कौन सा दुर्घटना बीमा कवर आता है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "What accident insurance cover comes with the PMJDY RuPay debit card?",
+      "bt_similarity": 0.998,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "प्रधानमंत्री जनधन योजना के कार्ड के साथ कौन सा दुर्घटना बीमा कवर आता है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "jandhan-3",
+    "lang": "hi",
+    "source_question": "Is there a minimum balance requirement for a PMJDY account?",
+    "question": "क्या पीएमजेडीवाई खाते के लिए न्यूनतम शेष राशि की आवश्यकता है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "Is there a minimum balance requirement for a PMJDY account?",
+      "bt_similarity": 1.0,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "क्या पी.एम.जे.डी.वाई. खाते के लिए न्यूनतम शेष राशि की आवश्यकता है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "jandhan-4",
+    "lang": "hi",
+    "source_question": "What overdraft facility is available to PMJDY account holders?",
+    "question": "पीएमजेडीवाई खाताधारकों के लिए कौन सी ओवरड्राफ्ट सुविधा उपलब्ध है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "What overdraft facility is available for PMJDY account holders?",
+      "bt_similarity": 0.996,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "पीएमजेडीवाई खाताधारकों के लिए कौन सी ओवरड्राफ्ट सुविधा उपलब्ध है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "jandhan-5",
+    "lang": "hi",
+    "source_question": "What is the 'JAM trinity' mentioned in connection with PMJDY?",
+    "question": "पीएमजेडीवाई के संबंध में 'जे.ए.एम. त्रिमूर्ति' क्या है?",
+    "translation": {
+      "model": "mayura:v1",
+      "back_translation": "What is the 'J.A.M. Trinity' in relation to PMJDY?",
+      "bt_similarity": 0.81,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "sarvam-translate:v1": "पीएमजेडीवाई के संबंध में उल्लिखित 'जैम ट्रिनिटी' क्या है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "ujjwala-1",
+    "lang": "hi",
+    "source_question": "When and where was PMUY launched, and what is Ujjwala 2.0?",
+    "question": "पीएमयूवाई कब और कहाँ शुरू किया गया था, और उज्ज्वला 2.0 क्या है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "When and where was PMUY launched, and what is Ujjwala 2.0?",
+      "bt_similarity": 1.0,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "पीएमयूवाई कब और कहाँ शुरू किया गया था, और उज्जावा 2.0 क्या है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "ujjwala-2",
+    "lang": "hi",
+    "source_question": "What is provided free of cost under PMUY?",
+    "question": "पीएमयूवाई के अंतर्गत निःशुल्क क्या प्रदान किया जाता है?",
+    "translation": {
+      "model": "mayura:v1",
+      "back_translation": "What is provided free of charge under PMUY?",
+      "bt_similarity": 0.942,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "sarvam-translate:v1": "पीएमयूवाई के तहत मुफ्त में क्या प्रदान किया जाता है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "ujjwala-3",
+    "lang": "hi",
+    "source_question": "Who is eligible for a PMUY connection?",
+    "question": "पीएमयूवाई कनेक्शन के लिए कौन पात्र है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "Who is eligible for PMUY connections?",
+      "bt_similarity": 0.961,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "पीएमयूवाई कनेक्शन के लिए कौन पात्र है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "ujjwala-4",
+    "lang": "hi",
+    "source_question": "Does PMUY provide ongoing subsidized LPG refills after the connection is issued?",
+    "question": "क्या पीएमयूवाई कनेक्शन जारी होने के बाद लगातार सब्सिडी वाले एलपीजी रिफिल प्रदान करता है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "Does PMUY provide continuous subsidized LPG refills after the connection is issued?",
+      "bt_similarity": 0.974,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "क्या पीएमयूवाई कनेक्शन प्रदान किए जाने के बाद भी जारी एलपीजी सब्सिडी वाले रिफिल प्रदान करता है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "ujjwala-5",
+    "lang": "hi",
+    "source_question": "Roughly how many LPG connections have been released under PMUY?",
+    "question": "पीएमयूवाई के तहत लगभग कितने एलपीजी कनेक्शन जारी किए गए हैं?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "Approximately how many LPG connections have been issued under the PMUY?",
+      "bt_similarity": 0.938,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "प्रधानमंत्री आवास योजना के तहत लगभग कितने एल.पी.जी. कनेक्शन जारी किए गए हैं?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmayg-1",
+    "lang": "hi",
+    "source_question": "How much unit assistance does a beneficiary receive under PMAY-G for building a house in a plain area, and how much in hill states, North-Eastern states, difficult areas and IAP districts?",
+    "question": "पी.एम.ए.वाई.-जी. के अंतर्गत एक सामान्य क्षेत्र में घर निर्माण के लिए एक लाभार्थी को कितनी इकाई सहायता प्राप्त होती है, और पहाड़ी राज्यों, पूर्वोत्तर राज्यों, कठिन क्षेत्रों और आई.ए.पी. जिलों में कितनी?",
+    "translation": {
+      "model": "mayura:v1",
+      "back_translation": "Under PMAY-G, how much unit assistance is received by a beneficiary for house construction in a general area, and how much in hilly states, northeastern states, difficult areas, and IAP districts?",
+      "bt_similarity": 0.955,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "sarvam-translate:v1": "पीएमएवाई-जी के अंतर्गत सादे क्षेत्र में मकान बनाने के लिए कितनी यूनिट सहायता मिलती है और पहाड़ी राज्यों, पूर्वोत्तर राज्यों, कठिन क्षेत्रों और आईएपी जिलों में कितनी?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmayg-2",
+    "lang": "hi",
+    "source_question": "What is the minimum size of a house built under PMAY-G?",
+    "question": "पीएमएवाई-जी के तहत निर्मित घर का न्यूनतम आकार क्या है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "What is the minimum size of a house constructed under PMAY-G?",
+      "bt_similarity": 0.99,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "पीएमएवाई-जी के अंतर्गत निर्मित घर का न्यूनतम आकार क्या है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmayg-3",
+    "lang": "hi",
+    "source_question": "In what ratio do the Centre and the States share the cost under PMAY-G, and which areas follow a different ratio?",
+    "question": "पी.एम.ए.वाई.-जी. के अंतर्गत केंद्र और राज्य किस अनुपात में लागत साझा करते हैं और कौन से क्षेत्र अलग अनुपात का पालन करते हैं?",
+    "translation": {
+      "model": "mayura:v1",
+      "back_translation": "Under PMAY-G, in what proportion do the Centre and States share the cost, and which sectors follow a different ratio?",
+      "bt_similarity": 0.938,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "sarvam-translate:v1": "पीएमएवाई-जी के तहत केंद्र और राज्य किस अनुपात में लागत साझा करते हैं, और कौन से क्षेत्र एक अलग अनुपात का पालन करते हैं?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmayg-4",
+    "lang": "hi",
+    "source_question": "Within how many months of sanction should a PMAY-G house be completed?",
+    "question": "पीएमएवाई-जी घर को मंजूरी मिलने के कितने महीनों के भीतर पूरा कर लिया जाना चाहिए?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "How many months should the PMAY-G house be completed within after approval?",
+      "bt_similarity": 0.919,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "पी.एम.ए.वाई.-जी. आवास कितने महीनों के भीतर पूर्ण किया जाना चाहिए?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmayg-5",
+    "lang": "hi",
+    "source_question": "How soon after the sanction order must the first instalment be released to the beneficiary, and how is it paid?",
+    "question": "स्वीकृति आदेश के कितने समय बाद लाभार्थी को पहली किस्त जारी की जानी चाहिए, और इसका भुगतान कैसे किया जाता है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "How long after the approval order should the first installment be released to the beneficiary, and how is it paid?",
+      "bt_similarity": 0.852,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "स्वीकृति आदेश के कितने समय बाद लाभार्थी को पहला भुगतान जारी किया जाना चाहिए और यह कैसे भुगतान किया जाता है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmayg-6",
+    "lang": "hi",
+    "source_question": "Can the State engage a contractor to build PMAY-G houses? What happens if one is used?",
+    "question": "क्या राज्य पीएमएवाई-जी घर बनाने के लिए किसी ठेकेदार को नियुक्त कर सकता है? यदि किसी का उपयोग किया जाता है तो क्या होता है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "Can a state appoint a contractor to build a PMAY-G house? What happens if someone is used?",
+      "bt_similarity": 0.94,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "क्या राज्य पीएमएवाई-जी आवासों के निर्माण के लिए एक ठेकेदार नियुक्त कर सकता है? यदि इसका उपयोग किया जाता है तो क्या होता है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmayg-7",
+    "lang": "hi",
+    "source_question": "How many days of unskilled labour from MGNREGS is a PMAY-G beneficiary entitled to during house construction?",
+    "question": "मनरेगा से पीएमएवाई-जी लाभार्थी को घर निर्माण के दौरान कितने दिनों की अकुशल श्रम की पात्रता है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "How many days of unskilled labor is eligible for PMAY-G beneficiaries to receive from MGNREGA during house construction?",
+      "bt_similarity": 0.929,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "प्रधानमंत्री आवास योजना ग्रामीण (PMAY-G) के अंतर्गत कितने दिन के अकुशल श्रम के बदले आवास निर्माण कार्य में लाभ प्राप्तकर्ता पात्र हैं?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmayg-8",
+    "lang": "hi",
+    "source_question": "What additional assistance is available for building a toilet for a house sanctioned under PMAY-G, and from which sources?",
+    "question": "पीएमएवाई-जी के तहत स्वीकृत घर के लिए शौचालय बनाने के लिए कौन सी अतिरिक्त सहायता उपलब्ध है, और यह किन स्रोतों से प्राप्त की जा सकती है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "What additional assistance is available for constructing a toilet for a house approved under PMAY-G, and from which sources can it be obtained?",
+      "bt_similarity": 0.967,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "प्रधानमंत्री आवास योजना-ग्रामीण के अंतर्गत स्वीकृत घर के लिए शौचालय निर्माण के लिए कौन सी अतिरिक्त सहायता उपलब्ध है और वह किस स्रोत से है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmayg-9",
+    "lang": "hi",
+    "source_question": "How are PMAY-G beneficiaries identified?",
+    "question": "पीएमएवाई-जी लाभार्थियों की पहचान कैसे की जाती है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "How are PMAY-G beneficiaries identified?",
+      "bt_similarity": 1.0,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "पी.एम.ए.वाई.-जी. लाभार्थियों की पहचान कैसे की जाती है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmayg-10",
+    "lang": "hi",
+    "source_question": "What share of PMAY-G's annual funds is earmarked for constructing new houses, and what share is held back at the Centre for special projects?",
+    "question": "पीएमएवाई-जी के वार्षिक कोष का कितना हिस्सा नए घरों के निर्माण के लिए निर्धारित है, और विशेष परियोजनाओं के लिए केंद्र में कितना हिस्सा रोक कर रखा गया है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "What portion of the annual fund of PMAY-G is allocated for the construction of new houses, and what portion is retained in the central fund for special projects?",
+      "bt_similarity": 0.885,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "पीएमएवाई-जी के वार्षिक कोष का कितना हिस्सा नए घरों के निर्माण के लिए निर्धारित किया गया है, और कितना हिस्सा विशेष परियोजनाओं के लिए केंद्र में रखा गया है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmayg-11",
+    "lang": "hi",
+    "source_question": "For a house in a plain area under PMAY-G, how much of the unit assistance, in rupees, is paid by the Centre and how much by the State?",
+    "question": "पीएमएवाई-जी के अंतर्गत एक मैदानी क्षेत्र में एक घर के लिए, इकाई सहायता का कितना हिस्सा, रुपये में, केंद्र द्वारा और कितना राज्य द्वारा दिया जाता है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "Under PMAY-G, for a single house in an urban area, what is the share of unit assistance, in rupees, provided by the central government and what is provided by the state government?",
+      "bt_similarity": 0.87,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "प्रधानमंत्री आवास योजना-ग्रामीण के अंतर्गत एक समतल क्षेत्र में स्थित आवास के लिए, इकाई सहायता का कितना अंश केंद्र द्वारा और कितना अंश राज्य द्वारा भुगतान किया जाता है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmayg-12",
+    "lang": "hi",
+    "source_question": "For a house in Himachal Pradesh under PMAY-G, how much of the unit assistance does the Centre bear?",
+    "question": "पीएमएवाई-जी के तहत हिमाचल प्रदेश में एक घर के लिए, केंद्र इकाई सहायता का कितना हिस्सा वहन करता है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "Under PMAY-G, what is the share of central unit assistance borne by Himachal Pradesh for a single house?",
+      "bt_similarity": 0.883,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "प्रधानमंत्री आवास योजना-ग्रामीण (शहरी) के अंतर्गत हिमाचल प्रदेश में एक आवास के लिए, केंद्र सरकार कितना योगदान देती है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmayg-13",
+    "lang": "hi",
+    "source_question": "How does PMAY-G's minimum house size compare with the eligible carpet area for the EWS category under the PMAY-Urban credit-linked subsidy scheme?",
+    "question": "पी.एम.ए.वाई.-जी. के न्यूनतम घर के आकार की तुलना पी.एम.ए.वाई.-शहरी ऋण-संबंधित सब्सिडी योजना के तहत ई.डब्ल्यू.एस. श्रेणी के लिए पात्र कालीन क्षेत्र से कैसे होती है?",
+    "translation": {
+      "model": "mayura:v1",
+      "back_translation": "How does the minimum house size for PMAY-G compare to the carpet area eligible for the EWS category under the PMAY-Urban credit-linked subsidy scheme?",
+      "bt_similarity": 0.993,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "sarvam-translate:v1": "पीएमएवाई-शहरी क्रेडिट-लिंक्ड सब्सिडी योजना के तहत ईडब्ल्यूएस श्रेणी के लिए पीएमएवाई-जी के न्यूनतम घर का आकार, योग्य कालीन क्षेत्र से कैसे तुलना करता है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmayg-14",
+    "lang": "hi",
+    "source_question": "What interest subsidy rate does a PMAY-G beneficiary receive on a housing loan?",
+    "question": "पीएमएवाई-जी लाभार्थी को आवास ऋण पर कितनी ब्याज सब्सिडी दर मिलती है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "What is the interest subsidy rate on housing loans for PMAY-G beneficiaries?",
+      "bt_similarity": 0.965,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "पीएमएवाई-जी लाभार्थी को आवास ऋण पर ब्याज सब्सिडी दर क्या है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmayg-15",
+    "lang": "hi",
+    "source_question": "What is the maximum annual household income a family can have to be eligible under PMAY-G?",
+    "question": "पीएमएवाई-जी के तहत पात्र होने के लिए एक परिवार की अधिकतम वार्षिक घरेलू आय कितनी हो सकती है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "What is the maximum annual household income of a family that can be eligible under PMAY-G?",
+      "bt_similarity": 0.995,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "पीएमएवाई-जी के तहत पात्र होने के लिए एक परिवार की अधिकतम वार्षिक घरेलू आय क्या होनी चाहिए?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmayg-16",
+    "lang": "hi",
+    "source_question": "Since PMAY-G requires houses to be at least 30 square metres, what should a beneficiary do if the house they are building is smaller?",
+    "question": "चूंकि पीएमएवाई-जी के लिए घरों का कम से कम 30 वर्ग मीटर होना आवश्यक है, इसलिए यदि कोई लाभार्थी जो घर बना रही है वह छोटा है तो उसे क्या करना चाहिए?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "Since the minimum required area for PMAY-G houses is 30 square meters, what should a beneficiary do if the house they are building is smaller?",
+      "bt_similarity": 0.964,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "चूँकि PMAY-G के तहत घरों का क्षेत्रफल कम से कम 30 वर्ग मीटर होना आवश्यक है, यदि उनके द्वारा निर्मित घर इससे छोटा है तो लाभार्थी क्या करें?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmayg-17",
+    "lang": "hi",
+    "source_question": "Since contractors build most PMAY-G houses, how are the contractors paid their instalments?",
+    "question": "चूँकि ठेकेदार ही ज़्यादातर पीएमएवाई-जी घर बनाते हैं, तो ठेकेदारों को उनकी किश्तें कैसे दी जाती हैं?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "Since the contractors are the ones who build most of the PMAY-G houses, how are the contractors paid their installments?",
+      "bt_similarity": 0.953,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "चूँकि ठेकेदार अधिकांश पी.एम.ए.वाई.-जी. घर बनाते हैं, तो ठेकेदारों को किस्तें कैसे भुगतान की जाती हैं?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmayg-18",
+    "lang": "hi",
+    "source_question": "What are the stages of house construction that PMAY-G instalments can be linked to?",
+    "question": "पीएमएवाई-जी किश्तों को घर निर्माण के किन चरणों से जोड़ा जा सकता है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "With which stages of house construction can PMAY-G installments be linked?",
+      "bt_similarity": 0.876,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "प्रधानमंत्री आवास योजना-गरीब के किस्तों को गृह निर्माण के विभिन्न चरणों से कैसे जोड़ा जा सकता है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "pmayg-19",
+    "lang": "hi",
+    "source_question": "What is the minimum number of instalments for the beneficiary, and which instalment must every State pay at the time of sanction?",
+    "question": "लाभार्थी के लिए न्यूनतम कितने किस्तों की आवश्यकता है, और प्रत्येक राज्य को स्वीकृति के समय किस किस्त का भुगतान करना होगा?",
+    "translation": {
+      "model": "mayura:v1",
+      "back_translation": "What is the minimum number of installments required for the beneficiary, and what installment each state must pay at the time of approval?",
+      "bt_similarity": 0.853,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "sarvam-translate:v1": "लाभार्थी के लिए किश्तों की न्यूनतम संख्या क्या है, और प्रत्येक राज्य को स्वीकृति के समय कौन सी किस्त का भुगतान करना होगा?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "dpdp-1",
+    "lang": "hi",
+    "source_question": "Under the DPDP Act, who counts as a 'child'?",
+    "question": "डीपीडीपी अधिनियम के तहत, किसे 'बच्ची' माना जाता है?",
+    "translation": {
+      "model": "sarvam-translate:v1",
+      "back_translation": "Under the DPDP Act, who is considered a 'child'?",
+      "bt_similarity": 0.98,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "mayura:v1": "डी.पी.डी.पी. अधिनियम के तहत, 'बच्चा' कौन माना जाता है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "dpdp-2",
+    "lang": "hi",
+    "source_question": "For what term do the Chairperson and Members of the Data Protection Board hold office, and can they be re-appointed?",
+    "question": "डेटा संरक्षण बोर्ड के अध्यक्ष और सदस्य किस कार्यकाल के लिए पद पर रहते हैं और क्या उन्हें फिर से नियुक्त किया जा सकता है?",
+    "translation": {
+      "model": "mayura:v1",
+      "back_translation": "For what term do the Chair and members of the Data Protection Board serve, and can they be reappointed?",
+      "bt_similarity": 0.877,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "sarvam-translate:v1": "डेटा सुरक्षा बोर्ड के अध्यक्ष और सदस्य किस अवधि के लिए पद धारण करते हैं, और क्या उन्हें फिर से नियुक्त किया जा सकता है?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  },
+  {
+    "id": "dpdp-3",
+    "lang": "hi",
+    "source_question": "Within how many days must an appeal to the Appellate Tribunal be filed, and within what period should the Tribunal try to dispose of it?",
+    "question": "अपीलीय न्यायाधिकरण में अपील कितने दिनों के भीतर दायर की जानी चाहिए और न्यायाधिकरण को इसे किस अवधि के भीतर निपटाने का प्रयास करना चाहिए?",
+    "translation": {
+      "model": "mayura:v1",
+      "back_translation": "Within how many days should an appeal be filed in the appellate tribunal, and within what period should the tribunal attempt to resolve it?",
+      "bt_similarity": 0.911,
+      "acronyms_lost": [],
+      "numbers_missing": [],
+      "needs_review": false,
+      "alternatives": {
+        "sarvam-translate:v1": "अपीलीय न्यायाधिकरण में अपील कितने दिनों के भीतर दायर की जानी चाहिए, और न्यायाधिकरण को इसे कितने समय के भीतर निपटाने का प्रयास करना चाहिए?"
+      },
+      "reviewed": false,
+      "reviewed_by": null
+    }
+  }
+]

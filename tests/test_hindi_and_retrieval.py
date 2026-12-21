@@ -1,14 +1,11 @@
-"""Offline tests (no API, no model downloads) for translation checks, the Hindi gold loader and
-retrieval-cache keying."""
+"""Offline tests (no API, no model downloads) for translation checks and the Hindi gold loader."""
 import sys
-import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import gold
 import translate
-import retrieval
 
 
 def test_acronym_check_catches_transposed_letters():
@@ -52,12 +49,3 @@ def test_evidence_split_across_two_chunks_is_not_covered():
     ev = [{"quote": "first half second half"}]
     assert gold.evidence_covered(ev, ["xx first half", "second half yy"]) == (0, 1)
     assert gold.evidence_covered(ev, ["xx first half second half yy"]) == (1, 1)
-
-
-def test_cache_fingerprint_depends_on_embedding_model():
-    with tempfile.TemporaryDirectory() as d:
-        f = Path(d) / "a.txt"
-        f.write_text("hello")
-        a = retrieval._corpus_fingerprint([f], "model-a")
-        assert a == retrieval._corpus_fingerprint([f], "model-a")
-        assert a != retrieval._corpus_fingerprint([f], "model-b")

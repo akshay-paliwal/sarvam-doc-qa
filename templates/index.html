@@ -27,6 +27,13 @@
   #upload-area.drag { border-color: #06c; background: rgba(0, 102, 204, 0.06); }
 
   #doc-status { margin-top: 8px; font-size: 0.9rem; color: #666; min-height: 1.2em; }
+  #mode-line { margin-top: 14px; font-size: 0.9rem; padding: 8px 10px; border-radius: 4px;
+               background: rgba(128, 128, 128, 0.12); display: flex; gap: 10px; align-items: center; }
+  #mode-line span { flex: 1; }
+  #clear-doc { padding: 3px 10px; font-size: 0.8rem; background: transparent; color: inherit; border-color: #888; display: none; }
+  #corpus-list { margin: 6px 0 0; font-size: 0.82rem; color: #888; }
+  #corpus-list summary { cursor: pointer; }
+  .src-badge { font-size: 0.72rem; color: #888; margin-top: 4px; }
 
   textarea {
     width: 100%;
@@ -38,7 +45,7 @@
     font-size: 0.95rem;
   }
 
-  #chat { margin-top: 24px; display: none; }
+  #chat { margin-top: 24px; }
   .msg { margin: 16px 0; }
   .q { font-weight: 600; }
   .a { white-space: pre-wrap; margin-top: 4px; }
@@ -79,10 +86,10 @@
 </head>
 <body>
   <h1>Document Q&A</h1>
-  <p class="sub">Upload a .txt or .pdf file or paste text below, then ask questions about it.
-    Documents over ~4,000 characters automatically switch to chunked retrieval instead of
-    full-document context — expand "Retrieved context" under an answer to see exactly which
-    chunks were used.</p>
+  <p class="sub">Ask a question to search the built-in corpus, or upload a .txt or .pdf file
+    (or paste text) to ask about that document instead. Documents over ~4,000 characters
+    automatically switch to chunked retrieval instead of full-document context — expand
+    "Retrieved context" under an answer to see exactly which chunks were used.</p>
 
   <div id="upload-area">
     <p>Drag &amp; drop a .txt or .pdf file here, or click to choose one</p>
@@ -91,10 +98,13 @@
   <div id="doc-status"></div>
   <textarea id="doc-text" placeholder="...or paste your text here"></textarea>
 
+  <div id="mode-line"><span id="mode-text"></span><button id="clear-doc" type="button">Clear document</button></div>
+  <details id="corpus-list" hidden><summary id="corpus-summary"></summary><div id="corpus-docs"></div></details>
+
   <div id="chat">
     <div id="messages"></div>
     <div id="ask-row">
-      <input type="text" id="question" placeholder="Ask a question about the document...">
+      <input type="text" id="question" placeholder="Ask a question...">
       <button id="ask-btn">Ask</button>
     </div>
   </div>
@@ -108,6 +118,31 @@
   const messages = document.getElementById('messages');
   const questionInput = document.getElementById('question');
   const askBtn = document.getElementById('ask-btn');
+  const modeText = document.getElementById('mode-text');
+  const clearDoc = document.getElementById('clear-doc');
+  const corpusList = document.getElementById('corpus-list');
+  let corpusCount = null;
+
+  function updateMode() {
+    const hasDoc = docText.value.trim().length > 0;
+    clearDoc.style.display = hasDoc ? 'inline-block' : 'none';
+    corpusList.hidden = hasDoc || corpusCount === null;
+    modeText.textContent = hasDoc
+      ? 'Answering from your document only — the built-in corpus is not searched.'
+      : corpusCount === null
+        ? 'No document loaded — questions search the built-in corpus.'
+        : `No document loaded — questions search the built-in corpus (${corpusCount} documents).`;
+  }
+
+  async function loadCorpus() {
+    try {
+      const data = await (await fetch('/corpus')).json();
+      corpusCount = data.documents.length;
+      document.getElementById('corpus-summary').textContent = `Built-in corpus: ${corpusCount} documents`;
+      document.getElementById('corpus-docs').textContent = data.documents.map(d => d.name).join(', ');
+    } catch (err) { /* the mode line still works without the list */ }
+    updateMode();
+  }
 
   function loadFile(file) {
     if (!file) return;
@@ -144,8 +179,8 @@
   function setDocument(text, name, note) {
     docText.value = text;
     docStatus.textContent = `Loaded "${name}" (${text.length.toLocaleString()} characters)${note || ''}`;
-    chat.style.display = 'block';
     resetConversation();
+    updateMode();
   }
 
   uploadArea.addEventListener('click', () => fileInput.click());
@@ -171,8 +206,16 @@
 
   docText.addEventListener('input', () => {
     docStatus.textContent = '';
-    if (docText.value.trim()) chat.style.display = 'block';
     resetConversation();
+    updateMode();
+  });
+
+  clearDoc.addEventListener('click', () => {
+    docText.value = '';
+    docStatus.textContent = '';
+    fileInput.value = '';
+    resetConversation();
+    updateMode();
   });
 
   function escapeHtml(str) {
@@ -192,7 +235,7 @@
       chunkDiv.className = 'chunk';
       const meta = document.createElement('div');
       meta.className = 'chunk-meta';
-      meta.textContent = `#${i + 1} · similarity ${chunk.score.toFixed(3)}`;
+      meta.textContent = `#${i + 1}${chunk.doc ? ' · ' + chunk.doc : ''} · similarity ${chunk.score.toFixed(3)}`;
       chunkDiv.appendChild(meta);
       const text = document.createElement('div');
       text.textContent = chunk.text;
@@ -204,8 +247,8 @@
 
   async function ask() {
     const question = questionInput.value.trim();
-    const document_ = docText.value.trim();
-    if (!question || !document_) return;
+    const document_ = docText.value.trim();   // empty -> the server searches the built-in corpus
+    if (!question) return;
 
     const qDiv = document.createElement('div');
     qDiv.className = 'msg';
@@ -226,6 +269,10 @@
       aDiv.classList.remove('loading');
       if (res.ok) {
         aDiv.textContent = data.answer;
+        const badge = document.createElement('div');
+        badge.className = 'src-badge';
+        badge.textContent = data.source === 'corpus' ? 'Answered from the built-in corpus' : 'Answered from your document';
+        qDiv.appendChild(badge);
         if (data.retrieval) {
           qDiv.appendChild(renderRetrieval(data.retrieval));
         }
@@ -245,6 +292,8 @@
     }
   }
 
+  loadCorpus();
+  updateMode();
   askBtn.addEventListener('click', ask);
   questionInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') ask(); });
 </script>

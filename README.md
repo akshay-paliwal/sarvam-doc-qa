@@ -7,8 +7,9 @@ measurement, and judge-reliability cross-checks. Built as hands-on practice for 
 Scientist (Evaluations) role: the point isn't just that the Q&A tool works, it's proving
 *how well* it works and documenting exactly where it doesn't.
 
-Two ways to use it: a CLI (`qa_script.py`) and a Flask web UI (`app.py`) where you can
-upload your own document (`.txt` or `.pdf`) and ask questions about it.
+Two ways to use it: a CLI (`qa_script.py`) and a Flask web UI (`app.py`). The web UI answers
+questions about the built-in corpus by default, or about a document you upload (`.txt` or
+`.pdf`) or paste — in which case only that document is used.
 
 For the full narrative — baseline, approach, metrics, and detailed findings from building
 this — see [SUMMARY.md](SUMMARY.md).
@@ -19,6 +20,7 @@ this — see [SUMMARY.md](SUMMARY.md).
 flowchart LR
     DOCS[("documents/\n(10 files)")] -->|"single-doc mode"| CORE
     DOCS -->|"--corpus mode"| RET
+    DOCS -->|"web UI, no document"| RET
     UPLOAD["Uploaded .txt / .pdf\n(web UI)"] -->|"greater than 4,000 chars"| RET
     UPLOAD -->|"4,000 chars or less"| CORE
 
@@ -46,7 +48,7 @@ The evaluation layer (below) sits outside this diagram — each eval script driv
 above the same way the CLI or web UI would, just programmatically and at scale.
 
 **Design decisions worth knowing:**
-- **No vector database.** At this corpus size (6 documents, ~45 chunks), embeddings live in
+- **No vector database.** At this corpus size (10 documents, ~750 chunks), embeddings live in
   memory / a pickle cache. A real vector DB would be the first thing to add if the corpus
   grew past a few hundred documents.
 - **No hosted embeddings API** — Sarvam doesn't have one, so `retrieval.py` uses a local
@@ -55,6 +57,13 @@ above the same way the CLI or web UI would, just programmatically and at scale.
 - **Structure-aware chunking**, not fixed-size windows — these documents have numbered
   section headers (`"1. Scheme"`, `"2. Objective"`, ...), so sections are the natural chunk
   boundary, with a sliding-window fallback for oversized sections.
+- **Per-document index cache.** Each document is stored in the cache under the SHA-256 of
+  its text, with its chunks and embeddings. On every load each file is re-hashed: unchanged
+  documents are reused, a changed or new document is re-chunked and re-embedded, and a
+  deleted document's chunks are dropped. Editing one document re-embeds just that document
+  (measured: 7 chunks instead of 746). The cache is discarded wholesale if the embedding
+  model or the chunking rules change. It is a performance cache only — never part of the
+  answer.
 - **Stateless backend.** Neither the CLI nor the Flask app keeps conversation state
   server-side; the client (or caller) resends the document and conversation history with
   every request. The only server-side cache is a bounded, in-memory *performance* cache of
@@ -138,8 +147,16 @@ across *all* documents in `documents/` and answers using only those.
 ```bash
 python app.py
 ```
-Then open **http://127.0.0.1:5000**. Upload a `.txt`/`.pdf` file (drag-and-drop or file
-picker) or paste text, then ask questions in a chat-style interface:
+Then open **http://127.0.0.1:5000**. The page has two modes, shown in a line above the chat:
+- **No document loaded** — questions are answered from the built-in corpus (everything in
+  `documents/`), the same retrieval as `qa_script.py --corpus`. Each retrieved chunk is
+  labelled with its source document. (The first question after a cold start loads the
+  embedding model; the server warms the index in the background.)
+- **A document loaded** (upload a `.txt`/`.pdf` via drag-and-drop or the file picker, or
+  paste text) — answers come from *that document only*; the corpus is not searched. Use
+  **Clear document** to go back to corpus mode.
+
+Then ask questions in a chat-style interface:
 - Documents ≤ ~4,000 characters use the whole document as context (matches the CLI's
   single-document mode).
 - Larger documents automatically switch to chunked retrieval — expand **"Retrieved

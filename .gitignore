@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 .env
 .embeddings_cache*.pkl
+.index_cache*.pkl
 venv/
 .venv/
 *.egg-info/

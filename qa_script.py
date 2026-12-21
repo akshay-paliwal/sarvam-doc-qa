@@ -124,6 +124,11 @@ def ask(question: str, document: str, model: str, api_key: str) -> dict:
     return result
 
 
+def corpus_excerpts(retrieved: list) -> str:
+    """Format retrieved (Chunk, score) pairs as source-labelled excerpts for CORPUS_SYSTEM_PROMPT."""
+    return "\n\n".join(f"[Source: {chunk.doc}]\n{chunk.text}" for chunk, _score in retrieved)
+
+
 def ask_corpus(question: str, model: str, api_key: str, top_k: int = 4) -> dict:
     """Answer a question via retrieval across every document in documents/, rather than one
     named document. Returns (api_result, retrieved) so callers can inspect what was retrieved."""
@@ -132,9 +137,8 @@ def ask_corpus(question: str, model: str, api_key: str, top_k: int = 4) -> dict:
     chunks, embeddings = retrieval.build_index()
     retrieved = retrieval.retrieve(question, chunks, embeddings, top_k=top_k)
 
-    excerpts = "\n\n".join(f"[Source: {chunk.doc}]\n{chunk.text}" for chunk, _score in retrieved)
     messages = [
-        {"role": "system", "content": CORPUS_SYSTEM_PROMPT.format(excerpts=excerpts)},
+        {"role": "system", "content": CORPUS_SYSTEM_PROMPT.format(excerpts=corpus_excerpts(retrieved))},
         {"role": "user", "content": question},
     ]
     result = chat_completion(messages, model, api_key, reasoning_effort=None)

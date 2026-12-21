@@ -1,3 +1,5 @@
+> File paths below predate the restructure in `docs/TUNING_LOG.md` (last entry maps old to new); the commands now run as `python -m ...` from the repo root.
+
 # Project Summary: Sarvam AI Document Q&A + Evaluation
 
 A RAG-style Q&A tool over Indian government scheme documents, built on Sarvam AI's chat
@@ -23,12 +25,12 @@ Model: `sarvam-105b`, temperature 0.2, reasoning ("thinking mode") disabled — 
 
 Three documents (PM-KISAN, Ayushman Bharat/PMJAY, PMAY housing — all Indian government
 welfare schemes, chosen for dense, easily-verifiable factual content) were summarized into
-plain-text files. `qa_script.py` answers a single question against a single document via one
+plain-text files. `docqa/qa.py` answers a single question against a single document via one
 API call per query.
 
 Two complementary evaluation layers were then built on top:
 
-1. **Gold-set comparison** (`gold_qa.json`, `evaluate.py`) — 15 hand-written questions (5 per
+1. **Gold-set comparison** (`evals/gold_qa.json`, `evals/evaluate.py`) — 15 hand-written questions (5 per
    document) with known-correct reference answers, scored by an LLM-as-judge for correctness
    (does the answer match the reference in substance?) and separately for faithfulness (is
    every claim actually supported by the document?). Splitting these into two axes matters:
@@ -36,7 +38,7 @@ Two complementary evaluation layers were then built on top:
    unstated detail) or incomplete without being unfaithful (omitting a true detail, as
    observed below).
 
-2. **Adversarial edge-case testing** (`edge_cases.json`, `test_hallucination.py`) — 12
+2. **Adversarial edge-case testing** (`evals/edge_cases.json`, `evals/hallucination.py`) — 12
    deliberately unanswerable or misleading questions across 4 categories (3 each):
    off-topic, wrong-document (a question that belongs to a different one of the three
    schemes), absent-detail (a plausible-sounding statistic never stated in the document),
@@ -57,7 +59,7 @@ real eval framework interact: automation triages, humans review the disagreement
 ## Approach — Phase 2: retrieval + eval hardening
 
 The single-document baseline above still works exactly as described, and remains the
-"oracle" mode `evaluate.py` scores — but it doesn't generalize past a handful of documents
+"oracle" mode `evals/evaluate.py` scores — but it doesn't generalize past a handful of documents
 you already know the name of. Phase 2 added a real retrieval path and two harder evaluation
 questions that only make sense once retrieval exists.
 
@@ -71,11 +73,11 @@ rather than trivially easy.
 `sentence-transformers` model (`all-MiniLM-L6-v2`) for embeddings: a standard hybrid
 pattern, open/local embedding model plus hosted LLM for generation. Chunking is
 structure-aware (split on the documents' own numbered section headers, not an arbitrary
-fixed window) with disk-cached embeddings. `qa_script.py --corpus "<question>"` retrieves
+fixed window) with disk-cached embeddings. `python -m docqa.qa --corpus "<question>"` retrieves
 the top-k chunks across the whole corpus by cosine similarity and answers using only those
 — no document name required.
 
-**Retrieval evaluation (`evaluate_retrieval.py`)** — `gold_qa.json` already labels each
+**Retrieval evaluation (`evaluate_retrieval.py`)** — `evals/gold_qa.json` already labels each
 question's correct source document, which doubles as retrieval ground truth for free. This
 measures hit-rate (did retrieval surface the right document at all?) separately from
 end-to-end corpus-mode quality (retrieval + generation, judged the same correctness/
@@ -128,7 +130,7 @@ than expected.
 - **A real infrastructure bug, not a model failure, was found and fixed mid-evaluation.**
   Sarvam's "thinking mode" is on by default, and its internal reasoning tokens share the
   same `max_tokens` budget as the visible reply. On several occasions — including once on
-  a genuine `qa_script.py` answer to an adversarial false-premise question, even at
+  a genuine `docqa/qa.py` answer to an adversarial false-premise question, even at
   `max_tokens=4096` — the model exhausted its budget mid-"thinking" and returned `null`
   content with `finish_reason="length"`. This initially surfaced as a false "hallucination"
   in the report (a `null` answer being judged against the document). The fix — disabling
@@ -177,7 +179,7 @@ than expected.
   no PM-KISAN text; Fisher p = 0.10, so suggestive rather than conclusive). The prompt has been
   fixed. The point about scoring faithfulness separately from correctness stands; the claim
   that two same-family judges share a blind spot for *scheme confusion* was built on this bug
-  and should be treated as unproven. Details in TUNING_LOG.md.
+  and should be treated as unproven. Details in [TUNING_LOG.md](TUNING_LOG.md).
 
 - **Judge-model agreement measures judge variance, not judge accuracy — and 100% agreement
   turned out to be a static number covering a real, shared blind spot.** Re-judging the same

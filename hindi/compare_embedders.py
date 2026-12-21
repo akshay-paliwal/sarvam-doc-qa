@@ -14,18 +14,18 @@ Hindi condition 1 (cross-lingual): Hindi question, English documents. Absent-ans
 no evidence to retrieve and are excluded. Uses the dev split only — embedder choice is tuning.
 
 Usage:
-    python compare_embedders.py [--models a,b,c] [--k 4]
+    python -m hindi.compare_embedders [--models a,b,c] [--k 4]
 """
 
 import argparse
 import json
 from pathlib import Path
 
-import gold
-import retrieval
-from stats import fmt_rate
+from docqa import retrieval
+from evals import gold
+from evals.stats import fmt_rate
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).parent   # outputs sit next to this script in hindi/
 DEFAULT_MODELS = [
     "all-MiniLM-L6-v2",
     "paraphrase-multilingual-MiniLM-L12-v2",

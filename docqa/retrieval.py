@@ -27,8 +27,8 @@ from pathlib import Path
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
-ROOT = Path(__file__).parent
-DOCS_DIR = ROOT / "documents"
+from docqa.paths import DOCS_DIR, ROOT
+
 DEFAULT_MODEL = os.environ.get("EMBEDDING_MODEL", "intfloat/multilingual-e5-small")
 EMBEDDING_MODEL_NAME = DEFAULT_MODEL  # kept for older callers
 
@@ -210,7 +210,7 @@ if __name__ == "__main__":
     import sys
 
     if len(sys.argv) < 2:
-        sys.exit("Usage: python retrieval.py \"<query>\"")
+        sys.exit("Usage: python -m docqa.retrieval \"<query>\"")
     chunks, embeddings = build_index()
     print(f"Indexed {len(chunks)} chunks from {len(set(c.doc for c in chunks))} documents.\n")
     for chunk, score in retrieve(sys.argv[1], chunks, embeddings):

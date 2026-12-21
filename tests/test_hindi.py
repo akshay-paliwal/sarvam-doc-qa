@@ -1,11 +1,6 @@
-"""Offline tests (no API, no model downloads) for translation checks and the Hindi gold loader."""
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-import gold
-import translate
+"""Offline tests (no API) for the parked Hindi tooling: translation sanity checks and the Hindi gold loader."""
+from evals import gold
+from hindi import translate
 
 
 def test_acronym_check_catches_transposed_letters():
@@ -43,9 +38,3 @@ def test_hindi_gold_reuses_english_answer_split_and_evidence():
         e = english[q["id"]]
         assert q["lang"] == "hi" and q["question"] != e["question"]
         assert (q["answer"], q["split"], q["type"], q["evidence"]) == (e["answer"], e["split"], e["type"], e["evidence"])
-
-
-def test_evidence_split_across_two_chunks_is_not_covered():
-    ev = [{"quote": "first half second half"}]
-    assert gold.evidence_covered(ev, ["xx first half", "second half yy"]) == (0, 1)
-    assert gold.evidence_covered(ev, ["xx first half second half yy"]) == (1, 1)

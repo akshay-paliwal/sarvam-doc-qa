@@ -2,7 +2,7 @@
 """RAG-style Q&A over the documents/ corpus using Sarvam AI's chat completion API.
 
 Two modes:
-  1. Single-document mode (the original, still used by evaluate.py/test_hallucination.py):
+  1. Single-document mode (the original, still used by evals/evaluate.py and evals/hallucination.py):
      the whole named document is passed as context — no retrieval needed at this scale.
   2. Corpus mode (--corpus): retrieval.py embeds and chunks every document in documents/,
      and only the top-k most relevant chunks (across all documents) are passed as context.
@@ -10,16 +10,17 @@ Two modes:
 
 Usage:
     export SARVAM_API_KEY=<your key>
-    python qa_script.py pm_kisan "How much money do farmers get per year?"
-    python qa_script.py --corpus "Which scheme provides free LPG connections?"
+    python -m docqa.qa pm_kisan "How much money do farmers get per year?"
+    python -m docqa.qa --corpus "Which scheme provides free LPG connections?"
 """
 
 import argparse
 import os
 import sys
-from pathlib import Path
 
 import requests
+
+from docqa.paths import DOCS_DIR
 
 API_URL = "https://api.sarvam.ai/v1/chat/completions"
 DEFAULT_MODEL = "sarvam-105b"
@@ -27,7 +28,6 @@ DEFAULT_MODEL = "sarvam-105b"
 # Running tally of API usage in this process; eval scripts print and save it, because long-document
 # runs (full document in the prompt, and again in the faithfulness judge) burn credits fast.
 USAGE = {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0}
-DOCS_DIR = Path(__file__).parent / "documents"
 
 SYSTEM_PROMPT = (
     "You are a knowledgeable assistant answering questions using only the document below. "
@@ -132,7 +132,7 @@ def corpus_excerpts(retrieved: list) -> str:
 def ask_corpus(question: str, model: str, api_key: str, top_k: int = 4) -> dict:
     """Answer a question via retrieval across every document in documents/, rather than one
     named document. Returns (api_result, retrieved) so callers can inspect what was retrieved."""
-    import retrieval  # lazy: avoids loading the embedding model for single-document mode
+    from docqa import retrieval  # lazy: avoids loading the embedding model for single-document mode
 
     chunks, embeddings = retrieval.build_index()
     retrieved = retrieval.retrieve(question, chunks, embeddings, top_k=top_k)

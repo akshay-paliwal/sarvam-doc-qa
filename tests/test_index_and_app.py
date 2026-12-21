@@ -3,16 +3,12 @@ two modes. A tiny deterministic fake embedder stands in for the real model, and 
 asked to embed — that count is how we prove that unchanged documents are not re-embedded."""
 import hashlib
 import pickle
-import sys
-from pathlib import Path
 
 import numpy as np
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
 import app as webapp
-import retrieval
+from docqa import retrieval
 
 DOC_A = "1. Alpha scheme\nAlpha pays farmers money every year.\n2. Alpha eligibility\nOnly farmers qualify for alpha."
 DOC_B = "1. Beta scheme\nBeta gives free gas connections to households.\n2. Beta eligibility\nHouseholds below the poverty line."

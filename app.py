@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Minimal Flask web UI for qa_script.py — ask questions about the built-in corpus, or about
+"""Minimal Flask web UI for the docqa pipeline — ask questions about the built-in corpus, or about
 a document you upload or paste.
 
 Two modes, chosen per question by whether the request carries a document:
   * no document  -> corpus mode: retrieve across every document in documents/ (the same index
-                    and retrieval as `qa_script.py --corpus`) and answer from the top-k chunks,
+                    and retrieval as `python -m docqa.qa --corpus`) and answer from the top-k chunks,
                     each labelled with its source document.
   * document     -> answer from that document only; the built-in corpus is not consulted.
 
@@ -17,9 +17,9 @@ restart, so it never changes what the endpoint returns, only how fast.
 
 Documents at or under RETRIEVAL_THRESHOLD_CHARS are still handled the original way (the
 whole document as context, single system_prompt). Longer documents automatically switch to
-retrieval mode: chunked (by qa_script/retrieval.py's structure-aware chunker), embedded
+retrieval mode: chunked (by docqa/retrieval.py's structure-aware chunker), embedded
 locally, and only the top-k most relevant chunks for each specific question are sent as
-context — the same real retrieval qa_script.py's --corpus mode uses, but scoped to one
+context — the same real retrieval `docqa.qa --corpus` uses, but scoped to one
 ad-hoc uploaded document instead of the fixed documents/ corpus. The retrieved chunks (and
 their similarity scores) are returned alongside the answer so the UI can show exactly what
 the model was given.
@@ -40,8 +40,8 @@ from pathlib import Path
 from flask import Flask, jsonify, render_template, request
 from pypdf import PdfReader
 
-import retrieval
-from qa_script import (CORPUS_SYSTEM_PROMPT, DEFAULT_MODEL, EXCERPT_SYSTEM_PROMPT, SYSTEM_PROMPT,
+from docqa import retrieval
+from docqa.qa import (CORPUS_SYSTEM_PROMPT, DEFAULT_MODEL, EXCERPT_SYSTEM_PROMPT, SYSTEM_PROMPT,
                        chat_completion, corpus_excerpts)
 
 

@@ -178,3 +178,25 @@ deterministic, so differences between runs are exact — the uncertainty is whic
 drawn, not run-to-run noise. Correction to an earlier note: "40–60% chunk-level" came from the
 15-question Hindi-paired subset (English 9/15, Hindi 6/15); on all 24 dev questions English is
 71%. The test split was not used.
+
+## 2026-12-21 — Project restructure (file paths in older entries use the old layout)
+
+The flat root (about 40 entries, a third of them generated reports) became a small package layout.
+Behaviour is unchanged: the retrieval baseline above reproduces exactly after the move, and all
+tests pass. Old path to new path:
+
+| Old | New |
+|---|---|
+| `qa_script.py`, `retrieval.py` | `docqa/qa.py`, `docqa/retrieval.py` (+ `docqa/paths.py`) |
+| `documents/`, `sources.json`, `fetch_corpus.py`, `ingest_pdf.py` | `corpus/documents/`, `corpus/sources.json`, `corpus/fetch_corpus.py`, `corpus/ingest_pdf.py` |
+| `gold.py`, `stats.py`, `ir_metrics.py`, `gold_qa.json`, `edge_cases.json` | `evals/` (same names) |
+| `evaluate.py`, `evaluate_retrieval.py`, `judge_reliability.py` | `evals/` (same names) |
+| `test_hallucination.py` | `evals/hallucination.py` (it is not a pytest file) |
+| `translate.py`, `build_hindi_gold.py`, `compare_embedders.py`, `gold_qa_hi.json`, `data/translations_cache.json`, `embedder_comparison_dev.*` | `hindi/` |
+| `*_report*.md`, `*_results*.json` | `results/` (latest dev-split only) |
+| `SUMMARY.md`, `TUNING_LOG.md` | `docs/` |
+
+Commands now run from the repo root as modules, e.g. `python -m evals.evaluate_retrieval
+--retrieval-only`; `python app.py` is unchanged. Removed as superseded (still in git history): the
+original unsplit 30-question reports (`eval_*`, `retrieval_eval_*`) and the September
+judge-reliability report.

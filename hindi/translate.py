@@ -12,7 +12,7 @@ Checks (all cheap and automatic):
   * numbers    — every digit sequence in the English must appear unchanged in the Hindi
   * back-translation similarity — translate back to English and compare with the original
 
-Usage (library): from translate import translate, check_translation
+Usage (library): from hindi.translate import translate, check_translation
 """
 
 import hashlib
@@ -20,16 +20,18 @@ import json
 import os
 import re
 import time
-from pathlib import Path
 
 import requests
+
+from docqa.paths import TRANSLATIONS_CACHE
+
 
 class QuotaExhausted(RuntimeError):
     """The Translate endpoint reports no credits (HTTP 402)."""
 
 
 API_URL = "https://api.sarvam.ai/translate"
-CACHE_PATH = Path(__file__).parent / "data" / "translations_cache.json"
+CACHE_PATH = TRANSLATIONS_CACHE
 LIMITS = {"mayura:v1": 1000, "sarvam-translate:v1": 2000}
 
 _cache = None

@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Turn a source PDF into a corpus text file under documents/.
 
-Keeps the original PDF in documents_src/ (provenance) and writes documents/<name>.txt with
+Keeps the original PDF in corpus/documents_src/ (provenance) and writes documents/<name>.txt with
 `[Page N]` markers so a retrieved chunk — and a gold-set evidence quote — can be traced back
 to a page. Pages with almost no extractable text (scans, blank pages, pure images) are
 dropped and reported; a PDF that is mostly empty is a scanned document and needs OCR, which
 this tool deliberately does not attempt.
 
 Usage:
-    python ingest_pdf.py documents_src/some.pdf --name some_doc --source-url https://...
+    python -m corpus.ingest_pdf corpus/documents_src/some.pdf --name some_doc --source-url https://...
 """
 
 import argparse
@@ -18,8 +18,7 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
-ROOT = Path(__file__).parent
-DOCS_DIR = ROOT / "documents"
+from docqa.paths import DOCS_DIR, ROOT
 MIN_PAGE_CHARS = 50
 
 

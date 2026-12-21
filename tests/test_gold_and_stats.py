@@ -1,14 +1,10 @@
 """Offline tests (no API calls) for the gold-set tooling and the statistics helpers."""
 import copy
-import sys
-from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-import gold
-from stats import fmt_rate, mcnemar_exact, wilson_interval
+from evals import gold
+from evals.stats import fmt_rate, mcnemar_exact, wilson_interval
 
 
 def test_wilson_matches_known_values():
@@ -31,7 +27,7 @@ def test_mcnemar_only_counts_discordant_pairs():
 def test_committed_gold_set_is_valid():
     problems = gold.validate(gold.load_all())
     if any("not found in" in p and "evidence quote" not in p for p in problems):
-        pytest.skip("real-world corpus not fetched yet: run `python fetch_corpus.py`")
+        pytest.skip("real-world corpus not fetched yet: run `python -m corpus.fetch_corpus`")
     assert problems == []
 
 
@@ -68,3 +64,9 @@ def test_unverified_items_are_flagged():
 def test_verified_only_filter():
     items = gold.load_gold(split="all", verified_only=True)
     assert all(q["verified"] for q in items)
+
+
+def test_evidence_split_across_two_chunks_is_not_covered():
+    ev = [{"quote": "first half second half"}]
+    assert gold.evidence_covered(ev, ["xx first half", "second half yy"]) == (0, 1)
+    assert gold.evidence_covered(ev, ["xx first half second half yy"]) == (1, 1)

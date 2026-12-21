@@ -27,8 +27,8 @@ no LLM calls, no API key, no credits — which is the fast loop for tuning the r
 
 Usage:
     export SARVAM_API_KEY=<your key>
-    python evaluate_retrieval.py                     # retrieval + end-to-end answers (uses credits)
-    python evaluate_retrieval.py --retrieval-only    # retrieval metrics only (free)
+    python -m evals.evaluate_retrieval                     # retrieval + end-to-end answers (uses credits)
+    python -m evals.evaluate_retrieval --retrieval-only    # retrieval metrics only (free)
 """
 
 import argparse
@@ -37,14 +37,12 @@ import os
 import sys
 from pathlib import Path
 
-import gold
-import ir_metrics
-import qa_script
-import retrieval
-from evaluate import judge_correctness, judge_faithfulness
-from stats import fmt_mean, fmt_rate, mean_ci
-
-ROOT = Path(__file__).parent
+from docqa import qa as qa_script
+from docqa import retrieval
+from docqa.paths import RESULTS_DIR
+from evals import gold, ir_metrics
+from evals.evaluate import judge_correctness, judge_faithfulness
+from evals.stats import fmt_mean, fmt_rate, mean_ci
 
 
 def _suffix(lang: str) -> str:
@@ -53,12 +51,12 @@ def _suffix(lang: str) -> str:
 
 def results_path(split: str, lang: str = "en", retrieval_only: bool = False) -> Path:
     name = "retrieval_metrics" if retrieval_only else "retrieval_eval_results"
-    return ROOT / f"{name}_{split}{_suffix(lang)}.json"
+    return RESULTS_DIR / f"{name}_{split}{_suffix(lang)}.json"
 
 
 def report_path(split: str, lang: str = "en", retrieval_only: bool = False) -> Path:
     name = "retrieval_metrics" if retrieval_only else "retrieval_eval_report"
-    return ROOT / f"{name}_{split}{_suffix(lang)}.md"
+    return RESULTS_DIR / f"{name}_{split}{_suffix(lang)}.md"
 
 
 TOP_K = 4
@@ -281,6 +279,7 @@ def main():
     answer_results = [] if args.retrieval_only else evaluate_corpus_answers(gold_set, args.model, args.judge_model, api_key, top_k=args.top_k)
     summary = summarize(hit_results, answer_results, top_k=args.top_k)
 
+    RESULTS_DIR.mkdir(exist_ok=True)
     out = results_path(args.split, args.lang, args.retrieval_only)
     rep_path = report_path(args.split, args.lang, args.retrieval_only)
     out.write_text(json.dumps(

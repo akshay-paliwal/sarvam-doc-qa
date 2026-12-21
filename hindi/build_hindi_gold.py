@@ -9,24 +9,21 @@ source of truth); only the questions are translated. Everything is cached in
 data/translations_cache.json, so re-running is free and deterministic, and editing an English
 question only re-translates that question.
 
-Outputs: gold_qa_hi.json, edge_cases_hi.json  (loaded by gold.load_gold(lang="hi") and
-test_hallucination.py --lang hi). `needs_review` marks translations a human should look at first;
+Outputs: hindi/gold_qa_hi.json, hindi/edge_cases_hi.json  (loaded by gold.load_gold(lang="hi")). `needs_review` marks translations a human should look at first;
 a native speaker should still read a random sample of the *unflagged* ones too.
 
 Usage:
-    python build_hindi_gold.py
+    python -m hindi.build_hindi_gold
 """
 
 import json
 import sys
-from pathlib import Path
 
 from sentence_transformers import SentenceTransformer, util
 
-import gold
-from translate import QuotaExhausted, check_translation, translate
-
-ROOT = Path(__file__).parent
+from docqa.paths import EDGE_CASES_HI_PATH, EDGE_CASES_PATH, GOLD_HI_PATH
+from evals import gold
+from hindi.translate import QuotaExhausted, check_translation, translate
 MODELS = ("sarvam-translate:v1", "mayura:v1")
 BT_REVIEW_THRESHOLD = 0.80   # back-translation similarity below this -> needs_review
 
@@ -84,11 +81,11 @@ def translate_all(rows: list, label: str) -> tuple:
 
 def main():
     en_gold = [q for q in gold.load_all() if q.get("lang", "en") == "en"]
-    edge = json.loads((ROOT / "edge_cases.json").read_text())
+    edge = json.loads(EDGE_CASES_PATH.read_text())
     results = {}
-    for name, rows, out in (("gold", en_gold, "gold_qa_hi.json"), ("edge cases", edge, "edge_cases_hi.json")):
+    for name, rows, out in (("gold", en_gold, GOLD_HI_PATH), ("edge cases", edge, EDGE_CASES_HI_PATH)):
         done, missing = translate_all(rows, name)
-        (ROOT / out).write_text(json.dumps(done, ensure_ascii=False, indent=2) + "\n")
+        out.write_text(json.dumps(done, ensure_ascii=False, indent=2) + "\n")
         results[name] = (done, missing, len(rows))
 
     for name, (rows, missing, total) in results.items():

@@ -15,11 +15,11 @@ and tuning prompts/chunking on the same questions you report on inflates the num
   * Running on the test split is appended to test_runs.log, so repeated peeking is visible.
 
 Usage:
-    python gold.py validate              # schema + evidence-quote checks + split coverage
-    python gold.py split                 # assign dev/test to any question without a split
-    python gold.py review [--split test] # write gold_review.md for hand verification
-    python gold.py verify --ids a,b --by NAME
-    python gold.py stats
+    python -m evals.gold validate              # schema + evidence-quote checks + split coverage
+    python -m evals.gold split                 # assign dev/test to any question without a split
+    python -m evals.gold review [--split test] # write gold_review.md for hand verification
+    python -m evals.gold verify --ids a,b --by NAME
+    python -m evals.gold stats
 """
 
 import argparse
@@ -33,12 +33,10 @@ from collections import Counter
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).parent
-GOLD_PATH = ROOT / "gold_qa.json"
-GOLD_HI_PATH = ROOT / "gold_qa_hi.json"
-DOCS_DIR = ROOT / "documents"
-REVIEW_PATH = ROOT / "gold_review.md"
-TEST_LOG = ROOT / "test_runs.log"
+from docqa.paths import DOCS_DIR, GOLD_HI_PATH, GOLD_PATH, RESULTS_DIR, ROOT, TEST_LOG
+
+REVIEW_PATH = RESULTS_DIR / "gold_review.md"
+REVIEW_HI_PATH = RESULTS_DIR / "gold_review_hi.md"
 
 TYPES = ("single_fact", "numeric", "multi_hop", "absent", "false_premise")
 SPLITS = ("dev", "test")
@@ -106,7 +104,7 @@ def validate(items: list, docs_dir: Path = DOCS_DIR) -> list:
         if q.get("type") not in TYPES:
             problems.append(f"{qid}: type {q.get('type')!r} not in {TYPES}")
         if q.get("split") not in SPLITS:
-            problems.append(f"{qid}: split {q.get('split')!r} not in {SPLITS} (run `gold.py split`)")
+            problems.append(f"{qid}: split {q.get('split')!r} not in {SPLITS} (run `python -m evals.gold split`)")
         for d in q.get("documents") or [q.get("document", "")]:
             if doc_text(d) is None:
                 problems.append(f"{qid}: document {d!r} not found in {docs_dir}")
@@ -195,7 +193,7 @@ def _write_review(items: list, path: Path) -> None:
     lines = ["# Gold-set review sheet", "",
              "For each item check three things together: (1) the question is clear and answerable from the",
              "document, (2) the reference answer is correct **and complete**, (3) the evidence quote",
-             "actually supports the answer. Then record it with `python gold.py verify --ids ... --by YOU`.", ""]
+             "actually supports the answer. Then record it with `python -m evals.gold verify --ids ... --by YOU`.", ""]
     for q in items:
         mark = "x" if q.get("verified") else " "
         lines.append(f"## [{mark}] `{q['id']}` — {q['document']} · {q['type']} · {q.get('split', '?')}")
@@ -279,8 +277,8 @@ def main():
                 if t["acronyms_lost"] or t["numbers_missing"]:
                     lines.append(f"- check failed: acronyms {t['acronyms_lost']}, numbers {t['numbers_missing']}")
             lines.append("")
-        (ROOT / "gold_review_hi.md").write_text("\n".join(lines))
-        print(f"wrote gold_review_hi.md: {len(flagged)} flagged + {len(sample)} sampled of {len(hindi)} translated")
+        REVIEW_HI_PATH.write_text("\n".join(lines))
+        print(f"wrote {REVIEW_HI_PATH.name}: {len(flagged)} flagged + {len(sample)} sampled of {len(hindi)} translated")
     elif args.cmd == "verify":
         wanted = {i.strip() for i in args.ids.split(",") if i.strip()}
         known = {q["id"] for q in items}

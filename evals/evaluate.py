@@ -14,9 +14,9 @@ only to produce reportable numbers — each test run is appended to test_runs.lo
 
 Usage:
     export SARVAM_API_KEY=<your key>
-    python evaluate.py                    # dev split
-    python evaluate.py --split test       # held-out split, for reporting
-    python evaluate.py --verified-only    # only human-verified reference answers
+    python -m evals.evaluate                    # dev split
+    python -m evals.evaluate --split test       # held-out split, for reporting
+    python -m evals.evaluate --verified-only    # only human-verified reference answers
 """
 
 import argparse
@@ -26,12 +26,11 @@ import re
 import sys
 from pathlib import Path
 
-import gold
-import qa_script
-from qa_script import DEFAULT_MODEL, ask, chat_completion, load_document
-from stats import fmt_rate
-
-ROOT = Path(__file__).parent
+from docqa import qa as qa_script
+from docqa.paths import RESULTS_DIR
+from docqa.qa import DEFAULT_MODEL, ask, chat_completion, load_document
+from evals import gold
+from evals.stats import fmt_rate
 
 
 def _suffix(lang: str) -> str:
@@ -39,11 +38,11 @@ def _suffix(lang: str) -> str:
 
 
 def results_path(split: str, lang: str = "en") -> Path:
-    return ROOT / f"eval_results_{split}{_suffix(lang)}.json"
+    return RESULTS_DIR / f"eval_results_{split}{_suffix(lang)}.json"
 
 
 def report_path(split: str, lang: str = "en") -> Path:
-    return ROOT / f"eval_report_{split}{_suffix(lang)}.md"
+    return RESULTS_DIR / f"eval_report_{split}{_suffix(lang)}.md"
 
 CORRECTNESS_JUDGE_PROMPT = (
     "You are grading a model's answer against a known-correct reference answer.\n\n"
@@ -273,6 +272,7 @@ def main():
     results = run_eval(gold_set, args.model, args.judge_model, api_key)
     summary = summarize(results)
 
+    RESULTS_DIR.mkdir(exist_ok=True)
     out, rep = results_path(args.split, args.lang), report_path(args.split, args.lang)
     out.write_text(json.dumps({"split": args.split, "lang": args.lang, "usage": dict(qa_script.USAGE), "summary": summary, "results": results}, indent=2, ensure_ascii=False))
     write_report(results, summary, rep, f"{args.split}, {args.lang}")

@@ -1,18 +1,14 @@
 """Offline tests for the ranking metrics (values worked out by hand), the chunk-relevance finder,
 the bootstrap CI, and the retrieval half of evaluate_retrieval.py with a fake retriever."""
 import math
-import sys
-from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-import evaluate_retrieval as er
-import gold
-import ir_metrics as ir
-import retrieval
-import stats
+from docqa import retrieval
+from evals import evaluate_retrieval as er
+from evals import gold
+from evals import ir_metrics as ir
+from evals import stats
 
 KS = (1, 4)
 

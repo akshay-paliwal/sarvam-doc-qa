@@ -2,14 +2,14 @@
 """Download and ingest the real-world documents listed in sources.json.
 
 These documents are public government publications, but this repo does not redistribute them:
-`documents_src/` and the derived `documents/*.txt` for them are git-ignored. Run this once after
+`corpus/documents_src/` and the derived `documents/*.txt` for them are git-ignored. Run this once after
 cloning to rebuild the same corpus the gold set was written against. Each download is checked
 against the SHA-256 recorded in sources.json, because gold-set evidence quotes are verbatim —
 if a publisher silently updates a PDF, the gold answers could stop matching and you want to know.
 
 Usage:
-    python fetch_corpus.py                 # fetch anything missing, verify, ingest
-    python fetch_corpus.py --allow-mismatch   # keep going if a checksum differs (then re-run `gold.py validate`)
+    python -m corpus.fetch_corpus                 # fetch anything missing, verify, ingest
+    python -m corpus.fetch_corpus --allow-mismatch   # keep going if a checksum differs (then re-run `python -m evals.gold validate`)
 """
 
 import argparse
@@ -19,11 +19,8 @@ import sys
 import urllib.request
 from pathlib import Path
 
-from ingest_pdf import ingest
-
-ROOT = Path(__file__).parent
-SRC_DIR = ROOT / "documents_src"
-DOCS_DIR = ROOT / "documents"
+from corpus.ingest_pdf import ingest
+from docqa.paths import DOCS_DIR, SOURCE_PDFS_DIR as SRC_DIR, SOURCES_JSON
 
 
 def sha256_of(path: Path) -> str:
@@ -37,7 +34,7 @@ def main():
 
     SRC_DIR.mkdir(exist_ok=True)
     problems = 0
-    for entry in json.loads((ROOT / "sources.json").read_text()):
+    for entry in json.loads(SOURCES_JSON.read_text()):
         pdf = SRC_DIR / entry["pdf"]
         txt = DOCS_DIR / f"{entry['name']}.txt"
         if txt.exists() and pdf.exists():
@@ -51,7 +48,7 @@ def main():
         if sha256_of(pdf) != entry["sha256"]:
             problems += 1
             print(f"CHECKSUM MISMATCH for {entry['pdf']}: the publisher may have updated the file, "
-                  "so gold evidence quotes may no longer match. Run `python gold.py validate`.", file=sys.stderr)
+                  "so gold evidence quotes may no longer match. Run `python -m evals.gold validate`.", file=sys.stderr)
             if not args.allow_mismatch:
                 sys.exit(1)
         r = ingest(pdf, entry["name"], entry["url"])

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Judge-reliability check: do two independent judge models agree with each other?
+"""Judge-reliability check: do two judge models from the same family agree with each other?
 
 Every report in this project has carried the same caveat: "the LLM judge can itself be
 wrong." That was always true but never actually measured. This script measures it: it
 re-judges the same stored model answers from the latest evaluate.py run — same answers,
 so any disagreement is judge variance, not answer variance — using Sarvam's two available
-models (sarvam-105b and sarvam-105b-conversations) as independent judges, and reports how
+models (sarvam-105b and sarvam-105b-conversations, same family so not truly independent) as judges, and reports how
 often they agree on correctness and faithfulness verdicts.
 
 Usage:
@@ -79,7 +79,7 @@ def summarize(rows: list) -> dict:
 def write_report(rows: list, summary: dict, path: Path) -> None:
     m1, m2 = JUDGE_MODELS
     lines = ["# Judge Reliability Report", ""]
-    lines.append(f"Comparing `{m1}` vs `{m2}` as independent judges over the same {summary['total']} stored answers.\n")
+    lines.append(f"Comparing `{m1}` vs `{m2}` as judges (same model family) over the same {summary['total']} stored answers.\n")
     lines.append(
         f"- Correctness verdict agreement: {summary['correctness_agreement']}/{summary['total']} "
         f"({summary['correctness_agreement_rate']:.0%})"

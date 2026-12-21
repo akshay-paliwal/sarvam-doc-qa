@@ -86,8 +86,8 @@ missed the source" vs. "generation went wrong even with the right source in fron
 
 **Judge reliability (`judge_reliability.py`)** — every report up to this point carried the
 caveat "the LLM judge can itself be wrong" without ever measuring it. This re-judges the
-same stored oracle-mode answers with Sarvam's two available models as independent judges
-and reports their agreement rate — see Findings for why the *rate* was less informative
+same stored oracle-mode answers with Sarvam's two available models as two judges (same model family,
+so not truly independent) and reports their agreement rate — see Findings for why the *rate* was less informative
 than expected.
 
 ## Metrics
@@ -167,8 +167,8 @@ than expected.
   correctness — which is exactly why the eval scores them separately.** One corpus-mode
   answer stated PMAY's actual women-co-ownership policy correctly, in detail, while
   literally opening with "**PM-KISAN** provides..." — right facts, wrong scheme name. Both
-  the correctness judge (checks content against the reference answer) *and a second,
-  independent judge model* rated this "correct," missing the misattribution entirely
+  the correctness judge (checks content against the reference answer) *and a second
+  judge model from the same family* rated this "correct," missing the misattribution entirely
   because the underlying facts matched. Only the faithfulness judge (checks groundedness
   against the actual source) caught it. Correctness-only evaluation, even doubled up
   across two judge models, would have shipped this bug undetected.
@@ -185,7 +185,7 @@ than expected.
   turned out to be a static number covering a real, shared blind spot.** Re-judging the same
   30 stored answers with both of Sarvam's available models produced 100% agreement on both
   correctness and faithfulness verdicts. That sounds like strong evidence the judge is
-  trustworthy, but the misattribution case above shows both models independently missed the
+  trustworthy, but the misattribution case above shows both models missed the
   exact same thing, because they share training lineage — agreement between near-identical
   models rules out *random* judge noise, not *systematic* judge bias. The two-axis
   correctness/faithfulness split (two structurally different prompts probing different
